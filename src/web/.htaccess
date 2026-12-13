@@ -1,9 +1,7 @@
 Options FollowSymLinks
 
-# Deny access to MP3 leechers
-Order allow,deny
-Deny from mp3skull.com
-Allow from all
+# Ne pas bloquer par nom d'hote ici (`Deny from exemple.com`) : Apache fait alors un DNS
+# inverse sur l'IP de chaque visiteur, et chaque reponse perdue coute 5 s a la page.
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
