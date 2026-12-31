@@ -251,20 +251,13 @@ jobs:
           php symfony doctrine:build --sql --env=test
           php symfony musiqueapproximative:build-test-schema --env=test
 
-      - name: Tests unitaires
-        run: |
-          cd src
-          php symfony test:unit
+      - name: mise
+        uses: ./.github/actions/mise # zizmor: ignore[self-repository]
 
-      - name: Tests fonctionnels — frontend
-        run: |
-          cd src
-          php symfony test:functional frontend
-
-      - name: Tests fonctionnels — admin
-        run: |
-          cd src
-          php symfony test:functional admin
+      - name: Tests unitaires et fonctionnels
+        env:
+          DANS_PHP: env
+        run: mise run test
 
   # Un seul nom à exiger dans le ruleset, qui ne change pas quand la matrice change.
   # Exiger « Suite de tests (PHP 8.1) » bloquerait toute fusion le jour où 8.1 sort de

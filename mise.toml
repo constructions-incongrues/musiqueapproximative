@@ -23,16 +23,30 @@ run = ["mise install --locked", "npm ci", "./start-dev.sh"]
 description = "Prépare la base de test, une fois l'environnement démarré"
 run = "make test-init PROFILE=musiqueapproximative.localhost"
 
+# DANS_PHP : ce qui précède une commande PHP. Par défaut, le conteneur ; la CI, qui
+# installe PHP sur sa machine, met `env`, qui lance la commande sur place.
 [tasks.test]
 description = "Lance toute la suite Lime dans le conteneur php (base de test requise : mise run test-init)"
-run = "docker-compose exec -T php php symfony test:all"
+dir = "src"
+run = "${DANS_PHP:-docker-compose exec -T php} php symfony test:all"
 
 [tasks.lint]
 description = "Vérifie la syntaxe PHP dans le conteneur, puis les fichiers modifiés avec Trunk"
-run = [
-  "docker-compose exec -T php sh -c 'find . -name \"*.php\" -not -path \"*/vendor/*\" -not -path \"*/skeleton/*\" -print0 | xargs -0 -n1 php -l > /dev/null'",
-  "trunk check",
-]
+depends = ["lint-php"]
+run = "trunk check"
+
+[tasks.lint-php]
+description = "Vérifie la syntaxe PHP dans le conteneur"
+dir = "src"
+run = "${DANS_PHP:-docker-compose exec -T php} sh -c 'find . -name \"*.php\" -not -path \"*/vendor/*\" -not -path \"*/skeleton/*\" -print0 | xargs -0 -n1 php -l > /dev/null'"
+
+[tasks.zizmor]
+description = "Vérifie la sûreté des workflows avec zizmor"
+run = "zizmor --no-progress ."
+
+[tasks.ontrack]
+description = "Confronte le dépôt aux conventions de docs/adr/"
+run = "npx --no-install ontrack check"
 
 [tasks.glossaire]
 description = "Régénère les règles de Vale après une modification de docs/glossary.md"
@@ -49,4 +63,4 @@ run = "make build PROFILE=musiqueapproximative.localhost"
 [tasks.check]
 description = "À lancer avant de pousser : lint, test, puis ontrack check"
 depends = ["lint", "test"]
-run = "npx --no-install ontrack check"
+run = [{ task = "ontrack" }]
