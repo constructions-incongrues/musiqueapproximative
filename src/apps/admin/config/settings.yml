@@ -35,15 +35,15 @@ all:
     use_database: true
 
     # Enable modules
+    # Liste à tirets : Symfony 1 ne lit pas une liste entre crochets sur plusieurs lignes,
+    # forme que Prettier impose au-delà de 80 caractères.
     enabled_modules:
-      [
-        default,
-        sfGuardUser,
-        sfGuardGroup,
-        sfGuardPermission,
-        sfGuardAuth,
-        sfAdminDash,
-      ]
+      - default
+      - sfGuardUser
+      - sfGuardGroup
+      - sfGuardPermission
+      - sfGuardAuth
+      - sfAdminDash
 
     # Use sfGuard for authentication
     login_module: sfGuardAuth
