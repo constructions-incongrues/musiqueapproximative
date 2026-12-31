@@ -48,7 +48,7 @@ La dépréciation de PHP 8.2 ne s'applique pas aux classes qui déclarent `__set
 `Doctrine_Access::__set()` existe — `lib/Doctrine/Access.php`, ligne 58 — et
 `Doctrine_Record` en hérite. Tous les enregistrements Doctrine sont donc exemptés *par
 construction*, pas par chance. Là où l'exemption ne pouvait pas jouer, le fork
-`lexpress/doctrine1` a déjà posé l'attribut : `#[\AllowDynamicProperties]` sur
+`friendsofsymfony1/doctrine1` a déjà posé l'attribut : `#[\AllowDynamicProperties]` sur
 `lib/Doctrine/Import/Builder.php`.
 
 Le travail avait été fait en amont. L'avertissement était prudent, il n'était pas fondé.
