@@ -13,7 +13,7 @@ Adresses : <https://fonts.googleapis.com/css?family=Arvo> et
 ## Pourquoi elles sont ici
 
 Le visiteur n'a pas à être annoncé à un tiers. Voir
-`docs/modules/ROOT/pages/dependances-tierces.adoc`.
+`docs/src/content/docs/reference/dependances-tierces.md`.
 
 ## Ce qui autorise ce versement
 

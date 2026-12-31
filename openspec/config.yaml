@@ -13,8 +13,8 @@ context: |
   navigateur sans bibliothèque : `lecteur.js` tient le lecteur et la navigation
   sans rechargement, `desastres.js` le début et la fin des désastres.
   Attention en lisant le code de Doctrine : `Doctrine_Core::VERSION` y vaut encore
-  `1.2.4`, constante que le fork `lexpress/doctrine1` n'a jamais mise à jour. La
-  version installée est `v1.4.6`.
+  `1.2.4`, constante que le fork `friendsofsymfony1/doctrine1` n'a jamais mise à jour. La
+  version installée est `v1.4.7`.
   Dev sous Docker Compose (nginx :8080, PHP :8001). Déploiement **automatique** :
   Plesk tire `main` à chaque poussée, il n'y a pas de geste de mise en ligne. Une
   fusion sur `main` est donc une mise en production, et le `make deploy` par rsync
@@ -50,7 +50,7 @@ context: |
 
   Conventions du dépôt :
   - Commits : Conventional Commits (release-please gère version et CHANGELOG).
-  - Documentation de référence : AsciiDoc / Antora sous `docs/`. OpenSpec ne la
+  - Documentation de référence : Markdown / Starlight sous `docs/src/content/docs/`. OpenSpec ne la
     remplace pas — les artefacts décrivent un changement, `docs/` décrit l'état stable.
   - Langue : tout est rédigé en français (artefacts, specs, tâches, commits).
   - Le code legacy ne se refactore pas à l'occasion : un change ne touche que ce

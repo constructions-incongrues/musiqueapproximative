@@ -1,6 +1,6 @@
 # Base images
 FROM composer:2 as composer
-FROM php:8.3.33-cli-bookworm
+FROM php:8.3.38-cli-bookworm
 
 # Set working directory
 WORKDIR /usr/local/src

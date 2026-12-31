@@ -14,7 +14,7 @@
 --
 --   mysql -u<user> -p <base> < src/data/migration/utf8mb4.sql
 --
--- Voir docs/modules/ROOT/pages/migration-utf8mb4.adoc pour la marche a suivre
+-- Voir docs/src/content/docs/guides/exploiter/migrer-en-utf8mb4.md pour la marche a suivre
 -- complete : dump prealable, verifications, et la SECONDE livraison qui pose
 -- `encoding: utf8mb4` — a ne poser QU'APRES cette conversion.
 --

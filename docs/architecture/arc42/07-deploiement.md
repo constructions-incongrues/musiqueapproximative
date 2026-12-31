@@ -55,7 +55,7 @@ flowchart LR
 
 Fusionner sur la branche principale ne change rien en ligne :
 [ADR-0012, livraison](../../adr/ontrack-engineering/ADR-0012-delivery.md). La marche à suivre et le
-retour arrière sont dans [la page de déploiement](../../modules/ROOT/pages/deploiement.adoc).
+retour arrière sont dans [la page de déploiement](../../src/content/docs/guides/exploiter/mettre-en-ligne.md).
 
 Deux choses ne suivent pas le code :
 
@@ -66,7 +66,7 @@ Deux choses ne suivent pas le code :
 
 | Environnement | Différences avec la production                         |
 | ------------- | ------------------------------------------------------ |
-| Développement | Docker, PHP 7.4 avec son serveur intégré, Nginx devant |
-| Tests         | GitHub Actions, PHP 7.4, 8.1, 8.2 et 8.3               |
+| Développement | Docker, PHP 8.3 avec son serveur intégré, Nginx devant |
+| Tests         | GitHub Actions, PHP 8.3                                |
 
 Il n'y a pas de préproduction. L'image Docker sert au développement seulement.

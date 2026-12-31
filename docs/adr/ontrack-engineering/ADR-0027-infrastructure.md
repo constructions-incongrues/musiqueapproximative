@@ -93,7 +93,7 @@ ce qui y est fait.
 **Règles.**
 
 1. Un réglage de Plesk ou de Cloudflare dont le site dépend est décrit dans
-   `docs/modules/ROOT/pages/deploiement.adoc`.
+   `docs/src/content/docs/guides/exploiter/mettre-en-ligne.md`.
 2. Un agent ne change ces réglages qu'avec l'accord du mainteneur, et dit ce qu'il a fait.
 
 ## Consequences

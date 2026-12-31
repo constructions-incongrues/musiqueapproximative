@@ -52,7 +52,7 @@ Desastres.register("bande-usee", function (scene) {
    * romprait la spécification sans qu'aucun test ne le dise — la suite est en PHP et ne
    * traverse pas `localStorage`.
    *
-   * Documentée dans docs/modules/ROOT/pages/desastres.adoc, dans le README de cette recette,
+   * Documentée dans docs/src/content/docs/explications/desastres/la-bande-usee.md, dans le README de cette recette,
    * et — pour que le visiteur puisse la trouver — dans le pied de page du site.
    */
   if (/[?&]sans-desastre(=|&|$)/.test(window.location.search)) {

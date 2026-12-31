@@ -42,7 +42,7 @@
           "description": "Scripts JavaScript externes à charger pour ce désastre",
           "items": {
             "type": "string",
-            "description": "Chemin du script, servi par le site. Les bibliotheques tierces sont versees sous /frontend/assets/javascripts/ plutot qu appelees depuis un CDN : le visiteur n a pas a etre annonce a un tiers. Voir docs/modules/ROOT/pages/dependances-tierces.adoc",
+            "description": "Chemin du script, servi par le site. Les bibliotheques tierces sont versees sous /frontend/assets/javascripts/ plutot qu appelees depuis un CDN : le visiteur n a pas a etre annonce a un tiers. Voir docs/src/content/docs/explications/exploitation/dependances-tierces.md",
             "examples": [
               "/frontend/assets/javascripts/animejs/anime-3.2.2.min.js",
               "/frontend/assets/javascripts/gsap/gsap-3.13.0.min.js",

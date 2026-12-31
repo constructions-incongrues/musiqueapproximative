@@ -40,7 +40,7 @@ Ce schéma vient du [modèle LikeC4](../model/) : il ne se modifie pas ici, voir
 | Autre programme              | Morceaux en JSON, XSPF ou Max                          | paramètre `format`              |
 
 Le contrat de ces adresses est [le fichier OpenAPI](../../../src/web/openapi.yaml). L'API Subsonic a
-[sa propre page](../../modules/ROOT/pages/api-subsonic.adoc).
+[sa propre page](../../src/content/docs/reference/api-subsonic.md).
 
 ## Services appelés
 
@@ -52,7 +52,7 @@ Le contrat de ces adresses est [le fichier OpenAPI](../../../src/web/openapi.yam
 
 Gliche et n8n appartiennent au collectif. Le site lui-même n'appelle aucun de ces services
 pour produire une page. Les autres hôtes contactés sont tenus dans
-[la page des dépendances tierces](../../modules/ROOT/pages/dependances-tierces.adoc).
+[la page des dépendances tierces](../../src/content/docs/reference/dependances-tierces.md).
 
 ## Hors du périmètre
 
