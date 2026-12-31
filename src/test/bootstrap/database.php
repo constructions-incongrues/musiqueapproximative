@@ -11,13 +11,16 @@
  *
  *   require_once dirname(__FILE__).'/../../bootstrap/database.php';
  *
+ * L'application ouverte est « frontend ». Un test de l'administration pose
+ * `$app = 'admin';` avant d'inclure ce fichier.
+ *
  * Les fixtures sont chargees en SQL et non via doctrine:data-load, qui est
  * inoperant sur ce projet — voir l'en-tete de data/fixtures/subsonic.sql.
  */
 
 require_once dirname(__FILE__).'/../../config/ProjectConfiguration.class.php';
 
-$configuration = ProjectConfiguration::getApplicationConfiguration('frontend', 'test', true);
+$configuration = ProjectConfiguration::getApplicationConfiguration(isset($app) ? $app : 'frontend', 'test', true);
 $databaseManager = new sfDatabaseManager($configuration);
 
 // lime

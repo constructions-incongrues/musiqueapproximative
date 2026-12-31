@@ -157,27 +157,10 @@ docker-compose exec db mysqladmin -u root -proot ping
 
 === GitHub Actions
 
-Les tests sont exécutés automatiquement sur chaque push et pull request.
+Les tests sont exécutés automatiquement sur chaque pull request et sur `main`.
 
-Workflow : `.github/workflows/ci.yml`
-
-[source,yaml]
-----
-jobs:
-  validate:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Validate PHP syntax
-        run: find src -name "*.php" -exec php -l {} \;
-  
-  docker-build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build Docker image
-        run: docker-compose build
-----
+Workflow : `.github/workflows/tests.yml`. Il lance `mise run test` sur chaque version de PHP
+de la matrice.
 
 === Voir les résultats
 
@@ -187,24 +170,45 @@ jobs:
 
 == Couverture de code
 
-NOTE: La couverture de code n'est pas encore configurée pour ce projet.
-
-Pour l'ajouter, installer PHPUnit avec Xdebug :
+La cible est de 90 % des lignes. Elle est fixée par l'ADR-0007, tests
+(`docs/adr/ontrack-engineering/ADR-0007-tests.md`), et la CI échoue en dessous.
 
 [source,bash]
 ----
-# Dans le Dockerfile
-RUN pecl install xdebug && docker-php-ext-enable xdebug
-
-# Générer le rapport
-phpunit --coverage-html coverage/
+mise run couverture
 ----
+
+La commande affiche le taux de chaque fichier et les lignes qu'aucun test n'exécute. En CI,
+le taux paraît en annotation sur la pull request. Le détail est dans le résumé du workflow
+« Tests ».
+
+=== Ce qui est compté
+
+* Seuls les tests de `src/test/unit/` comptent. Les tests fonctionnels parcourent aussi ce
+  code, mais l'ADR les écarte de la mesure.
+* Le code mesuré est celui qui est écrit à la main : `apps/`, `config/`, `lib/`,
+  `sfDesastrePlugin` et `web/router.php`.
+* Sont écartés les gabarits, les classes `base/`, les migrations, les contrôleurs frontaux
+  et les bibliothèques tierces.
+
+=== Comment c'est mesuré
+
+`src/test/bin/couverture.php` lance chaque test unitaire sous `phpdbg`, livré avec PHP. Il
+n'y a donc ni Xdebug ni PCOV à installer. La mesure se fait sous PHP 7.4 : sous PHP 8,
+`phpdbg` s'arrête parfois en erreur de segmentation.
+
+=== Tester une action ou une tâche
+
+Deux amorces évitent de passer par HTTP ou par la ligne de commande :
+
+* `test/bootstrap/action.php` appelle une action directement, avec `run_action()` ;
+* `test/bootstrap/task.php` lance une tâche sur la base de test, avec `run_task()`.
 
 == Bonnes pratiques
 
 === Avant de commiter
 
-1. **Vérifier la syntaxe** : `find src -name "*.php" -exec php -l {} \;`
+1. **Vérifier la syntaxe** : `mise run lint-php`
 2. **Tester localement** : Vérifier que l'application fonctionne
 3. **Vérifier Docker** : `docker-compose build`
 

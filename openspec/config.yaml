@@ -1,10 +1,14 @@
 schema: spec-driven-with-adr
 
+# Les compétences OpenSpec restent dans le dépôt, jamais dans une installation globale
+# (ADR-0017). `mise run openspec` les régénère.
+skillsScope: project
+
 context: |
   Musique Approximative — playlist quotidienne collaborative du collectif
   Constructions Incongrues. Site en production : https://www.musiqueapproximative.net
 
-  Stack : Symfony 1.5 (legacy, fin de vie) + Doctrine 1.4, PHP 7.4, MariaDB 10.11
+  Stack : Symfony 1.5 (legacy, fin de vie) + Doctrine 1.4, PHP 8.3, MariaDB 10.11
   en `utf8mb4`, templates PHP. Côté client, JavaScript du
   navigateur sans bibliothèque : `lecteur.js` tient le lecteur et la navigation
   sans rechargement, `desastres.js` le début et la fin des désastres.

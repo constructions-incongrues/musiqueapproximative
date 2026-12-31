@@ -6,7 +6,7 @@ do not add one.
 
 ## Project
 
-Musique Approximative — a daily music-sharing/playlist site. **Legacy PHP stack: Symfony 1.5 + Doctrine 1.4 on PHP 7.4.** Modern Symfony/Doctrine patterns do not apply here; check the existing code before assuming APIs.
+Musique Approximative — a daily music-sharing/playlist site. **Legacy PHP stack: Symfony 1.5 + Doctrine 1.4 on PHP 8.3.** Modern Symfony/Doctrine patterns do not apply here; check the existing code before assuming APIs.
 
 Project language and docs are in French. Conventional Commits messages are in French (see `CONTRIBUTING.adoc`, changelog sections defined in `release-please-config.json`).
 
@@ -46,15 +46,20 @@ docker-compose exec php php symfony test:functional
 docker-compose exec php php symfony test:unit filter/JsonApiFilterTest   # single unit test
 ```
 
+`mise run couverture` measures unit test line coverage with phpdbg (target: ADR-0007) and lists
+the lines no unit test runs. CI fails below the target.
+
 Unit tests live in `src/test/unit/`, functional tests in `src/test/functional/{admin,frontend}/`.
 
 ### Lint / syntax
 
-CI's only code check is PHP lint:
-
 ```bash
-find src -name "*.php" -not -path "*/vendor/*" -exec php -l {} \;
+mise run lint-php   # PHP syntax, in the php container
+mise run zizmor     # workflow safety
+mise run ontrack    # conventions in docs/adr/
 ```
+
+CI runs these same tasks. It installs PHP on the runner, so it sets `DANS_PHP=env` to run them outside the container.
 
 Other lint (yaml, docker, shell, markdown, secrets scanning) is handled by Trunk — see `.trunk/trunk.yaml`. PHPStan is explicitly disabled.
 
@@ -132,6 +137,9 @@ branch but does not serve them (the web root is `src/web/`).
 
 - An ADR listed under "Not yet decided" is a proposal, **not a rule**: what this file
   and `CONTRIBUTING.adoc` say prevails until the maintainer rules on it.
+- The repository versions no third-party skill. The OpenSpec skills (`.agents/skills/`,
+  linked from `.claude/skills/`) are generated: never hand-edit them, run
+  `mise run openspec` after a bump of `@fission-ai/openspec`.
 - Never hand-edit the ontrack block at the end of this file: run
   `npx -p @trivoallan/ontrack ontrack apply` (Node 22.18 or later, after `npm ci`).
 

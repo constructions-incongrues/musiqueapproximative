@@ -433,8 +433,7 @@ class postActions extends sfActions
 
     foreach ($posts as $post)
     {
-      $strf = strptime($post->publish_on, '%Y-%m-%d %H:%M:%S');
-      $publish_timestamp = mktime($strf['tm_hour'], $strf['tm_min'], $strf['tm_sec'], $strf['tm_mon'] + 1, $strf['tm_mday'], $strf['tm_year'] + 1900);
+      $publish_timestamp = strtotime($post->publish_on);
 
       // Canonical URL to post's associated file
       $track_file_url = htmlspecialchars($post->getTrackUrl($request->isSecure() ? 'https' : 'http'));

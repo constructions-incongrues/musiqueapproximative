@@ -39,7 +39,7 @@ in review.
 
 | Clé | Valeur | Constat |
 | --- | --- | --- |
-| `tests.coverage_target` | `90` | pas encore en place : `.github/workflows/tests.yml` lance les tests avec `coverage: none`, et la couverture actuelle n'est pas mesurée |
+| `tests.coverage_target` | `90` | en place : `.github/workflows/tests.yml` mesure la couverture et échoue sous la cible (93,9 % le 2026-12-31, contre 29,4 % avant) |
 
 La recommandation est adoptée telle quelle, avec ses trois bornes :
 
@@ -58,12 +58,11 @@ Le seuil porte sur le PHP, le langage principal selon
 
 ### Negative
 
-- Le dépôt ne suit pas encore cette décision. Il faut d'abord mesurer la
-  couverture, puis écrire les tests manquants.
+- Un changement sans tests peut faire passer la couverture sous la cible, et bloquer
+  sa fusion.
 - Beaucoup de tests existants sont fonctionnels, et ne comptent pas dans ce
   seuil.
-- Rien ne bloque tant que la CI ne mesure pas la couverture : `ontrack check` ne
-  la vérifie pas.
+- La CI seule vérifie la couverture : `ontrack check` ne la mesure pas.
 
 ### Neutral
 

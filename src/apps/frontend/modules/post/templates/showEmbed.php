@@ -1,11 +1,8 @@
 <?php use_helper('Markdown') ?>
 <?php decorate_with(false) ?>
 <?php sfConfig::set('sf_web_debug', false) ?>
+<link rel="stylesheet" href="<?php echo $sf_request->getRelativeUrlRoot() ?>/frontend/assets/stylesheets/polices.css?v=<?php echo sfConfig::get('app_version', 'dev') ?>" type="text/css">
 <style>
-
-@import url(//fonts.googleapis.com/css?family=Arvo);
-@import url(//fonts.googleapis.com/css?family=Rambla);
-
 div.musiqueapproximative {width:500px;border:solid 1px black;background-color: #fff;}
 .musiqueapproximative h3 {font-family:'Rambla',  sans-serif;}
 .musiqueapproximative h4 {font-family:'Arvo',  sans-serif;font-size: 0.8em}

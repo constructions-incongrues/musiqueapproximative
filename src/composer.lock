@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7dbe0f8cf8e53e366f8f36f9f873e62b",
+    "content-hash": "8a05db22728852fe0f3ef0d714d2b486",
     "packages": [
         {
             "name": "friendsofsymfony1/doctrine1",
@@ -603,7 +603,7 @@
     "prefer-lowest": false,
     "platform": {
         "ext-mbstring": "*",
-        "php": "^7.4 || ^8.2"
+        "php": "~8.3.0"
     },
     "platform-dev": {},
     "plugin-api-version": "2.6.0"

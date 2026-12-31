@@ -32,6 +32,7 @@
   <!--[if lt IE 9]>
     <script src="<?php echo $sf_request->getRelativeUrlRoot() ?>/frontend/assets/javascripts/html5.js?v=<?php echo $chk ?>"></script>
     <![endif]-->
+  <link rel="stylesheet" href="<?php echo $actif('/frontend/assets/stylesheets/polices.css') ?>" type="text/css">
   <link rel="stylesheet" href="<?php echo $actif('/frontend/assets/stylesheets/main.css') ?>" type="text/css">
   <link rel="stylesheet" href="<?php echo $sf_request->getRelativeUrlRoot() ?>/frontend/assets/stylesheets/reset.css?v=<?php echo $chk ?>" type="text/css"><!--[if (gt IE 8) | (IEMobile)]><!-->
   <link rel="stylesheet" href="<?php echo $actif('/frontend/assets/stylesheets/layout.css') ?>" type="text/css"><!--<![endif]-->
@@ -217,16 +218,6 @@
   <script src="<?php echo $actif('/frontend/assets/javascripts/lecteur.js') ?>"></script>
   <!-- Désastres -->
   <?php include_javascripts(); ?>
-  <script type="text/javascript">
-    var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
-    document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
-  </script>
-  <script type="text/javascript">
-    try {
-      var pageTracker = _gat._getTracker("UA-4958604-1");
-      pageTracker._trackPageview();
-    } catch (err) {}
-  </script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function() {

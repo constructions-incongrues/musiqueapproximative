@@ -22,5 +22,4 @@ le site toutes seules.
 
 == Socle
 
-L'image part de `php:7.4.33`, sur Debian 11. Ses paquets viennent de
-`archive.debian.org` et ne reçoivent plus de correctif de sécurité.
+L'image part de `php:8.3.33`, la version que la production sert, sur Debian 12.

@@ -96,7 +96,8 @@ pas ces fichiers.
 
 - Rien ne signale qu'un outil a vieilli.
 - La version de `trufflehog` est écrite à deux endroits.
-- La CI n'installe pas encore ses outils par mise : elle passe par l'action de Trunk.
+- La version de mise en CI, dans `.github/actions/mise/action.yml`, se change à la main.
+- Trunk et Vale passent encore en CI par leurs actions, pas par mise.
 
 ### Neutral
 

@@ -35,7 +35,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
-          php-version: "7.4"
+          php-version: "8.3"
           extensions: mbstring, xml, ctype, iconv, intl, pdo_mysql
           coverage: none
 
@@ -141,6 +141,9 @@ jobs:
           cd src
           composer install --prefer-dist --no-progress
 
+      - name: mise
+        uses: ./.github/actions/mise # zizmor: ignore[self-repository]
+
       - name: Check PHP syntax
         # `| grep -v "No syntax errors"` ne contrôlait rien. `grep` rend 0 dès
         # qu'une ligne survit au filtre, et sept squelettes de générateur de
@@ -158,6 +161,6 @@ jobs:
         # message part sur la sortie d'erreur en nommant le fichier. Les
         # squelettes sont exclus : leurs `##CLASS_NAME##` ne seront jamais du
         # PHP valide.
-        run: |
-          find src -name "*.php" -not -path "*/vendor/*" -not -path "*/skeleton/*" \
-            -print0 | xargs -0 -n1 php -l > /dev/null
+        env:
+          DANS_PHP: env
+        run: mise run lint-php

@@ -49,6 +49,19 @@ l'autorisant avant que le fichier soit versé — `anime.js` sous MIT, GSAP et S
 utilisables sans frais depuis la 3.13, GreenSock documentant le téléchargement et le
 chargement depuis son propre site comme méthode d'installation supportée.
 
+=== Polices, servies par le site
+
+[cols="2,1,3"]
+|===
+| Police | Version | Emplacement
+
+| Arvo | 23 | `web/frontend/assets/font/google-fonts/`
+| Rambla | 14 | `web/frontend/assets/font/google-fonts/`
+|===
+
+Elles venaient de Google Fonts. Leur licence, SIL Open Font License 1.1, autorise la
+redistribution.
+
 === Domaines du collectif
 
 Ce ne sont pas des tiers au sens de cette décision.
@@ -86,7 +99,8 @@ les README ; le schéma JSON proposait encore des URL de CDN *en exemple* — un
 enseigne à réintroduire ce qu'on retire ; et deux hôtes tiers vivants n'étaient dans aucun
 inventaire, découverts seulement en cherchant hors du YAML.
 
-Le contrôle porte donc sur les recettes, sur les ressources servies, et sur le schéma.
+Le contrôle porte donc sur les recettes, sur les ressources servies, et sur le schéma. Il
+vérifie aussi qu'aucun gabarit ni aucune feuille de style du site n'appelle Google Fonts.
 
 [NOTE]
 ====
