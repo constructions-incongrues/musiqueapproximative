@@ -5,21 +5,21 @@ title: Software architecture
 summary: >-
   Rule the software architecture pattern. Recommended: hexagonal, so an
   agent changes and tests the domain without a running environment.
-status: proposed
+status: accepted
 revision: 1
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 traits:
   architecture:
-    pattern:
+    pattern: layered
 ---
 
 # Software architecture
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -37,45 +37,32 @@ Where the architecture is *documented* is a separate convention, proposed by
 
 ## Decision
 
-**What ontrack-engineering recommends, and why.**
+**Ce que ce dépôt décide.**
 
-| Key | Recommended value | Reason |
+| Clé | Valeur | Constat |
 | --- | --- | --- |
-| `architecture.pattern` | `hexagonal` | **it suits agentic work**: the domain depends on no I/O. An agent writes and tests it without a running environment, and changes an adapter without touching the domain |
+| `architecture.pattern` | `layered` | en place : Symfony 1, avec les actions et gabarits de `src/apps/`, et les modèles Doctrine de `src/lib/model/` |
 
-The reason deserves unpacking, because it is not the usual one. A hexagonal
-pattern bounds what an agent has to hold in mind to change a rule. That is
-the domain alone: no database, no network, no framework. It also makes a
-change checkable without standing up an environment. An agent then knows
-whether it broke something, instead of assuming it did not.
+Le site suit le modèle MVC de Symfony 1. `mvc` ne fait pas partie des valeurs que
+le schéma accepte ; `layered`, le code organisé en couches, en est la plus proche.
 
-**This recommendation does not bind your repository.** It holds for an
-application service of moderate size. Under about 500 lines, or for a
-repository that is not a service, `monolithic` is often the honest value. If
-the convention has no object here, rule `rejected`.
-
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
+**Écart avec la recommandation :** `layered` au lieu de `hexagonal`. Le site est
+déjà construit ainsi, et Symfony 1 impose cette structure.
 
 ## Consequences
 
 ### Positive
 
-- An agent knows where new code goes and which way dependencies point.
-- Domain rules are tested without a database, a network or a framework.
+- Un agent range le nouveau code là où se trouve déjà le code voisin.
 
 ### Negative
 
-- Ports and adapters add indirection that a small repository does not need.
-- Every external dependency needs an adapter, which is more files to write
-  up front.
+- Les règles métier dépendent de Doctrine et de Symfony : une partie des tests a
+  besoin d'une base de données.
 
 ### Neutral
 
-- The pattern names the structure. The directory layout, package names and
-  dependency rules are still decided in this repository. This ADR's body or
-  the architecture document describes them.
+- `CLAUDE.md` décrit la répartition des dossiers.
 
 ## Alternatives Considered
 

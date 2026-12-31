@@ -10,6 +10,13 @@ record-architecture-decisions:
   format: nygard
 ```
 
+### Software architecture (ontrack-engineering/ADR-0003-architecture)
+
+```yaml
+architecture:
+  pattern: layered
+```
+
 ### Secrets (ontrack-engineering/ADR-0015-secrets)
 
 ```yaml
@@ -24,7 +31,6 @@ secrets:
 ### Not yet decided
 
 - Localization (ontrack-engineering/ADR-0002-localization)
-- Software architecture (ontrack-engineering/ADR-0003-architecture)
 - Languages (ontrack-engineering/ADR-0004-languages)
 - Validation (ontrack-engineering/ADR-0005-validation)
 - Commits (ontrack-engineering/ADR-0006-commits)
