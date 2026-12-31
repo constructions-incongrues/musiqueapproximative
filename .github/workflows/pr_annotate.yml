@@ -12,6 +12,7 @@ jobs:
   trunk_check_annotate_pr:
     name: Trunk Check PR Annotation
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     # Ce workflow n'a de raison d'être que pour les pull requests venant d'un fork.
     # `trunk-action` ne téléverse l'artefact `trunk-annotations` que dans ce cas —
     # son option `save-annotations` vaut `auto`, qui détecte les forks — parce

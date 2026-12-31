@@ -22,6 +22,13 @@ RUN addgroup --gid 1000 musiqueapproximative && \
     mkdir -p /etc/fixuid && \
     printf "user: musiqueapproximative\ngroup: musiqueapproximative\n" > /etc/fixuid/config.yml
 
+# Debian 11 (bullseye), le socle de cette image, a quitté les miroirs courants : l'index
+# de `debian-security` y répond encore, mais les paquets qu'il annonce renvoient 404.
+# Ils sont servis par archive.debian.org. Une archive ne signe plus de nouvel index,
+# d'où la date de validité ignorée ; les signatures, elles, restent vérifiées.
+RUN sed -i 's|http://deb.debian.org/|http://archive.debian.org/|' /etc/apt/sources.list && \
+    echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive
+
 # Install additional packages and PHP extensions
 RUN apt-get update && apt-get install -y bash curl gettext git make zip && docker-php-ext-install -j$(nproc) opcache pdo_mysql
 

@@ -5,14 +5,25 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # Pour que la file de fusion rejoue la suite sur ce qui va réellement entrer dans
+  # `main`, et pour que « Verdict des tests » puisse être exigé par le ruleset : un
+  # contexte exigé que la file ne produit pas la fait patienter soixante minutes.
+  merge_group:
 
 permissions:
   contents: read
+
+# Une nouvelle poussée sur une pull request rend l'exécution précédente sans objet.
+# Hors pull request, rien n'est interrompu.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   tests:
     name: Suite de tests (PHP ${{ matrix.php }})
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     # Les deux versions sont BLOQUANTES, et `fail-fast: false` les laisse toutes deux
     # rendre leur verdict. Une passe PHP 8 seulement consultative aurait vire au rouge
@@ -252,3 +263,23 @@ jobs:
         run: |
           cd src
           php symfony test:functional admin
+
+  # Un seul nom à exiger dans le ruleset, qui ne change pas quand la matrice change.
+  # Exiger « Suite de tests (PHP 8.1) » bloquerait toute fusion le jour où 8.1 sort de
+  # la matrice.
+  #
+  # `if: always()` est indispensable : sans lui, un échec de la matrice fait SAUTER ce
+  # job, et GitHub compte un contexte exigé sauté comme satisfait.
+  verdict:
+    name: Verdict des tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: tests
+    if: always()
+    steps:
+      - name: Toutes les versions de PHP doivent être vertes
+        env:
+          RESULTAT: ${{ needs.tests.result }}
+        run: |
+          echo "Résultat de la matrice : $RESULTAT"
+          test "$RESULTAT" = "success"

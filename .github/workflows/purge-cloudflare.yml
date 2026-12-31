@@ -43,6 +43,7 @@ jobs:
   purge:
     name: Purger le cache et verifier ce qui est servi
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     env:
       SITE: https://www.musiqueapproximative.net

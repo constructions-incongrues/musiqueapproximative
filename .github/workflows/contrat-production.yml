@@ -21,6 +21,7 @@ jobs:
   contrat:
     name: Contrat servi en production
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     # Ce contrôle existe parce que la suite ne peut pas le faire. Elle confronte
     # le site de TEST au contrat ; elle ne demande jamais rien à la production.

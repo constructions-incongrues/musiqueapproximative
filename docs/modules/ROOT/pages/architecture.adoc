@@ -21,7 +21,6 @@
 * **Conteneurisation** : Docker & Docker Compose
 * **Serveur web** : Nginx
 * **CI/CD** : GitHub Actions
-* **Registry** : GitHub Container Registry (GHCR)
 
 == Structure des répertoires
 
