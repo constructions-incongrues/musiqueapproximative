@@ -10,17 +10,19 @@
 # `-dist` — les rendus sont ignorés par git, et le déploiement se fait par
 # `git pull` : un gabarit n'arriverait jamais en production.
 #
-# Ce qui est vérifié et ce qui ne l'est pas — 60 faits déclarés sur 88, soit 68 %.
+# Ce qui est vérifié et ce qui ne l'est pas — 62 faits déclarés sur 90, soit 69 %.
 # Le chiffre est donné ici parce que sans lui, le mot « vérifié » couvre aussi
 # les 28 qui ne le sont pas.
 #
 #   VÉRIFIÉ par `test/functional/frontend/openapiContractTest.php`, à chaque
-#   exécution de la suite : 9 routes déclarées, 17 codes de statut, 16 types de
+#   exécution de la suite : 9 routes déclarées, 18 codes de statut, 17 types de
 #   contenu, 18 champs de premier niveau des réponses JSON.
 #   NON VÉRIFIÉ : 19 champs de schéma au-delà du premier niveau, et 9 paramètres
 #   déclarés que rien n'exerce (`q`, `c`, `play`, `embed`, `random`,
 #   `contributor`, `count`…). Leur présence dans ce document atteste qu'ils ont
 #   été lus dans le code, pas qu'ils se comportent comme il est écrit.
+#   `test/functional/frontend/parametresPublicsTest.php` vérifie seulement ce que
+#   devient une valeur mal formée.
 #
 # Le document que celui-ci remplace, `docs/API_CURRENT_STATE.md`, portait la
 # mention « Auto-generated analysis » et décrivait neuf routes qui n'existaient
@@ -55,6 +57,10 @@ info:
     site. C'est le seul canal existant, et il demande d'aller regarder : rien
     n'est poussé vers les consommateurs, il n'existe ni en-tête de dépréciation,
     ni délai, ni adresse à qui écrire. La mise en ligne est automatique.
+
+    **Valeurs mal formées.** Un paramètre facultatif dont la valeur n'a pas la forme
+    déclarée est ignoré, comme s'il était absent. Un paramètre obligatoire mal formé
+    donne une réponse 404 : il ne désigne aucun morceau.
 
     Le protocole Subsonic servi sous `/rest` n'est pas décrit ici : il a sa
     propre documentation.
@@ -220,7 +226,7 @@ paths:
           in: query
           required: false
           description: Nombre de morceaux servis.
-          schema: { type: integer, default: 50 }
+          schema: { type: integer, minimum: 1, default: 50 }
       responses:
         '200':
           description: Un flux RSS 2.01.
@@ -334,6 +340,12 @@ paths:
               schema: { $ref: '#/components/schemas/Oembed' }
             text/xml+oembed:
               x-parametres: { format: xml }
+              schema: { type: string }
+        '404':
+          description: Le paramètre `url` est absent, ou ne désigne aucun morceau publié.
+          x-parametres: { url: aucun-morceau-ne-porte-ce-slug }
+          content:
+            text/html:
               schema: { type: string }
 
 components:
