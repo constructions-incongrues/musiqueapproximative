@@ -27,10 +27,13 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: zizmor
-        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+      - name: mise
+        uses: ./.github/actions/mise # zizmor: ignore[self-repository]
         with:
-          # La version de `mise.toml`.
-          version: 1.33.1
-          # Sans cela, l'action envoie les alertes à GitHub et le contrôle reste vert.
-          advanced-security: false
+          outils: zizmor
+
+      - name: zizmor
+        env:
+          # Pour les contrôles qui interrogent GitHub.
+          GH_TOKEN: ${{ github.token }}
+        run: mise run zizmor

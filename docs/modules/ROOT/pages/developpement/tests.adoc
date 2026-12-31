@@ -157,27 +157,10 @@ docker-compose exec db mysqladmin -u root -proot ping
 
 === GitHub Actions
 
-Les tests sont exécutés automatiquement sur chaque push et pull request.
+Les tests sont exécutés automatiquement sur chaque pull request et sur `main`.
 
-Workflow : `.github/workflows/ci.yml`
-
-[source,yaml]
-----
-jobs:
-  validate:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Validate PHP syntax
-        run: find src -name "*.php" -exec php -l {} \;
-  
-  docker-build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build Docker image
-        run: docker-compose build
-----
+Workflow : `.github/workflows/tests.yml`. Il lance `mise run test` sur chaque version de PHP
+de la matrice.
 
 === Voir les résultats
 
@@ -225,7 +208,7 @@ Deux amorces évitent de passer par HTTP ou par la ligne de commande :
 
 === Avant de commiter
 
-1. **Vérifier la syntaxe** : `find src -name "*.php" -exec php -l {} \;`
+1. **Vérifier la syntaxe** : `mise run lint-php`
 2. **Tester localement** : Vérifier que l'application fonctionne
 3. **Vérifier Docker** : `docker-compose build`
 
