@@ -1,9 +1,9 @@
 # GSAP 3.13.0 et SplitText 3.13.0 — dépendances versionnées
 
-| Fichier | Source | sha256 | Taille |
-| --- | --- | --- | --- |
-| `gsap-3.13.0.min.js` | <https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js> | `96c01b81f44a3290e2b4532f55e2c9534b2adc43273a19f3756b2cb41f0fd0b6` | 70 Kio |
-| `SplitText-3.13.0.min.js` | <https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js> | `5e519ea2470faa15ca4d4f27e9263e5906c07c034a9b4771164dee108136563a` | 7 Kio |
+| Fichier                   | Source                                                           | sha256                                                             | Taille |
+| ------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------ | ------ |
+| `gsap-3.13.0.min.js`      | <https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js>      | `96c01b81f44a3290e2b4532f55e2c9534b2adc43273a19f3756b2cb41f0fd0b6` | 70 Kio |
+| `SplitText-3.13.0.min.js` | <https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js> | `5e519ea2470faa15ca4d4f27e9263e5906c07c034a9b4771164dee108136563a` | 7 Kio  |
 
 Licence : conditions GreenSock — reproduites dans les fichiers `.LICENSE.txt` à côté.
 
@@ -14,7 +14,7 @@ Sept recettes de désastre sur dix-neuf appelaient `cdn.jsdelivr.net` et
 que le visiteur ne choisit pas. C'est la même raison qui avait fait verser Redoc le
 2026-08-18 : le visiteur n'a pas à être annoncé à un tiers.
 
-Voir `docs/modules/ROOT/pages/dependances-tierces.adoc`.
+Voir `docs/src/content/docs/explications/exploitation/dependances-tierces.md`.
 
 ## Ce qui autorise ce versement
 

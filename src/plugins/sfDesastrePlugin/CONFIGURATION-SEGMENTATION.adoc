@@ -10,7 +10,7 @@ Il proposait trois approches ; c'est l'*approche 1* — le support des imports d
 n'ont jamais été implémentées.
 
 Pour savoir comment la configuration fonctionne aujourd'hui, et comment écrire un
-désastre, voir `docs/modules/ROOT/pages/desastres.adoc`, qui fait foi.
+désastre, voir `docs/src/content/docs/guides/desastres/creer-un-desastre.md`, qui fait foi.
 ====
 
 

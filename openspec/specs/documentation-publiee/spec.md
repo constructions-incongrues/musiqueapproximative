@@ -10,18 +10,14 @@ TBD - created by archiving change reparer-la-navigation-de-la-documentation. Upd
 Le site de documentation SHALL présenter une navigation qui mène à chacune de ses pages
 publiées. Aucune page servie SHALL être atteignable seulement par son adresse directe.
 
-La navigation SHALL être la source unique de cette liste. Une seconde liste tenue ailleurs
-diverge de la première — c'est ce qui s'est produit.
-
-Le projet SHALL détecter automatiquement toute page publiée absente de la navigation, et
-SHALL nommer cette page plutôt que signaler un écart global.
+La navigation SHALL se déduire de l'emplacement des pages. Aucune liste tenue à la main ne SHALL
+la doubler : une seconde liste diverge de la première, et c'est ce qui s'est produit.
 
 #### Scénario : Une page nouvellement publiée entre dans la navigation
 
-- **QUAND** une page est ajoutée à la documentation
-- **ET** qu'elle n'est inscrite à aucune entrée de navigation
-- **ALORS** la vérification automatisée échoue
-- **ET** elle nomme la page absente
+- **QUAND** une page est ajoutée à la documentation, dans un dossier existant ou nouveau
+- **ALORS** elle apparaît dans la navigation à la construction suivante
+- **ET** aucun autre fichier n'est à modifier
 
 #### Scénario : Navigation complète
 
@@ -115,3 +111,22 @@ ce qui est exactement ce que le relevé existe pour éviter.
 - **WHEN** il cherche si la question a déjà été instruite
 - **THEN** il trouve le coût mesuré, la fréquence mesurée, et la décision qui en découle
 - **AND** il peut la contester sur des chiffres plutôt que sur une impression
+
+### Requirement: Une page se lit en deux minutes
+
+Une page publiée SHALL tenir en 400 mots au plus, blocs de code exclus. Un sujet plus long se
+découpe en plusieurs pages reliées entre elles.
+
+#### Scénario : Une page trop longue est signalée
+
+- **QUAND** une pull request porte une page de plus de 400 mots
+- **ALORS** la relecture automatique avertit, en donnant le temps de lecture
+
+### Requirement: Une ancienne adresse mène à la page qui la remplace
+
+Quand l'adresse d'une page publiée change, l'ancienne SHALL conduire à la page qui la remplace.
+
+#### Scénario : Un lien vers l'ancien site
+
+- **QUAND** un lecteur ouvre l'adresse qu'avait la page de déploiement avant décembre 2026
+- **ALORS** il arrive sur la page « Mettre en ligne »

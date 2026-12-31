@@ -126,13 +126,13 @@ External service `https://gliche.constructions-incongrues.net/` is hit with `see
 - After editing `schema.yml`, run `doctrine:build-model` — don't edit files under `lib/model/doctrine/base/` directly.
 - Cache dir (`src/cache/`) and logs (`src/log/`) are gitignored and may need to be wiped after config changes: `docker-compose exec php php symfony cache:clear`.
 - The legacy JW Player (Flash SWF) under `src/web/swf/mediaplayer-5.9/` is still referenced but broken in modern browsers; treat as legacy.
-- `docs/memory-bank/README.adoc` holds a fuller project knowledge dump (in French) — consult it for domain context (contributors, desastres inventory, external services, deployment history).
+- User documentation (in French, built by Starlight) lives in `docs/src/content/docs/` — consult it for domain context (desastres, configuration, deployment). To add or edit a page, read `docs/src/content/docs/guides/contribuer/ecrire-la-documentation.md`.
 
 ## Conventions (ontrack)
 
 Conventions are imported from the `ontrack-engineering` track into
-`docs/adr/ontrack-engineering/`. The root `package.json` exists only for this: the
-site has no JavaScript build. Plesk pulls these files with the rest of the `production`
+`docs/adr/ontrack-engineering/`. The root `package.json` exists only for this and for the
+documentation (Starlight): the site itself has no JavaScript build. Plesk pulls these files with the rest of the `production`
 branch but does not serve them (the web root is `src/web/`).
 
 - An ADR listed under "Not yet decided" is a proposal, **not a rule**: what this file

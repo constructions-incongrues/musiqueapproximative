@@ -56,6 +56,14 @@ run = "npx --no-install ontrack-engineering-glossary docs/glossary.md"
 description = "Relit avec Vale les textes Markdown que .vale.ini désigne"
 run = "vale --no-wrap docs openspec/changes openspec/specs"
 
+[tasks.docs]
+description = "Sert la documentation en local et suit les modifications"
+run = "npm run docs:dev"
+
+[tasks.docs-build]
+description = "Construit la documentation et vérifie ses liens internes"
+run = "npm run docs:build"
+
 [tasks.architecture]
 description = "Valide le modèle LikeC4 et recopie ses vues dans docs/architecture/arc42"
 run = [

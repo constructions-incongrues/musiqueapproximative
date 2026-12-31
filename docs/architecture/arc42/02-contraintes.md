@@ -11,7 +11,7 @@
 | Plus de 7 000 fichiers audio hors de git | Le dépôt seul ne suffit pas à reconstruire le site                                                                    |
 
 Le passage à PHP 8 est raconté dans
-[la page de compatibilité](../../modules/ROOT/pages/developpement/compatibilite-php-8.adoc).
+[la page de compatibilité](../../src/content/docs/explications/php-8/verdict.md).
 
 ## Organisation
 

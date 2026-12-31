@@ -55,7 +55,7 @@ flowchart LR
 
 Fusionner sur la branche principale ne change rien en ligne :
 [ADR-0012, livraison](../../adr/ontrack-engineering/ADR-0012-delivery.md). La marche à suivre et le
-retour arrière sont dans [la page de déploiement](../../modules/ROOT/pages/deploiement.adoc).
+retour arrière sont dans [la page de déploiement](../../src/content/docs/guides/exploiter/mettre-en-ligne.md).
 
 Deux choses ne suivent pas le code :
 

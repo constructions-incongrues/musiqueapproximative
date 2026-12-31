@@ -11,7 +11,7 @@ a une adresse. Cette règle est écrite une seule fois, dans la constante `WHERE
 Une règle compare l'artiste, le titre ou le contributeur, puis tire au sort. Elle désigne
 des recettes, qui ajoutent des styles et des scripts à la page. Un paramètre d'adresse peut
 forcer une recette, pour la montrer ou la mettre au point. Voir
-[l'anatomie d'un désastre](../../modules/ROOT/pages/desastres.adoc).
+[l'anatomie d'un désastre](../../src/content/docs/explications/desastres/fonctionnement.md).
 
 ## Caches
 

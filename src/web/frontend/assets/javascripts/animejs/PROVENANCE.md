@@ -12,7 +12,7 @@ Quatre recettes de désastre appelaient `cdnjs.cloudflare.com` à l'exécution, 
 pages publiques. Même raison que pour Redoc le 2026-08-18 : le visiteur n'a pas à être
 annoncé à un tiers.
 
-Voir `docs/modules/ROOT/pages/dependances-tierces.adoc`.
+Voir `docs/src/content/docs/explications/exploitation/dependances-tierces.md`.
 
 ## Ce qui autorise ce versement
 

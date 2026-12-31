@@ -17,7 +17,7 @@ Post:
       # ATTENTION : ajouter un champ ici ne reecrit pas `post_index`, qui n'est alimente
       # qu'a l'ecriture d'un Post. Les morceaux deja publies restent indexes sans leur
       # message tant que la reconstruction n'a pas ete lancee. Voir
-      # docs/modules/ROOT/pages/reconstruction-index-recherche.adoc.
+      # docs/src/content/docs/guides/exploiter/reconstruire-l-index-de-recherche.md.
       fields: [track_author, track_title, body]
   columns:
     id:

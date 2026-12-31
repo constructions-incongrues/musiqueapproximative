@@ -129,7 +129,7 @@ jobs:
             *)
               echo "::error::Encodage de connexion NON CONFORME : « $constate » au lieu de « utf8mb4 »."
               echo "::error::Tout caractere hors cp1252 saisi est detruit a l'ecriture, silencieusement."
-              echo "::error::Voir docs/modules/ROOT/pages/fichiers-de-configuration.adoc"
+              echo "::error::Voir docs/src/content/docs/guides/exploiter/constater-l-encodage.md"
               exit 1
               ;;
           esac
