@@ -6,25 +6,25 @@ summary: >-
   Rule where documentation lives, which tool builds it and which version
   the site shows. Recommended: Starlight under docs/, written for the
   public.
-status: proposed
+status: accepted
 revision: 3
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0008
 traits:
   docs:
-    tool:
-    root:
-    audience:
-    channels:
+    tool: starlight
+    root: docs/
+    audience: public
+    channels: [main]
 ---
 
 # Documentation
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -53,160 +53,40 @@ yours is the **tooling**, the **location** and the **audience**.
 
 ## Decision
 
-**What ontrack-engineering recommends, and why.**
+**Ce que ce dépôt décide.**
 
-| Key | Recommended value | Reason |
+| Clé | Valeur | Constat |
 | --- | --- | --- |
-| `docs.tool` | `starlight` | the fastest build measured (see References). Navigation is **generated from the directory tree**, so adding a page touches no table of contents. Search is built in. LikeC4 views (ADR-0010) embed through its Vite plugin, with no generation step |
-| `docs.root` | `docs/` | an agent looking for where to put a page has nothing to guess. Sharing the directory with `docs/adr/` and `docs/architecture/` lets one site serve all three if you want it to. That is a convenience, not a constraint |
-| `docs.audience` | `public` | ontrack-engineering's repositories are public on GitHub, so anyone reads their documentation, intended or not. Writing for that audience from the start is the honest default |
-| `docs.channels` | *by target*: `[release, main]` when ADR-0012's `delivery.target` is `package`, `[main]` when every merge reaches users | a package's users run a release, so the site's root must show that release. The default branch stays readable under `next/` for whoever tests before the release. Where every merge is deployed, the default branch *is* what users run |
+| `docs.tool` | `starlight` | pas encore en place : le site est construit par Antora (`antora-playbook.yml`), à partir de 24 fichiers AsciiDoc |
+| `docs.root` | `docs/` | en place : `start_path: docs` dans `antora-playbook.yml` |
+| `docs.audience` | `public` | en place : le dépôt est public et le site est servi par GitHub Pages |
+| `docs.channels` | `[main]` | en place : `.github/workflows/documentation.yml` publie à chaque poussée sur `main`, qui est aussi la mise en production du site |
 
-**Starlight does not read `docs/` by default**: it expects
-`src/content/docs/`. Point its `docs` collection at `docs/` with Astro's
-`glob` loader, in `src/content.config.ts`:
-
-```ts
-import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
-import { docsSchema } from '@astrojs/starlight/schema';
-
-export const collections = {
-  docs: defineCollection({
-    loader: glob({ pattern: '**/*.{md,mdx}', base: './docs' }),
-    schema: docsSchema(),
-  }),
-};
-```
-
-**This pattern also publishes `docs/adr/` and `docs/architecture/`.**
-Whether that is right depends on who may read them, which is not
-`docs.audience` (see ADR-0010). To publish the user documentation only,
-exclude them in the pattern:
-
-```ts
-loader: glob({ pattern: ['**/*.{md,mdx}', '!adr/**', '!architecture/**'], base: './docs' }),
-```
-
-Each page then needs a `title:` in its frontmatter. Mermaid diagrams
-(ADR-0010) need the `astro-mermaid` integration, which renders them in the
-browser and adds nothing to the build.
-
-**`public` is the strict end of the scale, and that is the point.** A page
-read more widely than it was written for cannot be unpublished. A page
-written for the public is never wrong for a smaller audience. For a
-private repository, `team` or `single-user` is a legitimate value: it is
-taken, not suffered.
-
-**The audience is a scale, not a switch.** Three steps, from narrowest to
-widest, and each widens who may read:
-
-| Value | Who reads |
-| --- | --- |
-| `single-user` | one person, the one who opens the repository |
-| `team` | the people who maintain this repository |
-| `public` | anyone |
-
-**This is not a vocabulary detail.** Each step decides what an agent may
-write in a page: a customer name, an internal URL, an infrastructure detail,
-a person's address. What passes at `team` does not pass at `public`, and
-nothing catches it afterwards.
-
-**Channels: which versions the site publishes.** `release` is the latest
-published release, `main` the default branch. Six rules follow from the
-list:
-
-1. **`release` is served at the site root** when it is listed, otherwise
-   `main` is. The other listed channel is served under `next/`.
-2. **Until a first release exists**, `main` is served at the root and
-   `next/` does not exist.
-3. **One workflow deploys the site, and every run rebuilds every listed
-   channel.** GitHub Pages holds one site per repository, and each deploy
-   replaces all of it. A workflow for tags and another for the default
-   branch would each erase the other's channel.
-4. **Each channel builds from its own checkout of its own commit.** A site
-   often imports the code it documents, so the pages of one commit only
-   build against the code of that commit. Check out the latest release and
-   the default branch into two folders, build each, set the default
-   branch's base path to `next/`, and deploy one artifact.
-5. **When both channels are listed, the pages of `main` carry a banner**
-   that points to the released documentation, for whoever lands there from
-   a search engine.
-6. **An agent writes a feature's pages in the pull request that adds the
-   feature**, whatever has been released. The channels decide who sees
-   them, and when; nothing is copied, and nothing waits for the release.
-
-With `[release, main]`, the workflow that deploys the site runs on both
-pushes:
-
-```yaml
-on:
-  push:
-    branches: [main]
-    tags: ['v*']
-```
-
-**Without a site, the key is absent.** With `docs.tool: none`, the forge
-already shows `docs/` at every tag, and there is nothing to publish.
-
-**Diátaxis quadrants are not a key of this ADR, on purpose.** The quadrants
-a repository holds are **observed** once it has pages, and at adoption it has
-none. Asking would force an invented value or an empty key the schema
-refuses. The classification still applies, page by page, when each is
-written.
-
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root. It reads the keys you ruled and checks
-only that the files they imply are committed, not what those files say:
-
-- `docs.tool`: with `starlight`, a `package.json` names
-  `@astrojs/starlight`; with `docusaurus`, a `docusaurus.config.js`, `.mjs`
-  or `.ts`; with `mkdocs`, a `mkdocs.yml`. Each may sit in any folder, so a
-  site kept in its own directory (`site/`) counts;
-- `docs.root`: at least one committed file under that path;
-- `docs.channels`: that it is a list of `release` and `main` when
-  `docs.tool` is not `none`, and absent when it is. Then, among the
-  committed workflows that hold `actions/deploy-pages`, one must run on a
-  push of tags for `release` and on a push to the default branch for
-  `main`. The default branch is the one `origin/HEAD` points to, or `main`.
-  A site deployed by anything other than `actions/deploy-pages` has its
-  triggers not checked.
-
-Any other value has nothing to check, and passes.
+La recommandation est adoptée telle quelle. Antora reste en service jusqu'à la
+conversion.
 
 ## Consequences
 
 ### Positive
 
-- An agent knows where a page goes and never has to edit a table of
-  contents.
-- A reader of the site's root reads the version they installed, and a
-  feature's pages ship with the feature.
-- A full build stays in seconds, and search works without an external
-  service.
-- With `public`, an agent never writes an internal URL, a customer name or
-  an infrastructure detail into a page.
+- La navigation suit l'arborescence : ajouter une page ne demande plus de tenir
+  `nav.adoc` à la main, ni le contrôle de la CI qui la surveille.
+- La documentation est en Markdown, comme les ADR.
 
 ### Negative
 
-- `starlight` is a Node.js site to install, build and keep up to date,
-  even in a repository that has no other JavaScript.
-- Reading `docs/` and rendering Mermaid both take configuration Starlight
-  does not ship by default, and Mermaid goes through a third-party
-  integration.
-- `public` forbids the raw notes and internal details that a private
-  repository's documentation could usefully hold.
-- `[release, main]` doubles the site's build, and the default branch must
-  know how to build under another base path.
+- Le dépôt ne suit pas encore cette décision, et `ontrack check` échoue sur cette
+  ADR jusqu'à la conversion. Il faut convertir les pages AsciiDoc, l'interface et
+  la publication.
+- Les adresses des pages publiées changeront, sauf redirections.
+- Starlight ajoute un site Node.js à tenir à jour dans un dépôt PHP.
+- `public` interdit d'écrire un détail d'infrastructure ou une adresse interne
+  dans une page.
 
 ### Neutral
 
-- The language of the documentation is decided by
-  [ADR-0002](ADR-0002-localization.md), not here.
+- La langue de la documentation relève de
+  [ADR-0002, langue](ADR-0002-localization.md).
 
 ## Alternatives Considered
 

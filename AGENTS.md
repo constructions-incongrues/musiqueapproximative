@@ -32,6 +32,16 @@ tests:
   coverage_target: 90
 ```
 
+### Documentation (ontrack-engineering/ADR-0008-documentation)
+
+```yaml
+docs:
+  tool: starlight
+  root: docs/
+  audience: public
+  channels: [main]
+```
+
 ### Secrets (ontrack-engineering/ADR-0015-secrets)
 
 ```yaml
@@ -48,7 +58,6 @@ secrets:
 - Localization (ontrack-engineering/ADR-0002-localization)
 - Validation (ontrack-engineering/ADR-0005-validation)
 - Commits (ontrack-engineering/ADR-0006-commits)
-- Documentation (ontrack-engineering/ADR-0008-documentation)
 - Branching (ontrack-engineering/ADR-0009-branching)
 - Architecture documentation (ontrack-engineering/ADR-0010-architecture-documentation)
 - Forge and continuous integration (ontrack-engineering/ADR-0011-forge-and-ci)
