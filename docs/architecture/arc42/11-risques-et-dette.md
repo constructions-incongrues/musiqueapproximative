@@ -12,14 +12,14 @@
 
 ## Dette
 
-| Sujet            | État                                                                                           |
-| ---------------- | ---------------------------------------------------------------------------------------------- |
-| Discrétion       | Google Fonts voit chaque visite, et le site charge encore un ancien script de Google Analytics |
-| Session          | Une session s'ouvre à chaque requête, y compris pour l'API Subsonic                            |
-| Tirage au hasard | La base trie toute la table pour choisir un morceau                                            |
-| Liste complète   | La page de tous les morceaux n'est pas découpée                                                |
-| Pochettes        | Leur génération est coupée, le logo du site les remplace                                       |
-| Développement    | Le conteneur est en PHP 7.4, la production en 8.3                                              |
+| Sujet            | État                                                                                            |
+| ---------------- | ----------------------------------------------------------------------------------------------- |
+| Discrétion       | Le désastre « fish » affiche une animation servie par lottie.host, dont la licence est inconnue |
+| Session          | Une session s'ouvre à chaque requête, y compris pour l'API Subsonic                             |
+| Tirage au hasard | La base trie toute la table pour choisir un morceau                                             |
+| Liste complète   | La page de tous les morceaux n'est pas découpée                                                 |
+| Pochettes        | Leur génération est coupée, le logo du site les remplace                                        |
+| Développement    | Le conteneur est en PHP 7.4, la production en 8.3                                               |
 
 D'autres points sont notés dans [TODOS.md](../../../TODOS.md). Une partie est déjà réglée :
 vérifier dans le code avant de s'y fier. Le travail prévu est suivi dans

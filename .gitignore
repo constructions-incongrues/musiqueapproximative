@@ -47,10 +47,17 @@ coverage/
 .cache/
 tmp/
 
-# Outillage d'agents : les corps des compétences sont installés localement,
-# seul `skills-lock.json` est versionné — il déclare lesquelles, et à quelle version.
-.agents/
-.claude/skills/
+# Outillage d'agents (ADR-0017) : seules les compétences générées par OpenSpec sont
+# versionnées. Le corps est dans `.agents/skills/`, `.claude/skills/` y renvoie par un lien.
+/.agents/*
+!/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/.openspec-target
+!/.agents/skills/openspec
+!/.agents/skills/openspec-*
+/.claude/skills/*
+!/.claude/skills/openspec
+!/.claude/skills/openspec-*
 
 # Résidu de construction Antora. L'extension kroki écrit ses diagrammes sous
 # `modules/ROOT/pages/_images/` relativement au répertoire d'où `antora` est

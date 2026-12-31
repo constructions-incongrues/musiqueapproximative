@@ -8,7 +8,7 @@ modifier, plutôt que de le réécrire.
 | Longévité       | Garder Symfony 1 et Doctrine 1, joués par les tests sous quatre versions de PHP      | Une réécriture coûterait plus que l'entretien            |
 | Écoute continue | Le serveur rend des pages complètes, un script remplace leur contenu                 | La musique continue, et la page se lit sans JavaScript   |
 | Ouverture       | Les mêmes actions servent HTML, JSON, XSPF et Max                                    | Un format de plus ne demande pas une application de plus |
-| Discrétion      | Les bibliothèques JavaScript sont servies par le site                                | Aucun CDN ne voit passer les visiteurs                   |
+| Discrétion      | Les bibliothèques JavaScript et les polices sont servies par le site                 | Aucun CDN ne voit passer les visiteurs                   |
 | Réparable seul  | Une version mise en ligne par une fusion, un retour arrière en relançant un workflow | Aucune étape à retenir                                   |
 
 ## Les choix écartés

@@ -76,7 +76,7 @@ the means, never from the requirement.
 | Clé | Valeur | Constat |
 | --- | --- | --- |
 | `validation.boundary` | `symfony-validators` | en place dans l'admin (`src/lib/form/`) ; absent des adresses publiques, dont les actions lisent `getParameter()` directement |
-| `validation.data_files` | `json-schema` | trois schémas décrivent les désastres (`src/apps/frontend/config/desastres/schemas/`) ; seul l'éditeur les lit, rien ne les vérifie en CI |
+| `validation.data_files` | `json-schema` | trois schémas décrivent les désastres (`src/apps/frontend/config/desastres/schemas/`) ; la suite de tests les vérifie en CI (`DesastreSchemasTest.php`) |
 
 **Écart avec la recommandation :** elle nomme pydantic et zod, qui ne visent pas PHP. Les
 classes `sfValidator*` sont livrées avec Symfony 1.5 : rien à installer. Elles n'exportent
@@ -97,7 +97,8 @@ pas de schéma ; `src/web/openapi.yaml` décrit ce que le site répond.
 
 - Les adresses publiques existantes restent à reprendre : `c`, `q`, `format`, `random`,
   `current`, `md5sum`, `contributor`, `embed`, `url`.
-- Tant qu'aucun contrôle ne lit les schémas des désastres, une erreur y passe inaperçue.
+- Le vérificateur de schémas est écrit à la main (`src/test/lib/`) : un mot-clé nouveau dans un
+  schéma demande de l'y ajouter.
 
 ### Neutral
 

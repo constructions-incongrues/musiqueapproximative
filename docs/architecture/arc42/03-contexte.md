@@ -12,14 +12,12 @@ graph TB
   Cloudflare@{ shape: rectangle, label: "Cloudflare" }
   Gliche@{ shape: rectangle, label: "Gliche" }
   Jingles@{ shape: rectangle, label: "n8n" }
-  Fonts@{ shape: rectangle, label: "Google Fonts" }
   Visitor -. "`écoute et navigue`" .-> Site
   Contributor -. "`publie un morceau`" .-> Site
   Machine -. "`lit un flux, une API ou un morceau`" .-> Cloudflare
   Site -. "`demande pages et fichiers`" .-> Cloudflare
   Site -. "`demande un logo déformé`" .-> Gliche
   Site -. "`demande un texte à lire`" .-> Jingles
-  Site -. "`demande les polices`" .-> Fonts
   Cloudflare -. "`transmet les demandes`" .-> Site
   Github -. "`met une version en ligne`" .-> Site
   Github -. "`purge le cache`" .-> Cloudflare
@@ -46,12 +44,11 @@ Le contrat de ces adresses est [le fichier OpenAPI](../../../src/web/openapi.yam
 
 ## Services appelés
 
-| Service      | Rôle                            | Qui l'appelle                   | S'il ne répond pas              |
-| ------------ | ------------------------------- | ------------------------------- | ------------------------------- |
-| Cloudflare   | Cache et porte d'entrée         | Tous les visiteurs              | Le site est injoignable         |
-| Gliche       | Logo déformé, affiché au hasard | Le navigateur, les lecteurs RSS | Le logo manque                  |
-| n8n          | Texte lu par un désastre sonore | Le navigateur                   | Le désastre se tait             |
-| Google Fonts | Polices Arvo et Rambla          | Le navigateur                   | Une police de secours s'affiche |
+| Service    | Rôle                            | Qui l'appelle                   | S'il ne répond pas      |
+| ---------- | ------------------------------- | ------------------------------- | ----------------------- |
+| Cloudflare | Cache et porte d'entrée         | Tous les visiteurs              | Le site est injoignable |
+| Gliche     | Logo déformé, affiché au hasard | Le navigateur, les lecteurs RSS | Le logo manque          |
+| n8n        | Texte lu par un désastre sonore | Le navigateur                   | Le désastre se tait     |
 
 Gliche et n8n appartiennent au collectif. Le site lui-même n'appelle aucun de ces services
 pour produire une page. Les autres hôtes contactés sont tenus dans

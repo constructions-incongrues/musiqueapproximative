@@ -19,7 +19,6 @@ graph TB
   end
   Gliche@{ shape: rectangle, label: "Gliche" }
   Jingles@{ shape: rectangle, label: "n8n" }
-  Fonts@{ shape: rectangle, label: "Google Fonts" }
   Visitor -. "`écoute et navigue`" .-> Site.Browser
   Contributor -. "`publie un morceau`" .-> Site.Admin
   Cloudflare -. "`transmet les pages`" .-> Site.Frontend
@@ -33,7 +32,6 @@ graph TB
   Site.Browser -. "`demande pages et fichiers`" .-> Cloudflare
   Site.Browser -. "`demande un logo déformé`" .-> Gliche
   Site.Browser -. "`demande un texte à lire`" .-> Jingles
-  Site.Browser -. "`demande les polices`" .-> Fonts
 ```
 
 <!-- /vue -->

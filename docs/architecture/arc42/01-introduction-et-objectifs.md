@@ -23,7 +23,7 @@ Le détail de chaque comportement est dans [les spécifications](../../../opensp
 | 4        | Discrétion      | Consulter une page n'annonce pas le visiteur à un tiers                            |
 
 Les scénarios qui les vérifient sont dans [la section 10](10-exigences-de-qualite.md).
-Le dernier objectif n'est pas atteint : voir [la section 11](11-risques-et-dette.md).
+Le dernier objectif garde une exception : voir [la section 11](11-risques-et-dette.md).
 
 ## Parties prenantes
 

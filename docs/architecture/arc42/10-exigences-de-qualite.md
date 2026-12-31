@@ -11,7 +11,7 @@ Chaque scénario précise un objectif de [la section 1](01-introduction-et-objec
 | Longévité       | Une mise en ligne casse le site : un contrôle passe au rouge              | Workflow « Site en ligne », aussi chaque matin |
 | Ouverture       | Une réponse s'écarte du contrat OpenAPI : les tests échouent              | Test du contrat                                |
 | Ouverture       | Le contrat n'est plus servi en ligne : un contrôle passe au rouge         | Workflow « Contrat en production »             |
-| Discrétion      | Un désastre appelle un CDN : les tests échouent                           | Test des dépendances tierces                   |
+| Discrétion      | Un désastre appelle un CDN, ou une page Google Fonts : les tests échouent | Test des dépendances tierces                   |
 
 ## Ce qui n'est pas mesuré
 

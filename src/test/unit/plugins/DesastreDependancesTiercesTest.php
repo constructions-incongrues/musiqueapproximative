@@ -24,7 +24,7 @@
 
 require_once dirname(__FILE__).'/../../bootstrap/unit.php';
 
-$t = new lime_test(6);
+$t = new lime_test(8);
 
 $racine = realpath(dirname(__FILE__).'/../../..');
 
@@ -176,3 +176,36 @@ $t->is_deeply(
   array('lottie.host' => 'fish.js'),
   'la seule exception ecrite est lottie.host, et il n en apparait pas de nouvelle'
 );
+
+// ---------------------------------------------------------------------------
+// 6. Les polices du site : ni les gabarits ni les feuilles de style n'appellent Google
+//    Fonts, et les fichiers que polices.css declare sont verses avec leur licence.
+// ---------------------------------------------------------------------------
+
+$appels = array();
+foreach (array('apps/frontend/templates/*.php', 'apps/frontend/modules/*/templates/*.php', 'web/frontend/assets/stylesheets/*.css', 'web/theme/*/*.css') as $motif) {
+  foreach (glob($racine.'/'.$motif) as $fichier) {
+    // Sans le protocole : les appels retires s'ecrivaient `//fonts.googleapis.com`.
+    if (preg_match('#fonts\.(googleapis|gstatic)\.com#', file_get_contents($fichier))) {
+      $appels[] = substr($fichier, strlen($racine) + 1);
+    }
+  }
+}
+
+$t->is_deeply($appels, array(), 'aucun gabarit ni aucune feuille de style n appelle Google Fonts');
+
+$feuille = $racine.'/web/frontend/assets/stylesheets/polices.css';
+preg_match_all('#url\("([^"]+)"\)#', file_get_contents($feuille), $m);
+
+$manquants = count($m[1]) ? array() : array('aucune police declaree');
+foreach ($m[1] as $chemin) {
+  $police = dirname($feuille).'/'.$chemin;
+  $licence = preg_replace('#-latin(-ext)?\.woff2$#', '.LICENSE.txt', $police);
+  foreach (array($police, $licence) as $attendu) {
+    if (!is_file($attendu)) {
+      $manquants[] = basename($attendu);
+    }
+  }
+}
+
+$t->is_deeply($manquants, array(), 'les polices declarees sont versees, chacune avec sa licence');

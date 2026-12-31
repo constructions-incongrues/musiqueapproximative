@@ -82,9 +82,6 @@ model {
   jingles = external 'n8n' {
     description 'Textes des jingles, service du collectif'
   }
-  fonts = external 'Google Fonts' {
-    description 'Polices Arvo et Rambla'
-  }
   github = external 'GitHub' {
     description 'Code, contrôles et versions'
   }
@@ -96,7 +93,6 @@ model {
   site.browser -> cloudflare 'demande pages et fichiers'
   site.browser -> gliche 'demande un logo déformé'
   site.browser -> jingles 'demande un texte à lire'
-  site.browser -> fonts 'demande les polices'
 
   cloudflare -> site.frontend 'transmet les pages'
   cloudflare -> site.tracks 'lit un morceau'

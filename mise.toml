@@ -49,6 +49,10 @@ run = [
   "node docs/architecture/generate-views.mjs",
 ]
 
+[tasks.openspec]
+description = "Régénère les compétences OpenSpec, après une nouvelle version dans package.json"
+run = "npx --no-install openspec update --force"
+
 [tasks.build]
 description = "Construit l'image Docker de développement ; la production n'a rien à construire"
 run = "make build PROFILE=musiqueapproximative.localhost"
