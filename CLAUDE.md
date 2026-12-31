@@ -124,8 +124,8 @@ External service `https://gliche.constructions-incongrues.net/` is hit with `see
 
 Conventions are imported from the `ontrack-engineering` track into
 `docs/adr/ontrack-engineering/`. The root `package.json` exists only for this: the
-site has no JavaScript build. Plesk pulls these files with the rest of `main` but does
-not serve them (the web root is `src/web/`).
+site has no JavaScript build. Plesk pulls these files with the rest of the `production`
+branch but does not serve them (the web root is `src/web/`).
 
 - An ADR listed under "Not yet decided" is a proposal, **not a rule**: what this file
   and `CONTRIBUTING.adoc` say prevails until the maintainer rules on it.

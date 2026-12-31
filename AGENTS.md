@@ -114,6 +114,19 @@ forge:
 
 - Pin an action to the commit its tag points to, read from the action's repository (`git ls-remote https://github.com/<owner>/<repo> refs/tags/<tag>`, the `^{}` line for an annotated tag), never from memory; when you cannot read it, write no SHA and say which pins are missing.
 
+### Delivery (ontrack-engineering/ADR-0012-delivery)
+
+```yaml
+delivery:
+  target: platform
+  environments: [{ name: production, trigger: tag }]
+  release_tool: release-please
+  release_notes: changelog
+  registry: none
+deployment:
+  manifests: none
+```
+
 ### Secrets (ontrack-engineering/ADR-0015-secrets)
 
 ```yaml
@@ -202,7 +215,6 @@ tasks:
 
 ### Not yet decided
 
-- Delivery (ontrack-engineering/ADR-0012-delivery)
 - Frontend (ontrack-engineering/ADR-0013-frontend)
 - Work tracking (ontrack-engineering/ADR-0014-work-tracking)
 - Agent tooling (ontrack-engineering/ADR-0017-agent-tooling)

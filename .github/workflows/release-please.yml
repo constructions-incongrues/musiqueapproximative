@@ -55,3 +55,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.release-please.outputs.tag }}
         run: gh release upload "$TAG" sbom.cdx.json --clobber
+
+  # ADR-0012 : une version publiée part en ligne.
+  mise-en-ligne:
+    name: Mise en ligne
+    needs: release-please
+    if: needs.release-please.outputs.publiee == 'true'
+    permissions:
+      contents: write
+    # `$/`, que zizmor préfère, est encore refusé par actionlint.
+    uses: ./.github/workflows/mise-en-ligne.yml # zizmor: ignore[self-repository]
+    with:
+      version: ${{ needs.release-please.outputs.tag }}
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}

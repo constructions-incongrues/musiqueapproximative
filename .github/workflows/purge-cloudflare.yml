@@ -25,9 +25,25 @@ name: Purge Cloudflare
 # compare les octets servis par Cloudflare a ceux du depot. Une purge trop tot se voit
 # et se rejoue.
 
+#
+# Depuis l'ADR-0012, Plesk suit `production` et non plus `main` : ce workflow est appele
+# par `mise-en-ligne.yml`, apres chaque version.
+
 on:
-  push:
-    branches: [main]
+  workflow_call:
+    inputs:
+      avant:
+        description: Commit en ligne avant, vide a la premiere mise en ligne
+        type: string
+      apres:
+        description: Commit mis en ligne
+        type: string
+        required: true
+    secrets:
+      CLOUDFLARE_API_TOKEN:
+        required: true
+      CLOUDFLARE_ZONE_ID:
+        required: true
   workflow_dispatch: {}
 
 permissions:
@@ -60,6 +76,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # `git diff` entre l'avant et l'apres de la poussee : il faut l'historique.
+          ref: ${{ inputs.apres || 'production' }}
           fetch-depth: 0
           persist-credentials: false
 
@@ -85,10 +102,11 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
-          AVANT: ${{ github.event.before }}
-          APRES: ${{ github.sha }}
+          AVANT: ${{ inputs.avant }}
+          APRES: ${{ inputs.apres }}
         run: |
           set -u
+          APRES="${APRES:-$(git rev-parse HEAD)}"
 
           purger() {
             reponse=$(curl -sS --max-time 30 -X POST \

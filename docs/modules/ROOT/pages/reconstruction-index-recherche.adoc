@@ -26,7 +26,7 @@ l'encodage de connexion devait attendre la conversion des tables ; ici un index 
 serait à refaire.
 ====
 
-Le déploiement n'exécute aucune migration — Plesk tire `main`, un point c'est tout. La
+Le déploiement n'exécute aucune migration — Plesk tire le code, un point c'est tout. La
 reconstruction se lance donc à la main, par le détenteur des accès.
 
 == Mesurer avant

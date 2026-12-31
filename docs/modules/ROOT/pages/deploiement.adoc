@@ -38,18 +38,30 @@ Détail complet et étapes suivantes : xref:api-subsonic.adoc[].
 
 == Comment la mise en ligne se produit
 
-**Plesk tire `main` à chaque poussée.** Il n'y a pas de geste de mise en ligne :
-une fusion sur `main` *est* une mise en production. Mesure du 2026-08-19, commit
+**Le site est mis à jour à chaque version** (ADR-0012, décidé le 2026-12-31). Fusionner sur
+`main` ne change rien au site. Fusionner la PR de release crée le tag, puis
+`.github/workflows/mise-en-ligne.yml` déplace la branche `production` sur ce tag, purge
+Cloudflare et vérifie que le site répond.
+
+[IMPORTANT]
+====
+Ceci vaut une fois Plesk réglé sur la branche `production`, dans son extension Git. Tant
+qu'il suit encore `main`, chaque fusion met en ligne. Retirer cet encadré après la bascule.
+====
+
+Pour revenir à une version antérieure : onglet « Actions », workflow « Mise en ligne »,
+« Run workflow », et donner le tag voulu. Le code recule, pas la base de données.
+
+**Plesk tire sa branche à chaque poussée.** Mesure du 2026-08-19, commit
 `ba9d5c2` : poussé à 04:37:15 UTC, fichier écrit sur l'origine à 04:37:20 —
 cinq secondes.
 
 Conséquences, qui expliquent plusieurs choix du dépôt :
 
 * Aucune migration de schéma ne s'exécute au déploiement. Il faut la passer à la
-  main **avant** la fusion (voir l'encadré en tête de page).
+  main **avant** la mise en ligne (voir l'encadré en tête de page).
 * Le dépôt ne porte **aucune étape de mise en ligne** où accrocher une commande. Ce
-  qui doit suivre un déploiement s'accroche à un workflow GitHub déclenché sur
-  `push`, ou aux « actions de déploiement supplémentaires » de l'extension Git de
+  qui doit suivre un déploiement s'accroche à `mise-en-ligne.yml`, ou aux « actions de déploiement supplémentaires » de l'extension Git de
   Plesk.
 * Ces actions Plesk sont au nombre de trois depuis le 2026-12-31, dans cet ordre :
   `composer install`, `symfony cc`, puis la purge de Cloudflare. Avant cette date,
@@ -82,8 +94,8 @@ Trois couches, indépendantes, à ne pas confondre quand un fichier ne bouge pas
 
 Ce qui les traite :
 
-* `.github/workflows/purge-cloudflare.yml` purge la zone après chaque poussée sur
-  `main`, puis **vérifie** que les octets servis par Cloudflare sont ceux du dépôt.
+* `.github/workflows/purge-cloudflare.yml` purge la zone après chaque mise en
+  ligne, puis **vérifie** que les octets servis par Cloudflare sont ceux du dépôt.
   Il a besoin de deux secrets : `CLOUDFLARE_API_TOKEN` (permission
   « Zone / Cache Purge ») et `CLOUDFLARE_ZONE_ID`.
 * Les assets de désastre portent une empreinte `?v=<date du fichier>`, posée par
@@ -137,7 +149,7 @@ personne ne demande, et on conclut à tort que le déploiement est bon.
 
 == Déploiement par rsync (déprécié)
 
-`make deploy` n'est plus le chemin de mise en ligne : Plesk tire `main` tout seul.
+`make deploy` n'est plus le chemin de mise en ligne : Plesk tire `production` tout seul.
 La cible reste décrite ici parce qu'elle peut encore pousser ce que `git` ne porte
 pas. Pour `src/vendor`, Plesk s'en charge depuis le 2026-12-31.
 
@@ -190,8 +202,8 @@ ant configure build deploy -Dprofile=pastishosting
 
 == Vérifications post-déploiement
 
-`.github/workflows/site-en-ligne.yml` interroge la production après chaque poussée sur
-`main`, puis chaque matin : la page d'accueil, le flux RSS, l'API Subsonic et la connexion
+`.github/workflows/site-en-ligne.yml` interroge la production après chaque mise en
+ligne, puis chaque matin : la page d'accueil, le flux RSS, l'API Subsonic et la connexion
 à la base. Il passe au rouge si l'une d'elles ne répond pas. Il ne sait pas dire *quelle*
 version est servie : un déploiement que Plesk n'aurait pas tiré le laisse vert.
 

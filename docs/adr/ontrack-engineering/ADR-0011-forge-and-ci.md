@@ -50,7 +50,7 @@ La recommandation est adoptée telle quelle.
 
 **Règles.**
 
-1. La production ne part que de `main`.
+1. La production ne part que d'une version, taguée sur `main` ([ADR-0012](ADR-0012-delivery.md)).
 2. Les secrets vivent dans les secrets de GitHub, jamais dans un fichier. Un agent donne
    leur nom, une personne saisit leur valeur.
 3. Les actions sont épinglées par empreinte, celles de `actions/*` comprises, et les

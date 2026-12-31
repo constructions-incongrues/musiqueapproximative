@@ -6,28 +6,28 @@ summary: >-
   Rule what the repository ships, how a version is produced and where it
   is deployed. Recommended: release-please, with release notes written for
   consumers.
-status: proposed
+status: accepted
 revision: 3
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0012
 traits:
   delivery:
-    target:
-    environments:
-    release_tool:
-    release_notes:
-    registry:
+    target: platform
+    environments: [{ name: production, trigger: tag }]
+    release_tool: release-please
+    release_notes: changelog
+    registry: none
   deployment:
-    manifests:
+    manifests: none
 ---
 
 # Delivery
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -51,135 +51,46 @@ departure, declared in your own ADR.
 
 ## Decision
 
-**What ontrack-engineering recommends, and why.**
+**Ce que ce dépôt décide.**
 
-| Key | Recommended value | Reason |
+| Clé | Valeur | Constat |
 | --- | --- | --- |
-| `delivery.target` | *no recommendation* | it describes what this repository ships, which ontrack-engineering cannot know. It is the trait that changes most what an agent writes: an image job, platform configuration, a publish job, or nothing |
-| `delivery.environments` | staging on `merge`, production on `tag` | staging should mirror the default branch with no extra step; production runs a named version, so a rollback has a target. **The list itself is asked, never guessed** |
-| `delivery.release_tool` | `release-please` | ontrack-engineering assumes GitHub. There, it is the most widely used tool that turns Conventional Commits into a version, a changelog and a release pull request |
-| `delivery.release_notes` | `highlights` | a generated changelog lists commits, for whoever maintains the repository; it does not tell a consumer what the release brings or what they must do. A short text that heads the release does, and only a reader of the whole release can write it |
-| `delivery.registry` | *a form, not a value*: an address such as `ghcr.io/<owner>` | needed as soon as `delivery.target` is `container`; GitHub's registry needs no other account |
-| `deployment.manifests` | *a form, not a value*: a relative path or a URL | the form decides the pipeline (below), and only this repository knows where its manifests live |
+| `delivery.target` | `platform` | Plesk tire le code, installe les bibliothèques et sert le site |
+| `delivery.environments` | production, au tag | nouveau : jusqu'ici, chaque fusion sur `main` mettait en ligne |
+| `delivery.release_tool` | `release-please` | en place |
+| `delivery.release_notes` | `changelog` | observé : le journal généré, seul |
+| `delivery.registry` | `none` | aucune image n'est publiée |
+| `deployment.manifests` | `none` | les réglages de Plesk vivent dans son panneau |
 
-**`delivery.target` says what leaves the repository.**
+**Écart avec la recommandation :** pas de préproduction, et pas de texte d'accompagnement
+par version. Aucun des deux n'existe aujourd'hui.
 
-- **`container`:** an image is built and pushed to `delivery.registry`, and
-  manifests describe how it runs (Kubernetes or another orchestrator).
-- **`platform`:** a platform builds and runs the code itself (Vercel,
-  Netlify, Fly.io, Render, Cloudflare Pages…). The agent writes the
-  platform's declaration, not manifests, and there is no image job.
-- **`package`:** the repository publishes a package (npm, PyPI…). Its one
-  environment is the registry it publishes to, triggered on `tag`.
-- **`none`:** nothing is deployed.
+**Règles.**
 
-The trait exists because `deployment.manifests: none` alone cannot tell
-"deploys without manifests" from "deploys nothing".
-
-**The form of `deployment.manifests` decides the pipeline**
-([ADR-0011](ADR-0011-forge-and-ci.md)):
-
-- **A relative path:** the manifests are here, and the pipeline applies
-  them, with one deploy job per environment.
-- **A URL:** the manifests live in another repository. The pipeline
-  proposes a change there and has no deploy job here; merging over there is
-  the deployment (GitOps).
-- **`none`:** nothing is applied.
-
-Write URLs with their scheme (`https://`, `ssh://`, or `git@host:path`).
-Without one, `forge.example.test/group/repo` is a valid relative path. If the
-value is neither form, or is a relative path to a directory that does not
-exist, the agent stops and asks, writing nothing. With a URL, an
-environment's trigger describes what triggers the *proposal*, not the
-deployment. Keeping manifest sources here and pushing rendered output
-elsewhere is not covered: declare it in your own ADR.
-
-**`manual` is not `none`.** `manual` means versions are made by hand (number,
-changelog, tag). `none` means there are no versions at all. A repository
-that publishes a package rules `manual`, never `none`. A tool that does
-only half the job (publishes without a changelog) still counts: say
-"changelog by hand" under Consequences.
-
-**`delivery.release_notes` says what comes with a version.**
-
-- **`changelog`:** the changelog `delivery.release_tool` generates, alone.
-  Nothing is done when a release is made.
-- **`highlights`:** the changelog, plus a short text for readers that heads
-  the release's notes on the forge. It says what the release brings and what
-  a consumer must do. In a repository that ships ADRs, it names every ADR
-  the release revises. With `release-please`, write it once the tag exists,
-  and prepend it to the GitHub release (`gh release edit`). release-please
-  rewrites its release pull request at every merge, so text written there is
-  lost. A
-  release is not finished until its highlights are written.
-- **`none`:** there are no versions. It goes with
-  `delivery.release_tool: none`.
-
-**Before 1.0.0, a breaking change gives a minor version.** With
-`release-please`, a repository whose current version is below 1.0.0 sets
-`"bump-minor-pre-major": true` in `release-please-config.json`. Without it,
-the first breaking change in a 0.x repository releases 1.0.0, a promise of
-stability nobody decided. Going to 1.0.0 stays a deliberate act
-(a `Release-As: 1.0.0` footer), after which the option no longer applies. A
-repository already at 1.0.0 or above does not set it.
-
-**A change is done in its own pull request.** Its last tasks are:
-
-1. **Once a pipeline file exists**, check that it passes on the pull
-   request, even when there is no deploy job.
-2. **Update the documentation the change makes false**, in the same pull
-   request: a page, the README, an example. Not in a later one, and not at
-   release time.
-
-With [ADR-0016](ADR-0016-changes.md)'s `changes.framework: openspec`, the
-change is also archived in that same pull request.
-
-Whatever a check can verify belongs in a check, so the pipeline catches it
-next time; review covers the rest. Nothing else waits for the release,
-except the highlights when `delivery.release_notes` is `highlights`.
-
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root. It reads the keys you ruled and checks
-only that the files they imply are committed, not what those files say:
-
-- `delivery.release_tool`: with `release-please`, a workflow uses
-  `googleapis/release-please-action`;
-- `delivery.target`: with `container`, a `Dockerfile` or `Containerfile`;
-- `deployment.manifests`: with a relative path, at least one committed file
-  under it. A URL has nothing to check.
-
-Any other value has nothing to check, and passes.
-
-With ADR-0011's `forge.vendor: gitlab`, `release-please` is not measured: the check says
-so, and passes without reading anything for it.
+1. Plesk suit la branche `production`. Seul `.github/workflows/mise-en-ligne.yml` la
+   déplace, vers le tag d'une version : personne n'y pousse.
+2. Fusionner la pull request de version met en ligne : c'est une décision du mainteneur.
+3. Revenir en arrière, c'est relancer ce workflow avec un tag antérieur. La base de données
+   ne recule pas.
+4. Une montée Composer porte le type `fix`, pour donner lieu à une version.
+5. Une documentation rendue fausse par un changement se corrige dans la même pull request.
 
 ## Consequences
 
 ### Positive
 
-- An agent knows what a merge puts in service and what makes a version,
-  without asking at every change.
-- Production runs named versions, so a rollback has a target and a
-  changelog.
-- The pipeline's jobs follow from these keys (ADR-0011), so they are not
-  invented.
+- Le site tourne sur une version nommée, avec une version précédente où revenir.
+- Les fusions courantes, correctifs automatiques compris, n'atteignent plus les visiteurs
+  sans un geste du mainteneur.
 
 ### Negative
 
-- Deploying production on `tag` adds a step after every merge that should
-  ship.
-- `release-please` ties version history to commit messages: a badly typed
-  merge message produces a wrong version (see ADR-0006 on `commitlint`).
+- Un correctif attend la fusion de la pull request de version, celui d'une faille aussi.
+- Le réglage de la branche dans Plesk se fait à la main, et rien dans le dépôt ne le vérifie.
 
 ### Neutral
 
-- Some repositories do not deploy themselves: `platform` with the platform's
-  own Git integration, or GitOps elsewhere. There, what happens after the
-  merge is outside this repository, and is not checked here.
+- `main` peut être en avance sur le site : la version en ligne se lit sur `production`.
 
 ## Alternatives Considered
 

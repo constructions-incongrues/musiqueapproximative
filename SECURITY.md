@@ -7,4 +7,4 @@ seuls les mainteneurs le lisent.
 Dites ce qui est touché, comment le reproduire et ce qu'on peut en tirer. La faille n'est
 rendue publique qu'une fois corrigée.
 
-Seule la version en ligne, celle de la branche `main`, reçoit des correctifs.
+Seule la dernière version publiée, celle qui est en ligne, reçoit des correctifs.

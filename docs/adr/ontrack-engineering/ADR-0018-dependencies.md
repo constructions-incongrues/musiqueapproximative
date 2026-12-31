@@ -93,8 +93,8 @@ La recommandation est adoptée telle quelle.
 
 **Règles.**
 
-1. Aucune fusion automatique sans contrôle bloquant. Fusionner sur `main` met en ligne :
-   le workflow lit le ruleset et ne fusionne rien si `Verdict des tests` n'y est pas exigé.
+1. Aucune fusion automatique sans contrôle bloquant. Le correctif part en
+   ligne avec la version suivante ([ADR-0012](ADR-0012-delivery.md)) : le workflow lit le ruleset et ne fusionne rien si `Verdict des tests` n'y est pas exigé.
 2. Trois jours d'attente entre la sortie d'une version et sa proposition, écrits dans
    `.github/dependabot.yml`.
 3. Les montées d'actions GitHub ne se fusionnent jamais seules.

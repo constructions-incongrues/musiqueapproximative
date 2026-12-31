@@ -1,8 +1,7 @@
 name: Fusion des correctifs Dependabot
 
 # ADR-0018 : une montée de correctif (patch) dont les tests passent se fusionne seule.
-# Fusionner sur `main` met en ligne, puisque Plesk tire la branche : ce workflow ne fait
-# donc rien tant que `Verdict des tests` n'est pas exigé par le ruleset. Sans cette
+# Elle part en ligne avec la version suivante (ADR-0012). Ce workflow ne fait rien tant que `Verdict des tests` n'est pas exigé par le ruleset. Sans cette
 # exigence, `--auto` n'attendrait que `Validation du code`, qui ne lance aucun test.
 #
 # Les montées d'actions GitHub, mineures et majeures restent à fusionner à la main.

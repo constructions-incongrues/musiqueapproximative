@@ -25,6 +25,12 @@ updates:
       interval: weekly
     cooldown:
       default-days: 3
+    # `fix`, pour que release-please propose une version : sans elle, une bibliothèque
+    # corrigée n'atteindrait pas le site (ADR-0012).
+    commit-message:
+      prefix: fix
+      prefix-development: build
+      include: scope
     groups:
       # Les correctifs à part : ils se fusionnent seuls (ADR-0018), pas les mineures.
       composer-correctifs:

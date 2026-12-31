@@ -1,8 +1,8 @@
 name: Site en ligne
 
-# Une fusion sur `main` EST une mise en production : Plesk tire la branche en quelques
-# secondes, sans rien vérifier. Jusqu'ici, aucun contrôle ne demandait ensuite au site
-# s'il répondait encore :
+# Plesk tire la branche `production` en quelques secondes, sans rien vérifier.
+# `mise-en-ligne.yml` appelle ce contrôle après chaque version, parce qu'aucun autre ne
+# demande au site s'il répond encore :
 #
 #   - `purge-cloudflare.yml` ne compare que les fichiers statiques modifiés ;
 #   - `contrat-production.yml` ne tourne qu'une fois par jour, et traite délibérément une
@@ -15,8 +15,11 @@ name: Site en ligne
 # poussée, l'ancienne version répond et il passe au vert.
 
 on:
-  push:
-    branches: [main]
+  workflow_call:
+    inputs:
+      attendre_plesk:
+        type: boolean
+        default: false
   schedule:
     - cron: 30 6 * * *
   workflow_dispatch: {}
@@ -36,7 +39,7 @@ jobs:
 
     steps:
       - name: Laisser Plesk tirer
-        if: github.event_name == 'push'
+        if: inputs.attendre_plesk
         run: sleep 45
 
       - name: Interroger les pages

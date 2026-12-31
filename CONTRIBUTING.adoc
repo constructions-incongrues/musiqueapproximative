@@ -109,7 +109,7 @@ Les releases sont gérées automatiquement par https://github.com/googleapis/rel
 . *Commits* : Utilisez Conventional Commits pour tous vos commits
 . *PR automatique* : Release Please crée automatiquement une PR de release
 . *Changelog* : Le CHANGELOG.adoc est généré automatiquement
-. *Merge* : Quand la PR de release est mergée, une nouvelle version est créée avec un tag Git
+. *Merge* : Quand la PR de release est mergée, une nouvelle version est créée avec un tag Git, puis mise en ligne
 
 === Versioning
 
