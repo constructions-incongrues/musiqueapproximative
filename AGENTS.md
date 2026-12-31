@@ -70,6 +70,14 @@ changes:
   schema: spec-driven-with-adr
 ```
 
+### Dependencies (ontrack-engineering/ADR-0018-dependencies)
+
+```yaml
+dependencies:
+  updater: dependabot
+  automerge: patch
+```
+
 ### License (ontrack-engineering/ADR-0023-license)
 
 ```yaml
@@ -105,7 +113,6 @@ tasks:
 - Frontend (ontrack-engineering/ADR-0013-frontend)
 - Work tracking (ontrack-engineering/ADR-0014-work-tracking)
 - Agent tooling (ontrack-engineering/ADR-0017-agent-tooling)
-- Dependencies (ontrack-engineering/ADR-0018-dependencies)
 - Vulnerabilities (ontrack-engineering/ADR-0019-vulnerabilities)
 - Adding a dependency (ontrack-engineering/ADR-0020-adding-dependencies)
 - Build provenance (ontrack-engineering/ADR-0021-build-provenance)

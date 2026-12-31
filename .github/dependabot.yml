@@ -4,6 +4,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 3
     ignore:
       # Le `Dockerfile` épingle `php:7.4.33`, et `src/composer.json` exige
       # `php: ^7.4`. Le socle Symfony 1.5 / Doctrine 1.4 ne passe pas en 8.x sans
@@ -21,9 +23,14 @@ updates:
     directory: /src
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 3
     groups:
+      # Les correctifs à part : ils se fusionnent seuls (ADR-0018), pas les mineures.
+      composer-correctifs:
+        update-types: [patch]
       composer-mineures:
-        update-types: [minor, patch]
+        update-types: [minor]
     ignore:
       # La production tourne en PHP 7.4. `symfony/process` 6 exige PHP 8.1, et 8.x
       # PHP 8.4 : ces montées échouent à l'installation (#259). La branche 5.4 est la
@@ -35,6 +42,21 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 3
     groups:
       actions-mineures:
         update-types: [minor, patch]
+
+  # `package.json` ne porte que l'outillage du dépôt : le site n'a pas de build JavaScript.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    groups:
+      npm-correctifs:
+        update-types: [patch]
+      npm-mineures:
+        update-types: [minor]

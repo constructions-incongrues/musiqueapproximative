@@ -6,23 +6,23 @@ summary: >-
   Keep dependencies pinned and updated by a bot. Recommended: Dependabot,
   with a three-day cooldown, and automerge for patches that pass the
   checks.
-status: proposed
+status: accepted
 revision: 2
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0018
 traits:
   dependencies:
-    updater:
-    automerge:
+    updater: dependabot
+    automerge: patch
 ---
 
 # Dependencies
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -82,107 +82,47 @@ repository current. Nor is adding a new dependency: that is
 
 What is yours to decide is the tool, and how far automerge goes.
 
-**What ontrack-engineering recommends, and why.**
+**Ce que ce dépôt décide.**
 
-| Key | Recommended value | Reason |
+| Clé | Valeur | Constat |
 | --- | --- | --- |
-| `dependencies.updater` | `dependabot` | GitHub is the forge (ADR-0011), so it is built in: no third-party app holds write access to the repository |
-| `dependencies.automerge` | `patch` | a patch that passes the required checks does not deserve a reader; a minor sometimes does, a major always |
+| `dependencies.updater` | `dependabot` | en place : `.github/dependabot.yml` ; npm y est ajouté avec cette décision |
+| `dependencies.automerge` | `patch` | `.github/workflows/dependabot-fusion.yml` arrive avec cette décision, inactif tant que `Verdict des tests` n'est pas exigé sur `main` |
 
-**Dependabot does not merge by itself.** Automerge is a workflow you write,
-and that workflow obeys ADR-0011 like any other:
+La recommandation est adoptée telle quelle.
 
-- it runs on `pull_request`, never `pull_request_target` (rule 5), and only
-  when the pull request's author is `dependabot[bot]`;
-- it reads the update type with `dependabot/fetch-metadata`, pinned by SHA
-  (rule 3), and acts only on `version-update:semver-patch` (or `-minor`
-  if you ruled `minor`) and never on the `github-actions` ecosystem;
-- it declares its `permissions:` (`contents: write`,
-  `pull-requests: write`) instead of relying on defaults;
-- it runs `gh pr merge --auto` with the merge method ruled in
-  [ADR-0009](ADR-0009-branching.md). `--auto` merges only once the
-  required checks pass, and needs "Allow auto-merge" turned on in the
-  repository settings.
+**Règles.**
 
-Workflows triggered by Dependabot see Dependabot secrets, not Actions
-secrets. This one needs none.
+1. Aucune fusion automatique sans contrôle bloquant. Fusionner sur `main` met en ligne :
+   le workflow lit le ruleset et ne fusionne rien si `Verdict des tests` n'y est pas exigé.
+2. Trois jours d'attente entre la sortie d'une version et sa proposition, écrits dans
+   `.github/dependabot.yml`.
+3. Les montées d'actions GitHub ne se fusionnent jamais seules.
+4. Les montées mineures et majeures sont relues par une personne.
+5. Les écosystèmes suivis découlent des fichiers du dépôt : `docker`, `composer`, `npm`,
+   `github-actions`.
 
-**What `dependabot` looks like in practice**, for a repository with a
-`package.json` and workflows:
-
-```yaml
-# .github/dependabot.yml
-version: 2
-updates:
-  - package-ecosystem: npm
-    directory: /
-    schedule:
-      interval: weekly
-    cooldown:
-      default-days: 3
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: weekly
-    cooldown:
-      default-days: 3
-```
-
-**Dependabot updates a SHA pin, it does not create one.** An action
-written `@v4` stays a tag; rule 3 of ADR-0011 is still enforced by review.
-
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root. It reads the keys you ruled and checks
-that the files they imply are committed, not what those files say:
-
-- `dependencies.updater`: with `dependabot`, `.github/dependabot.yml` (or
-  `.yaml`); with `renovate`, a `renovate.json`, `renovate.json5`,
-  `.renovaterc`, `.renovaterc.json`, or one of the first two under `.github/`;
-- `dependencies.automerge`: with `patch` or `minor` and `dependabot`, a
-  workflow uses `dependabot/fetch-metadata`. **In GitHub Actions**, it also
-  reads that "Allow auto-merge" is on in the repository settings, which
-  `gh pr merge --auto` needs and which changes with no pull request. Give the
-  step the job's token (`GH_TOKEN: ${{ github.token }}`); read access is
-  enough. Outside GitHub Actions, the setting is not read. With `renovate`,
-  automerge lives in its configuration and has nothing to check.
-
-`none` has nothing to check: a `.github/dependabot.yml` left behind after
-ruling `none` is not reported.
-
-Any other value has nothing to check, and passes.
-
-With ADR-0011's `forge.vendor: gitlab`, `dependabot` is not measured: the check says
-so, and passes without reading anything for it.
+Les outils que mise installe ne sont pas suivis : voir [ADR-0025](ADR-0025-tools.md).
 
 ## Consequences
 
 ### Positive
 
-- An agent knows which bot pull requests it may leave to merge on their
-  own, and which wait for a person.
-- SHA pins and lockfiles move forward without anyone remembering to do it.
-- Automerge cannot outrun the pipeline: it exists only where a red check
-  blocks the merge.
+- Les correctifs, de sécurité compris, n'attendent plus une relecture.
 
 ### Negative
 
-- The automerge workflow is code with write permissions, to keep under
-  ADR-0011's rules like any other.
-- Action updates and majors remain manual merges, and they pile up if
-  nobody reads them.
-- A patch that passes the checks can still be wrong; the cooldown narrows
-  the window, it does not close it.
-- Dependabot does not pin a tag to a SHA: rule 3 of ADR-0011 stays a review
-  check.
+- Un correctif fusionné seul part en ligne sans que personne ne l'ait lu. Les tests sont
+  la seule barrière, et leur couverture n'est pas mesurée
+  ([ADR-0007](ADR-0007-tests.md)).
+- La fusion est demandée avec le jeton du workflow. GitHub peut ne pas déclencher les
+  workflows qui suivent une fusion faite ainsi (purge de Cloudflare, contrôle du site,
+  release-please) : à vérifier sur la première.
 
 ### Neutral
 
-- Security alerts and the repository's Dependabot settings live on
-  GitHub, outside the repository and outside this ADR.
+- Les correctifs ont leur propre groupe : une montée mineure dans le même lot les
+  retiendrait.
 
 ## Alternatives Considered
 
