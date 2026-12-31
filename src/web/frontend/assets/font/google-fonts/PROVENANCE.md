@@ -1,10 +1,10 @@
 # Arvo v23 et Rambla v14 — polices versionnées
 
-| Fichier | Octets | sha256 |
-| --- | --- | --- |
-| `arvo-v23-latin.woff2` | 17268 | `b4eb4284188dcd4a4643d900bbe50b2d6b336afeb7c126eace219276b5d30521` |
-| `rambla-v14-latin.woff2` | 10944 | `7c852c25498a31ecba8d03614a7375aff0a653911fb8210e3e5ea1a586f374e8` |
-| `rambla-v14-latin-ext.woff2` | 1280 | `6b75e079d4eff6f8ce4bb62a7ed41e35904de118d36453234fa88892070f52bc` |
+| Fichier                      | Octets | sha256                                                             |
+| ---------------------------- | ------ | ------------------------------------------------------------------ |
+| `arvo-v23-latin.woff2`       | 17268  | `b4eb4284188dcd4a4643d900bbe50b2d6b336afeb7c126eace219276b5d30521` |
+| `rambla-v14-latin.woff2`     | 10944  | `7c852c25498a31ecba8d03614a7375aff0a653911fb8210e3e5ea1a586f374e8` |
+| `rambla-v14-latin-ext.woff2` | 1280   | `6b75e079d4eff6f8ce4bb62a7ed41e35904de118d36453234fa88892070f52bc` |
 
 Source : les fichiers que Google Fonts servait au site le 2026-12-31, sans modification.
 Adresses : <https://fonts.googleapis.com/css?family=Arvo> et
