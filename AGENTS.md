@@ -25,6 +25,13 @@ languages:
     name: PHP
 ```
 
+### Tests (ontrack-engineering/ADR-0007-tests)
+
+```yaml
+tests:
+  coverage_target: 90
+```
+
 ### Secrets (ontrack-engineering/ADR-0015-secrets)
 
 ```yaml
@@ -41,7 +48,6 @@ secrets:
 - Localization (ontrack-engineering/ADR-0002-localization)
 - Validation (ontrack-engineering/ADR-0005-validation)
 - Commits (ontrack-engineering/ADR-0006-commits)
-- Tests (ontrack-engineering/ADR-0007-tests)
 - Documentation (ontrack-engineering/ADR-0008-documentation)
 - Branching (ontrack-engineering/ADR-0009-branching)
 - Architecture documentation (ontrack-engineering/ADR-0010-architecture-documentation)

@@ -5,21 +5,21 @@ title: Tests
 summary: >-
   Rule a minimum test coverage, enforced in CI. Recommended: 90 per cent,
   high enough that untested code stands out.
-status: proposed
+status: accepted
 revision: 1
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 traits:
   tests:
-    coverage_target:
+    coverage_target: 90
 ---
 
 # Tests
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -35,53 +35,39 @@ in review.
 
 ## Decision
 
-**What ontrack-engineering recommends, and why.**
+**Ce que ce dépôt décide.**
 
-| Key | Recommended value | Reason |
+| Clé | Valeur | Constat |
 | --- | --- | --- |
-| `tests.coverage_target` | `90` | high enough that untested code stands out, and the three bounds below make it reachable without gaming it |
+| `tests.coverage_target` | `90` | pas encore en place : `.github/workflows/tests.yml` lance les tests avec `coverage: none`, et la couverture actuelle n'est pas mesurée |
 
-**The three bounds are not up for ruling**, and they are what makes the
-number comparable from one repository to the next:
+La recommandation est adoptée telle quelle, avec ses trois bornes :
 
-1. **unit tests only**: an integration harness does not count;
-2. **hand-written code**: excluding tests, generated output and templates;
-3. **line coverage**.
+1. tests unitaires seulement ;
+2. code écrit à la main : ni tests, ni fichiers générés, ni gabarits ;
+3. couverture en lignes.
 
-**This recommendation does not bind your repository.** A repository that
-aims higher says so; a repository that aims lower says so too, and writes
-why. What is not a value is a number nobody holds.
-
-**The threshold applies to the main language**, the one
-[ADR-0004](ADR-0004-languages.md) declares. A repository with several
-languages declares the others in this ADR's body, with their tool. The key
-carries only one, because an agent only needs that one to know where it
-stands.
-
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
+Le seuil porte sur le PHP, le langage principal selon
+[ADR-0004, langage](ADR-0004-languages.md).
 
 ## Consequences
 
 ### Positive
 
-- An agent has a number to reach before it proposes a change, instead of
-  testing at random.
-- The bounds make the number mean the same thing in every repository that
-  rules on this ADR.
+- Un agent a un chiffre à atteindre avant de proposer un changement.
 
 ### Negative
 
-- Reaching 90 % on hand-written code takes real test-writing time,
-  especially on code that touches I/O.
-- A coverage number says nothing about the quality of the assertions;
-  review still has to read the tests.
+- Le dépôt ne suit pas encore cette décision. Il faut d'abord mesurer la
+  couverture, puis écrire les tests manquants.
+- Beaucoup de tests existants sont fonctionnels, et ne comptent pas dans ce
+  seuil.
+- Rien ne bloque tant que la CI ne mesure pas la couverture : `ontrack check` ne
+  la vérifie pas.
 
 ### Neutral
 
-- The runner, the test command and the coverage tool are not declared here:
-  they belong to the repository.
+- Le chiffre ne dit rien de la qualité des assertions.
 
 ## Alternatives Considered
 
