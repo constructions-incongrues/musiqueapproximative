@@ -6,7 +6,7 @@
 
 require_once dirname(__FILE__).'/../../bootstrap/action.php';
 
-$t = new lime_test(41);
+$t = new lime_test(43);
 
 sfConfig::set('app_title', 'Musique Approximative');
 sfConfig::set('app_theme', 'musiqueapproximative');
@@ -132,6 +132,7 @@ foreach (array(
 
   foreach (array(
     array(array(), 400, 'sans morceau courant, la demande est mal formée'),
+    array(array('current' => 'abc'), 404, 'un morceau courant illisible répond 404'),
     array(array('current' => 999), 404, 'un morceau courant inconnu répond 404'),
     array(array('current' => $last), 404, 'au bout du catalogue, la réponse est 404'),
   ) as $error)

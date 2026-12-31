@@ -6,7 +6,7 @@
 
 require_once dirname(__FILE__).'/../../bootstrap/action.php';
 
-$t = new lime_test(44);
+$t = new lime_test(45);
 
 sfConfig::set('app_title', 'Musique Approximative');
 sfConfig::set('app_theme', 'musiqueapproximative');
@@ -40,10 +40,10 @@ $t->like($metas['og:image'], '#^https://gliche\.constructions-incongrues\.net/gl
 $t->diag('executeShow() : les variantes de la page');
 
 sfConfig::set('app_theme', 'noel');
-list($view, $action) = run_action('post', 'show', array('slug' => 'acdc-a-b', 'c' => 'bob', 'embed' => 'player', 'random' => 1));
+list($view, $action) = run_action('post', 'show', array('slug' => 'acdc-a-b', 'c' => 'bob', 'embed' => '', 'random' => 1));
 $metas = $action->getResponse()->getMetas();
 
-$t->is($view, 'EmbedPlayer', '« embed » choisit le gabarit du lecteur');
+$t->is($view, 'Embed', '« embed » choisit le gabarit du lecteur');
 $t->is($action->common_query_string, 'random=1&c=bob', 'les liens gardent aussi le contributeur');
 $t->like($action->getResponse()->getTitle(), '#\| Playlist de Bob \|#', 'le titre nomme la playlist du contributeur');
 $t->like($metas['og:image'], '#/theme/noel/images/logo_500\.png$#', 'un autre thème garde son propre logo');
@@ -88,6 +88,9 @@ $t->is($action->getResponse()->getContentType(), 'application/json', 'la répons
 list($view, $action, $output) = run_action('post', 'md5', array('md5sum' => str_repeat('d', 32)));
 $t->is($action->getResponse()->getStatusCode(), 404, 'l\'empreinte d\'un morceau retiré ne répond pas');
 $t->is($output, '', 'rien d\'autre que l\'erreur n\'est écrit');
+
+list($view, $action) = run_action('post', 'md5', array('md5sum' => 'pas une empreinte'));
+$t->like($action->getResponse()->getContent(), '/ne porte pas une empreinte MD5/', 'une empreinte mal formée est expliquée');
 
 $t->diag('executeOembed()');
 

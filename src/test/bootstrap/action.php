@@ -36,6 +36,10 @@ function run_action($module, $name, array $parameters = array())
   $action = create_action($module, $name);
   $method = 'execute'.ucfirst($name);
 
+  // Comme le fait symfony : le contrôle des paramètres vit dans preExecute().
+  $context->getActionStack()->addEntry($module, $name, $action);
+  $action->preExecute();
+
   ob_start();
 
   try

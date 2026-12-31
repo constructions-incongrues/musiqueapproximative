@@ -74,8 +74,8 @@ jobs:
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: ${{ matrix.php }}
-          extensions: mbstring, xml, ctype, iconv, intl, pdo_mysql
-          coverage: none
+          extensions: mbstring, xml, ctype, iconv, intl, pdo_mysql, pcov-1.0.12
+          coverage: pcov
 
       - name: Cache des dépendances Composer
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -225,13 +225,9 @@ jobs:
         run: mise run test
 
       - name: Couverture des tests unitaires
-        # Une seule version suffit : le code mesuré est le même. 7.4, parce que c'est
-        # celle de l'image Docker du projet, et que phpdbg y est stable.
-        if: matrix.php == '7.4'
-        run: |
-          minimum=$(sed -n 's/^ *coverage_target: *//p' docs/adr/ontrack-engineering/ADR-0007-tests.md)
-          cd src
-          phpdbg -qrr test/bin/couverture.php --minimum="$minimum" --resume="$GITHUB_STEP_SUMMARY"
+        env:
+          DANS_PHP: env
+        run: mise run couverture --resume="$GITHUB_STEP_SUMMARY"
 
   # Un seul nom à exiger dans le ruleset, qui ne change pas quand la matrice change.
   # Exiger « Suite de tests (PHP 8.3) » bloquerait toute fusion le jour où 8.3 sort de
