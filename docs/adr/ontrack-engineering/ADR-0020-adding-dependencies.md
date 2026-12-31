@@ -6,10 +6,10 @@ summary: >-
   An agent adds a dependency only from a named source, at least three days
   old unless built by a repository you trust, declared in the pull request.
   Recommended: a person approves it, and install scripts are ignored.
-status: proposed
+status: accepted
 revision: 2
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0020
 instructions:
@@ -18,16 +18,16 @@ instructions:
   - "When `admission.approver` is `person`, ask before running any install command, not after; when `admission.install_scripts` is `ignored`, never enable a package's install scripts without naming the exception for approval."
 traits:
   admission:
-    approver:
-    install_scripts:
-    first_party:
+    approver: person
+    install_scripts: ignored
+    first_party: none
 ---
 
 # Adding a dependency
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -110,92 +110,56 @@ rules with its own switches.
 
 What is yours to decide is who admits, and whether install code runs.
 
-**What ontrack-engineering recommends, and why.**
+**Ce que ce dépôt décide.**
 
-| Key | Recommended value | Reason |
+| Clé | Valeur | Constat |
 | --- | --- | --- |
-| `admission.approver` | `person` | the agent asks **before** running the install command, because installing already runs code. Asking costs one message; a wrong name can cost every secret the session reaches |
-| `admission.install_scripts` | `ignored` | no package code runs at install time. Each exception is named, and naming one is an admission like a new package |
-| `admission.first_party` | `none`, or the repositories you publish from | a release you built yourself is not a stranger's. Listing someone else's repository trusts their build as your own |
+| `admission.approver` | `person` | nouveau : rien ne le disait |
+| `admission.install_scripts` | `ignored` | en place avec cette décision, par `.npmrc` ; aucun paquet installé n'en a besoin |
+| `admission.first_party` | `none` | les trois jours d'attente valent pour tous les paquets, `@trivoallan/*` compris |
 
-**What `person` looks like in practice.** The agent's convention is the
-declaration of rule 3, written before it installs anything:
+La recommandation est adoptée telle quelle.
 
-```text
-Add <name>@<version>, published <date>? Source: <documentation URL>.
-Why: <what it is for>. Not covered by: <standard module, or the lines it would take>.
-Provenance: <attested | none>.
-```
+**Règles.**
 
-On a yes, the same text goes into the pull request.
+1. Un agent demande **avant** de lancer la commande d'installation, avec ce texte, repris
+   ensuite dans la pull request :
 
-**What `ignored` looks like in practice.**
+   ```text
+   Ajouter <nom>@<version>, publié le <date> ? Source : <adresse de la documentation>.
+   Pourquoi : <usage>. Non couvert par : <bibliothèque standard, ou les lignes à écrire>.
+   Provenance : <attestée | aucune>.
+   ```
 
-- **npm 12** blocks dependency install scripts by default. An exception is
-  an entry in the `allowScripts` field of `package.json`, written by
-  `npm approve-scripts <pkg>`. `npm approve-scripts --allow-scripts-pending`
-  lists what is blocked without changing anything. `strict-allow-scripts`
-  turns a blocked script from a warning into an error, for CI. **Do not set
-  `ignore-scripts=true`**: it overrides `allowScripts`, so the exceptions
-  stop running too.
-- **npm 11** knows the `allowScripts` field but runs scripts anyway: ruling
-  `ignored` there means moving to npm 12.
-- **pnpm** runs no build script of a package missing from `allowBuilds`, a
-  map in `pnpm-workspace.yaml`. An exception is `<name>: true`.
-- **uv**: `no-build = true` under `[tool.uv]` refuses every source
-  distribution. The workspace's own packages and editable requirements are
-  still built.
-- **pip**: `--only-binary :all:` refuses every source distribution.
+2. Le nom vient de la documentation du paquet, jamais de la mémoire.
+3. La version ajoutée est sortie depuis au moins trois jours.
+4. La provenance est signalée, pas exigée.
+5. Le fichier de verrouillage est commité, et la CI installe à partir de lui.
 
-**`ignored` is already npm 12's default; the decision is who widens it.**
-An agent that runs `npm approve-scripts --all` has ruled `allowed` without
-anyone noticing. Under `ignored`, each `allowScripts` or `allowBuilds`
-entry goes through `admission.approver`, like a new package.
-`approve-scripts` lists a package only once it is installed, scripts
-blocked, so that approval comes after the first install and before any of
-its code runs.
-
-**Python has no exception.** Neither uv nor pip documents a way to refuse
-every source distribution but one. Under `ignored`, a Python package with
-no wheel for your platform is not admitted: pick another package, or rule
-`allowed` and name that package in your Consequences.
-
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
+Ces règles valent aussi pour Composer et pour les outils de mise
+([ADR-0025](ADR-0025-tools.md)). Autoriser le script d'installation d'un paquet se
+demande comme un ajout.
 
 ## Consequences
 
 ### Positive
 
-- An agent knows whether it may install a package now, or must ask first.
-- A package installed by mistake runs nothing until something imports it.
-- Every dependency in the manifest has a written reason and a source that
-  review can follow.
-- Additions and updates wait the same three days (ADR-0018).
-- A repository that consumes its own releases gets them the day they
-  ship, and the check names any exclusion no attestation backs.
+- Un agent sait qu'il doit demander avant d'installer.
+- Un paquet installé par erreur n'exécute rien tant que personne ne l'importe.
 
 ### Negative
 
-- `person` adds a round trip to every new package.
-- `ignored` breaks packages that compile or download a binary at install
-  time. npm and pnpm allow them by name; Python cannot, so such a package is
-  not admitted.
-- On npm, an install-script exception is decided only after a first
-  install, with its scripts blocked.
-- The name check relies on the agent reading a real source. Review checks
-  it by following the source given in the declaration.
-- A reported provenance is not a verified one, and in Python no installer
-  verifies it.
-- The check reads the attestations from the registry, so it needs the
-  network when `.npmrc` excludes a package from the cooldown.
+- Chaque nouveau paquet coûte un aller-retour.
+- `ignore-scripts=true` annulerait aussi les exceptions de npm 12 : la ligne est à retirer
+  le jour où le dépôt exige npm 12.
+- npm ignore l'attente de trois jours avant la version 11.10. Composer n'a pas de réglage
+  équivalent dans ce dépôt : la règle 3 s'y vérifie à la main.
+- `documentation.yml` installe encore Antora en `@latest`, sans verrou. Cela disparaît avec
+  Antora ([ADR-0008](ADR-0008-documentation.md)).
 
 ### Neutral
 
-- Updates to existing dependencies remain ADR-0018's convention. What a
-  repository publishes, and with which provenance, is not this ADR's
-  convention.
+- Les montées de version relèvent de [ADR-0018](ADR-0018-dependencies.md).
 
 ## Alternatives Considered
 
