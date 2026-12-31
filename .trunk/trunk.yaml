@@ -62,6 +62,11 @@ lint:
     - linters: [prettier]
       paths:
         - .mise/**
+    # Regles de Vale, generees par `mise run glossaire` depuis docs/glossary.md :
+    # `ontrack check` les compare a la sortie du generateur, au caractere pres.
+    - linters: [yamllint, prettier]
+      paths:
+        - .vale/styles/**
     # Conventions importees par ontrack depuis le paquet `ontrack-engineering`, et bloc
     # de `AGENTS.md` qu'il regenere. Les reformater les ferait diverger de leur source.
     # Seuls les linters de forme sont desactives ici aussi.

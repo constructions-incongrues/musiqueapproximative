@@ -74,6 +74,8 @@ rules:
       tentation de corriger « tant qu'on y est » est le premier facteur de dérive."
     - Nommer les capacités en kebab-case et en français, par exemple
       `flux-syndication` ou `catalogue-morceaux`.
+    - Ouvrir le fichier sur un `summary` en frontmatter, qui dit ce qui change en 40
+      mots au plus (ADR-0028).
     - Dire explicitement si le contrat public est concerné.
     - Écrire une seule ligne `Issue served:` sous le titre `## Why`, avec la référence
       `constructions-incongrues/musiqueapproximative#123`, `none` ou `pending`

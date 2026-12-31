@@ -12,6 +12,7 @@ lockfile = true
 [tools]
 "npm:@trunkio/launcher" = "1.3.4"
 trufflehog = "3.92.4"
+vale = "3.33.2"
 zizmor = "1.33.1"
 
 [tasks.setup]
@@ -33,8 +34,16 @@ run = [
   "trunk check",
 ]
 
+[tasks.glossaire]
+description = "Régénère les règles de Vale après une modification de docs/glossary.md"
+run = "npx --no-install ontrack-engineering-glossary docs/glossary.md"
+
+[tasks.prose]
+description = "Relit avec Vale les textes Markdown que .vale.ini désigne"
+run = "vale --no-wrap docs openspec/changes openspec/specs"
+
 [tasks.build]
-description = "Construit l'image Docker de développement ; la production n'a rien à construire, Plesk tire main"
+description = "Construit l'image Docker de développement ; la production n'a rien à construire"
 run = "make build PROFILE=musiqueapproximative.localhost"
 
 [tasks.check]

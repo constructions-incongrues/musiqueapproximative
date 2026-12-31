@@ -37,6 +37,34 @@ checksum_source = "mise-versions"
 url = "https://github.com/trufflesecurity/trufflehog/releases/download/v3.92.4/trufflehog_3.92.4_darwin_amd64.tar.gz"
 url_api = "https://api.github.com/repos/trufflesecurity/trufflehog/releases/assets/330691901"
 
+[[tools.vale]]
+version = "3.33.2"
+backend = "aqua:vale-cli/vale"
+specifiers = ["3.33.2"]
+
+[tools.vale."platforms.linux-arm64"]
+checksum = "sha256:d2f15f127f6d495267775ca8ae86911adedff5f55792d53711470132ed933e69"
+checksum_source = "mise-versions"
+url = "https://github.com/vale-cli/vale/releases/download/v3.33.2/vale_3.33.2_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/947049225"
+
+[tools.vale."platforms.linux-x64"]
+checksum = "sha256:ef04b950da574cc8eda6bc51293e49efae84026a6a8df7928a7f8ca0333af706"
+url = "https://github.com/vale-cli/vale/releases/download/v3.33.2/vale_3.33.2_Linux_64-bit.tar.gz"
+url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/947049215"
+
+[tools.vale."platforms.macos-arm64"]
+checksum = "sha256:a233d15282f7853ec3ffe6803ba6343e9c1278446e899a755cc4b01fe44b017e"
+checksum_source = "mise-versions"
+url = "https://github.com/vale-cli/vale/releases/download/v3.33.2/vale_3.33.2_macOS_arm64.tar.gz"
+url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/947049227"
+
+[tools.vale."platforms.macos-x64"]
+checksum = "sha256:a04a27ebb579c58e6d33e283ad56a85bd01d695c2e1d5b8aa0c2b1594505ecb5"
+checksum_source = "mise-versions"
+url = "https://github.com/vale-cli/vale/releases/download/v3.33.2/vale_3.33.2_macOS_64-bit.tar.gz"
+url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/947049221"
+
 [[tools.zizmor]]
 version = "1.33.1"
 backend = "aqua:zizmorcore/zizmor"

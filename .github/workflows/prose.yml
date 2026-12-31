@@ -1,0 +1,40 @@
+name: Relecture des textes
+
+# ADR-0028 : Vale relit les lignes Markdown ajoutées. Un terme à éviter
+# (`docs/glossary.md`) ou une faute de typographie bloque, une phrase longue avertit.
+on:
+  pull_request:
+  # Ignoré dans la file de fusion : tout a déjà été relu sur la pull request.
+  merge_group:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  vale:
+    name: Relecture des textes
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Vale
+        uses: vale-cli/vale-action@c8d0903ea2284a85b26b152d5527817dab41f796 # v3.0.1
+        with:
+          # La même version que dans mise.toml.
+          version: 3.33.2
+          files: docs,openspec/changes,openspec/specs
+          separator: ","
+          sync: false
+          fail_on_error: true

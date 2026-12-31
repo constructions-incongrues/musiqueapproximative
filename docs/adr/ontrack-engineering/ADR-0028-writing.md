@@ -5,10 +5,10 @@ title: Writing
 summary: >-
   Agents write the glossary's terms, in short sentences, with the answer
   first. Vale checks the glossary and the sentence length.
-status: proposed
+status: accepted
 revision: 7
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0028
 instructions:
@@ -16,14 +16,14 @@ instructions:
   - "Put one idea in each sentence, within `writing.sentence_length` words for its language. List three or more parallel items or steps. Keep the reasoning in prose."
 traits:
   writing:
-    glossary:
-    loanwords:
+    glossary: docs/glossary.md
+    loanwords: keep
     sentence_length:
-      english:
-      french:
+      english: none
+      french: 25
     summary:
-      adr:
-      change:
+      adr: 40
+      change: 40
       track:
 ---
 
@@ -31,7 +31,7 @@ traits:
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -91,220 +91,46 @@ term is. Why an entry was chosen goes in the pull request that adds it.
 `12-glossary.md` holds a link to this glossary and no entry of its own:
 the repository keeps one glossary.
 
-**What ontrack-engineering recommends, and why.**
+**Ce que ce dépôt décide.**
 
-| Key | Recommended value | Reason |
+| Clé | Valeur | Constat |
 | --- | --- | --- |
-| `writing.glossary` | `docs/glossary.md` | beside the documentation ([ADR-0008](ADR-0008-documentation.md)), the same path with or without arc42 |
-| `writing.loanwords` | `keep` | the team already says the English term; a translation the team never uses is a second name to learn. The cost: a reader who does not know the term finds no French one, so the `definition` column explains it |
-| `writing.sentence_length.english` | `25` | the limit of GOV.UK's style guide. Vale's Microsoft style warns at 30 |
-| `writing.sentence_length.french` | `25` | the limit of *Rédiger… simplement*, the joint guide of the French and Québec governments |
-| `writing.summary.adr` | `40` | each of your own ADRs (`docs/adr/local/`): two sentences within the sentence length |
-| `writing.summary.change` | `40` | each `proposal.md` of a change in progress: whoever approves the change reads it first |
-| `writing.summary.track` | empty: the value of `adr` | each ADR of a track, in a repository that publishes one |
+| `writing.glossary` | `docs/glossary.md` | arrive avec cette décision |
+| `writing.loanwords` | `keep` | observé : « commit », « pull request » et « release » s'emploient tels quels |
+| `writing.sentence_length.english` | `none` | la documentation est en français ([ADR-0002](ADR-0002-localization.md)) |
+| `writing.sentence_length.french` | `25` | nouveau : avertit, sans bloquer |
+| `writing.summary.adr` | `40` | nouveau |
+| `writing.summary.change` | `40` | nouveau ; aucun changement OpenSpec n'est en cours |
+| `writing.summary.track` | vide | ce dépôt ne publie pas de conventions |
 
-**How long a document may be** is [ADR-0029, reading load](ADR-0029-reading-load.md)'s
-since revision 7: its budgets, its layers and its density rules.
+La recommandation est adoptée, avec deux écarts dans le glossaire de départ : « poussée »
+est retiré des formes à éviter, car le dépôt l'emploie partout, et « désastre » est ajouté.
 
-**Sentence length.** One key per language the repository writes in,
-named as ADR-0002 names it; `none` for a language it does not write. A
-word is counted as in ADR-0029's budgets: « l'agent » is one word. A list
-item, a heading and a table cell each count as a sentence. Code spans do
-not count. The rule warns. A later revision blocks,
-once the thresholds are calibrated on real repositories. Lists are not
-checked: only the instruction carries them.
+**Règles.**
 
-**The summary** is a YAML string, folded to fit the frontmatter:
-
-```yaml
-summary: >-
-  Agents write the glossary's term, and Vale blocks a form to avoid in CI.
-  A word list is checkable where a style rule is not.
-```
-
-A ruled ADR is frozen (ADR-0001 rule 4): it may keep no summary. A
-proposed one must have one. Presence and length are checked without
-judgement, so the check blocks. No instruction carries the rule: an agent
-that forgets the summary learns it from the check.
-
-**A starting glossary.** Copy it to `writing.glossary`, then add and remove
-rows. The forge terms' `avoid french` forms come from GitLab's French
-interface; the calques are flagged by LanguageTool or Grammalecte (see
-References), each with a French replacement. Single common
-words (« porte », « contrôle », « validation ») are left out: they are right
-in too many sentences for a blocking check. Add them if your texts allow.
-Vale matches each form literally, so an inflected form is one more form.
-
-| english | french | avoid french | definition |
-| --- | --- | --- | --- |
-| commit | commit | | a recorded change in the history |
-| epic | epic | épopée, épopées | a group of issues that share a goal |
-| fork | fork | bifurcation, bifurcations | a copy of a repository under another owner |
-| gate | gate | contrôle d'approbation, contrôles d'approbation, contrôle de déploiement | a required check a change passes before it goes further |
-| merge request | merge request | requête de fusion, requêtes de fusion, demande de fusion, demandes de fusion | GitLab's pull request |
-| push | push | poussée, poussées | sending commits to a remote |
-| snippet | snippet | extrait de code, extraits de code | a piece of code shared on its own |
-| webhook | webhook | crochet Web, crochets Web | a call the forge makes when an event happens |
-| address an issue | résoudre un problème | adresser un problème | |
-| make sense | avoir du sens | faire du sens | |
-| put the emphasis on | mettre l'accent sur | mettre l'emphase sur, mettre l’emphase sur | |
-| focus on | se concentrer sur | mettre le focus sur | |
-| assume that | présumer que | assumer que | |
-| capitalize on | tirer parti de | capitaliser sur | |
-| be in charge of | être chargé de | être en charge de, est en charge de, sont en charge de | |
-| update | mettre à jour | mettre à date, mis à date | |
-| to date | jusqu'à présent | jusqu'à date, jusqu’à date | |
-| align with | aligner sur | aligner avec, aligné avec | |
-| legacy code | code hérité | code legacy | |
-
-For more entries, the [CNCF glossary](https://glossary.cncf.io/) and the
-[Kubernetes glossary](https://kubernetes.io/docs/reference/glossary/) exist
-in English and French. The English page gives the term. The French page's
-title is a candidate for `avoid`.
-
-**French typography** is the only one the generator knows: guillemets « »
-rather than straight or English quotes, and a space before `;`, `:`, `!`
-and `?`. Any space counts, no-break or not. `.vale.ini` names the style of
-the documentation language ADR-0002 rules; a repository that writes in two
-languages gives each its own section.
-
-**Two optional hooks** give feedback before CI, with Vale pinned by mise
-([ADR-0025](ADR-0025-tools.md)). `git commit --no-verify` skips a hook, so
-CI stays the gate, and the check does not look for them. `pre-commit`
-lints the staged Markdown files, as they are on disk:
-
-```sh
-files=$(git diff --cached --name-only --diff-filter=ACM -- '*.md')
-[ -z "$files" ] || vale $files
-```
-
-`commit-msg` is the only place a commit message meets Vale. It drops git's
-comment lines, and the Conventional Commits prefix (`fix(adr): `), whose
-colon French typography would flag. It uses the style of the commit language
-ADR-0002 rules. `.vale/commit.ini` names it (`StylesPath = styles`, then
-`[*]` and `BasedOnStyles = GlossaryFrench`):
-
-```sh
-grep -v '^#' "$1" | sed -E '1s/^[a-z]+(\([^)]*\))?!?: //' | vale --config=.vale/commit.ini --ext=.md
-```
-
-**Not checked:** pull request bodies, and the style of sentences beyond
-their length and the listed calques. For style, the suggested skills below help; no rule is
-reliable enough to block a pull request.
-
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-**Wire Vale**, in the same pull request:
-
-1. Generate the styles, and again after every change to the glossary:
-   `npx --no-install ontrack-engineering-glossary docs/glossary.md`. It
-   writes `.vale/styles/Glossary<Language>/` for each language column that
-   has something to check (`GlossaryFrench/Avoid.yml` and `Typography.yml`;
-   `GlossaryEnglish/Avoid.yml` only with an `avoid english` column); commit
-   them. A language with nothing to check needs no style in `.vale.ini`. It
-   deletes nothing: remove a style yourself when its column goes.
-2. Commit a `.vale.ini` naming the documentation language's style:
-
-   ```ini
-   StylesPath = .vale/styles
-   # warning, not error: the sentence rules warn.
-   MinAlertLevel = warning
-
-   [*.{md,mdx}]
-   BasedOnStyles = GlossaryFrench
-
-   # The glossary lists the forms to avoid: Avoid would flag every one.
-   [docs/glossary.md]
-   GlossaryFrench.Avoid = NO
-
-   # The files a sentence rule covers; ADR-0029's sections are a good start.
-   [docs/adr/local/*.md]
-   SentenceLength.French = YES
-   ```
-
-   Enable the sentence rule of each language you rule as a number, in the
-   sections of the files written in it.
-   Commit `.vale/styles/SentenceLength/French.yml`, and `English.yml`, for
-   each language you rule as a number: the check prints them too.
-
-   With `docs/en/` and `docs/fr/`, one section each:
-   `[docs/en/**.md]` with `GlossaryEnglish`, `[docs/fr/**.md]` with
-   `GlossaryFrench`. If the typography rule is too noisy for your texts,
-   add `GlossaryFrench.Typography = NO` under the section.
-
-3. Run Vale in a workflow. The action passes on errors unless told
-   otherwise; pin it by commit SHA (ADR-0011) and pin Vale's `version`:
-
-   ```yaml
-   - uses: vale-cli/vale-action@<sha> # v3
-     with:
-       fail_on_error: true
-       version: <x.y.z>
-   ```
-
-   A pipeline that runs `vale` itself pins it like any tool outside the
-   package manager ([ADR-0025](ADR-0025-tools.md)).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root. With `writing.glossary` set to a path,
-it fails when:
-
-- the glossary is not tracked, holds no table, or has no language column;
-- the glossary has a plain `avoid` column, or an `avoid <language>` column
-  with no `<language>` column;
-- the glossary lists a form twice under one `avoid <language>`, or a form
-  another row uses in that language;
-- the glossary lists forms on a row whose cell in that language is empty;
-- a style the generator writes is not tracked or differs from what it
-  writes, or a file under `.vale/styles/Glossary*/` is one it does not
-  write;
-- `.vale.ini` is not tracked, or does not name the style of the
-  documentation language ADR-0002 rules (`documentation`, else `default`);
-- the glossary has no column for that language. Without that ruling,
-  `.vale.ini` must name one of the generated styles;
-- no workflow runs Vale so that it fails: the action with
-  `fail_on_error: true`, `vale` itself, or a task whose command is `vale`
-  (`mise run`, `npm run`, [ADR-0031, task runner](ADR-0031-task-runner.md)). On GitLab
-  ([ADR-0011](ADR-0011-forge-and-ci.md) `forge.vendor: gitlab`), it looks
-  for `vale` in `.gitlab-ci.yml`.
-
-With `writing.sentence_length`, for each language ruled as a number, it
-fails when `.vale/styles/SentenceLength/<Language>.yml` is missing or does
-not match the threshold, or when no `.vale.ini` section enables it. It
-prints what to write. Which files the rule covers is yours to choose.
-
-With `writing.summary`, for `adr`, `change` and `track` ruled as a
-number, it fails on a file in scope with no `summary:`, or one over
-budget. It prints what to write. A local ADR needs one only while it is
-`proposed`. `change` covers `openspec/changes/*/proposal.md`, the archive
-left out, and only when ADR-0016 rules `changes.framework: openspec`.
-`track` left empty takes the value of `adr`.
-
-It does not run Vale on your prose, CI does. `writing.loanwords` is not
-checked.
+1. Vale relit les lignes ajoutées par une pull request. Un terme à éviter ou une faute de
+   typographie bloque, une phrase longue avertit.
+2. Il ne lit que le Markdown. Les pages AsciiDoc seront couvertes après leur conversion
+   ([ADR-0008](ADR-0008-documentation.md)).
+3. Les conventions importées, les changements archivés et les plans de
+   `docs/superpowers/` sont laissés tels quels.
+4. Les règles se régénèrent par `mise run glossaire`, jamais à la main.
+5. Une proposition de changement s'ouvre sur un `summary:` qui donne la décision d'abord.
 
 ## Consequences
 
 ### Positive
 
-- An agent knows which word to write, and a wrong one fails the pull
-  request instead of reaching a reader.
-- The team's vocabulary is written down once, and a newcomer reads it.
+- Un même mot désigne une même chose, et la typographie française est vérifiée.
 
 ### Negative
 
-- The glossary is one more file to keep up, and the rule has to be
-  generated again after each edit.
-- An `avoid` form that is right in some sentence blocks it: rephrase, or
-  narrow the form.
+- Un outil de plus, Vale, à tenir à jour à deux endroits : `mise.toml` et le workflow.
+- Une forme à éviter peut être juste dans une phrase : il faut alors la reformuler.
 
 ### Neutral
 
-- Left to the agent and the reviewer: pull request bodies, and commit
-  messages without the optional hook. So is sentence style beyond length
-  and the listed calques.
+- `CLAUDE.md` et `AGENTS.md`, en anglais, ne sont pas relus.
 
 ## Alternatives Considered
 

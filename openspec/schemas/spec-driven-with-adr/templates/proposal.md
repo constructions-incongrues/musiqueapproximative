@@ -1,3 +1,8 @@
+---
+summary: >-
+  <!-- What changes, in one sentence. Its main reason, optional. 40 words at most. -->
+---
+
 ## Why
 
 <!-- Explain the motivation for this change. What problem does this solve? Why now? -->

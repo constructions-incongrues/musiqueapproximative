@@ -225,6 +225,24 @@ agent:
   identity: maintainer
 ```
 
+### Writing (ontrack-engineering/ADR-0028-writing)
+
+```yaml
+writing:
+  glossary: docs/glossary.md
+  loanwords: keep
+  sentence_length:
+    english: none
+    french: 25
+  summary:
+    adr: 40
+    change: 40
+    track:
+```
+
+- Write the glossary's term at `writing.glossary`, never a form from the `avoid <language>` column of the language you write. For a term it lacks, follow `writing.loanwords`, and propose an entry in a pull request.
+- Put one idea in each sentence, within `writing.sentence_length` words for its language. List three or more parallel items or steps. Keep the reasoning in prose.
+
 ### Task runner (ontrack-engineering/ADR-0031-task-runner)
 
 ```yaml
@@ -237,7 +255,6 @@ tasks:
 
 ### Not yet decided
 
-- Writing (ontrack-engineering/ADR-0028-writing)
 - Reading load (ontrack-engineering/ADR-0029-reading-load)
 - Pipeline optimization (ontrack-engineering/ADR-0030-pipeline-optimization)
 
