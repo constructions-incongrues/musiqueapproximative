@@ -86,12 +86,12 @@ La recommandation est adoptée telle quelle.
 ### Positive
 
 - Un contrôle bloqué s'arrête seul, et un envoi rapproché ne paie pas deux fois.
+- Le contrôle Trunk tourne sans cache depuis le 2026-12-31, sans perte de temps : 40 secondes
+  à la première mesure, contre 40 à 53 avant. L'étape de cache lançait un second contrôle.
 
 ### Negative
 
 - Un job avec un secret ou un droit d'écriture retélécharge tout à chaque passage.
-- Le contrôle Trunk tourne sans cache depuis le 2026-12-31. Il a pris 40 secondes à la
-  première mesure, contre 13 à 16 secondes quand le cache servait.
 
 ### Neutral
 
