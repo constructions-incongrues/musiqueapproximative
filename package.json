@@ -6,6 +6,7 @@
     "@commitlint/config-conventional": "21.3.0",
     "@fission-ai/openspec": "2.5.0",
     "@trivoallan/ontrack": "^0.13.0",
+    "likec4": "1.62.0",
     "ontrack-engineering": "npm:@trivoallan/ontrack-engineering@^0.15.0"
   }
 }

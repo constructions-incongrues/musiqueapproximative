@@ -42,6 +42,13 @@ run = "npx --no-install ontrack-engineering-glossary docs/glossary.md"
 description = "Relit avec Vale les textes Markdown que .vale.ini désigne"
 run = "vale --no-wrap docs openspec/changes openspec/specs"
 
+[tasks.architecture]
+description = "Valide le modèle LikeC4 et recopie ses vues dans docs/architecture/arc42"
+run = [
+  "npx --no-install likec4 validate docs/architecture/model",
+  "node docs/architecture/generate-views.mjs",
+]
+
 [tasks.build]
 description = "Construit l'image Docker de développement ; la production n'a rien à construire"
 run = "make build PROFILE=musiqueapproximative.localhost"

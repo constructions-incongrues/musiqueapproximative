@@ -1,0 +1,119 @@
+// Ce qui existe et qui parle à quoi. Une relation d'ici alimente toutes les vues.
+model {
+  visitor = person 'Visiteur' {
+    description 'Écoute, sans compte'
+  }
+  contributor = person 'Contributeur' {
+    description 'Publie des morceaux, avec un compte'
+  }
+  machine = external 'Client machine' {
+    description 'Lecteur RSS, client Subsonic, site qui embarque un morceau'
+  }
+
+  site = system 'Musique Approximative' {
+    description 'Un morceau par jour, choisi et commenté'
+
+    browser = container 'Page dans le navigateur' {
+      technology 'HTML, CSS, JavaScript natif'
+      description 'Lit le morceau et garde la musique pendant la navigation'
+
+      player = component 'Lecteur' {
+        technology 'lecteur.js'
+        description 'Remplace la page sans couper la musique'
+      }
+      scenes = component 'Scènes des désastres' {
+        technology 'desastres.js et recettes'
+        description 'Joue les effets, puis les défait'
+      }
+      worker = component 'Service worker' {
+        technology 'sw.js'
+        description 'Copie de secours et ressources statiques'
+      }
+    }
+
+    frontend = container 'Application publique' {
+      technology 'Symfony 1.5, application frontend'
+      description 'Pages, formats ouverts et API'
+
+      cache = component 'Cache de pages' {
+        technology 'sfCacheFilter'
+        description 'Garde une page produite 24 heures'
+      }
+      post = component 'Module post' {
+        technology 'Actions et gabarits'
+        description 'Tout le site public, et ses formats'
+      }
+      rest = component 'Module rest' {
+        technology 'Actions'
+        description 'API Subsonic, en lecture seule'
+      }
+      disasters = component 'Moteur des désastres' {
+        technology 'sfDesastrePlugin'
+        description 'Tire au sort les effets d une page'
+      }
+    }
+
+    admin = container 'Administration' {
+      technology 'Symfony 1.5, application admin'
+      description 'Publication des morceaux, derrière une connexion'
+    }
+
+    domain = container 'Modèle' {
+      technology 'Doctrine 1.4'
+      description 'Morceaux, profils et règle de visibilité'
+    }
+
+    db = database 'Base de données' {
+      technology 'MariaDB 10.11'
+      description 'Morceaux, index de recherche, comptes'
+    }
+    tracks = database 'Fichiers audio' {
+      technology 'Système de fichiers, src/web/tracks'
+      description 'Les morceaux, hors du dépôt git'
+    }
+  }
+
+  cloudflare = external 'Cloudflare' {
+    description 'Cache des fichiers statiques et des morceaux'
+  }
+  gliche = external 'Gliche' {
+    description 'Logo déformé, service du collectif'
+  }
+  jingles = external 'n8n' {
+    description 'Textes des jingles, service du collectif'
+  }
+  fonts = external 'Google Fonts' {
+    description 'Polices Arvo et Rambla'
+  }
+  github = external 'GitHub' {
+    description 'Code, contrôles et versions'
+  }
+
+  visitor -> site.browser 'écoute et navigue'
+  contributor -> site.admin 'publie un morceau'
+  machine -> cloudflare 'lit un flux, une API ou un morceau'
+
+  site.browser -> cloudflare 'demande pages et fichiers'
+  site.browser -> gliche 'demande un logo déformé'
+  site.browser -> jingles 'demande un texte à lire'
+  site.browser -> fonts 'demande les polices'
+
+  cloudflare -> site.frontend 'transmet les pages'
+  cloudflare -> site.tracks 'lit un morceau'
+
+  site.browser.player -> site.browser.scenes 'annonce chaque changement de page'
+
+  site.frontend.cache -> site.frontend.post 'produit la page absente'
+  site.frontend.post -> site.frontend.disasters 'demande un tirage'
+  site.frontend.post -> site.domain 'lit les morceaux'
+  site.frontend.rest -> site.domain 'lit les morceaux'
+
+  site.admin -> site.domain 'écrit les morceaux'
+  site.admin -> site.tracks 'dépose le fichier'
+  site.domain -> site.db 'lit et écrit'
+  site.domain -> site.tracks 'mesure durée et taille'
+  site.domain -> site.frontend.cache 'vide le cache après une écriture'
+
+  github -> site 'met une version en ligne'
+  github -> cloudflare 'purge le cache'
+}
