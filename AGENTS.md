@@ -77,6 +77,16 @@ license:
   spdx: AGPL-3.0-or-later
 ```
 
+### Task runner (ontrack-engineering/ADR-0031-task-runner)
+
+```yaml
+tasks:
+  runner: mise
+```
+
+- Run a repository's commands through the `tasks.runner` tasks `setup`, `test`, `lint` and `build`, and run `check` before pushing. Call a tool directly only where no task covers it.
+- A new command that people, the CI or an agent run more than once becomes a task that calls the package script or the tool. A workflow step calls that task and never copies its command.
+
 ### Not yet decided
 
 - Localization (ontrack-engineering/ADR-0002-localization)
@@ -100,6 +110,5 @@ license:
 - Writing (ontrack-engineering/ADR-0028-writing)
 - Reading load (ontrack-engineering/ADR-0029-reading-load)
 - Pipeline optimization (ontrack-engineering/ADR-0030-pipeline-optimization)
-- Task runner (ontrack-engineering/ADR-0031-task-runner)
 
 <!-- ontrack:end -->

@@ -20,6 +20,9 @@ make attach               # shell into the php container (preferred for running 
 make logs                 # docker-compose logs -f
 ```
 
+Cross-project tasks are defined in `mise.toml` (ADR-0031) and delegate to the `Makefile`:
+`mise run setup`, `test-init`, `test`, `lint`, `build`, `check`. Run `mise run check` before pushing.
+
 To run any `php symfony …` command below, either prefix with `docker-compose exec php` or use `make attach` to get a shell.
 
 ## Profiles and configuration

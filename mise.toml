@@ -1,0 +1,31 @@
+# Les tâches du projet (ADR-0031). `mise tasks` les liste, `mise run <tâche>` en lance
+# une. Chacune délègue au Makefile ou à l'outil : aucune commande n'est recopiée ici.
+# Le Makefile garde les tâches propres au site (attach, deploy, database-import…).
+
+[tasks.setup]
+description = "Prépare un poste neuf : dépendances npm, puis environnement Docker (Docker et trunk doivent être installés)"
+run = ["npm ci", "./start-dev.sh"]
+
+[tasks.test-init]
+description = "Prépare la base de test, une fois l'environnement démarré"
+run = "make test-init PROFILE=musiqueapproximative.localhost"
+
+[tasks.test]
+description = "Lance toute la suite Lime dans le conteneur php (base de test requise : mise run test-init)"
+run = "docker-compose exec -T php php symfony test:all"
+
+[tasks.lint]
+description = "Vérifie la syntaxe PHP dans le conteneur, puis les fichiers modifiés avec Trunk"
+run = [
+  "docker-compose exec -T php sh -c 'find . -name \"*.php\" -not -path \"*/vendor/*\" -not -path \"*/skeleton/*\" -print0 | xargs -0 -n1 php -l > /dev/null'",
+  "trunk check",
+]
+
+[tasks.build]
+description = "Construit l'image Docker de développement ; la production n'a rien à construire, Plesk tire main"
+run = "make build PROFILE=musiqueapproximative.localhost"
+
+[tasks.check]
+description = "À lancer avant de pousser : lint, test, puis ontrack check"
+depends = ["lint", "test"]
+run = "npx --no-install ontrack check"

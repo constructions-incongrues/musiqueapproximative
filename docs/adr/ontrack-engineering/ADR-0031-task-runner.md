@@ -6,10 +6,10 @@ summary: >-
   One task runner is the entry point for a repository's commands, with five
   task names every repository answers: setup, test, lint, build, check.
   Recommended: mise tasks, delegating to the package scripts.
-status: proposed
+status: accepted
 revision: 1
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0031
 instructions:
@@ -17,14 +17,14 @@ instructions:
   - "A new command that people, the CI or an agent run more than once becomes a task that calls the package script or the tool. A workflow step calls that task and never copies its command."
 traits:
   tasks:
-    runner:
+    runner: mise
 ---
 
 # Task runner
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -64,47 +64,53 @@ It says nothing about the commands that call them.
    runs the task. Steps only the CI runs stay inline: publish, upload,
    calls to the forge.
 
-**What ontrack-engineering recommends, and why.**
+**Ce que ce dépôt décide.**
 
-| Key | Recommended value | Reason |
+| Clé | Valeur | Constat |
 | --- | --- | --- |
-| `tasks.runner` | `mise` | ADR-0025 already recommends mise and installs it pinned everywhere, so the runner costs no new binary. It works for any language |
+| `tasks.runner` | `mise` | installé avec cette décision : `mise.toml`, à la racine, définit les tâches |
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001, ADRs](ADR-0001-record-architecture-decisions.md).
+La recommandation est adoptée telle quelle. Le `Makefile` reste : il porte les tâches
+propres au site (`attach`, `deploy`, `database-import`…), et mise y délègue.
 
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-lists the repository's tasks and fails when one of the five is missing:
+**Cinq tâches, toujours présentes.**
 
-- with `mise`, from `mise tasks`. A task with no description fails too;
-- with `just`, from `just --summary`. Without just, the check exits 78,
-  "not checked";
-- with `make`, from the targets of the committed `Makefile`;
-- with `scripts`, from the `scripts` of `package.json`. Without one, the
-  check exits 78;
-- with `none`, nothing is listed.
+| Tâche | Ce qu'elle fait |
+| --- | --- |
+| `setup` | ce qu'il faut à un poste neuf |
+| `test` | les tests |
+| `lint` | les vérifications de forme et de syntaxe |
+| `build` | l'image Docker de développement ; la production n'a rien à construire |
+| `check` | `lint`, `test` et `ontrack check` : la commande à lancer avant de pousser |
+
+**Trois règles.**
+
+1. Une tâche sans objet reste, vide, et sa description dit pourquoi.
+2. Une tâche délègue, elle ne recopie pas : chaque commande a une seule définition.
+3. La CI appelle ces tâches pour tester et vérifier. Ce qu'elle seule fait reste dans
+   ses workflows.
 
 ## Consequences
 
 ### Positive
 
-- An agent finds how to test, lint and build a repository in any
-  language, without guessing.
-- A contributor runs before pushing what the CI blocks on.
-- Each command has one definition, for the workstation, the CI and the
-  agent.
+- `mise tasks` dit à un agent ou à un contributeur comment tester et vérifier le
+  dépôt, sans deviner.
+- Une seule commande, `mise run check`, avant de pousser.
 
 ### Negative
 
-- One more file to read before a command: the runner's, then the script
-  it calls.
-- A workflow step reads `mise run test` where it read `npm test`.
+- mise s'installe sur chaque poste.
+- Deux fichiers à lire, `mise.toml` puis le `Makefile`.
+- La règle 3 n'est pas encore suivie : la CI lance PHP directement sur sa machine,
+  alors que les tâches passent par le conteneur Docker.
+- `mise run check` échoue tant que des décisions tranchées attendent leur travail
+  (ADR-0008, ADR-0010).
+- Trunk n'est installé par aucune tâche : voir [ADR-0025](ADR-0025-tools.md).
 
 ### Neutral
 
-- The check reads which tasks exist, not what they run. Review covers
-  the inline commands left in workflows.
+- Le contrôle lit la liste des tâches, pas ce qu'elles lancent.
 
 ## Alternatives Considered
 
