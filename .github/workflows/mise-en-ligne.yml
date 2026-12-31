@@ -18,12 +18,8 @@ on:
         required: true
       CLOUDFLARE_ZONE_ID:
         required: true
-  workflow_dispatch:
-    inputs:
-      version:
-        description: Tag de la version à mettre en ligne, par exemple v1.14.0
-        type: string
-        required: true
+  # Sans champ à remplir : la version est le tag choisi dans « Use workflow from ».
+  workflow_dispatch: {}
 
 permissions: {}
 
@@ -46,7 +42,7 @@ jobs:
         id: deplacer
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.version }}
+          VERSION: ${{ inputs.version || github.ref_name }}
         run: |
           apres=$(gh api "repos/$GITHUB_REPOSITORY/commits/tags/$VERSION" --jq .sha) || {
             echo "::error::Aucune version ne porte le tag « $VERSION »."

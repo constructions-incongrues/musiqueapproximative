@@ -50,7 +50,8 @@ qu'il suit encore `main`, chaque fusion met en ligne. Retirer cet encadré aprè
 ====
 
 Pour revenir à une version antérieure : onglet « Actions », workflow « Mise en ligne »,
-« Run workflow », et donner le tag voulu. Le code recule, pas la base de données.
+« Run workflow », et choisir le tag voulu dans la liste des branches et des tags. Le code
+recule, pas la base de données. Seules les versions postérieures à la 1.13.0 le permettent.
 
 **Plesk tire sa branche à chaque poussée.** Mesure du 2026-08-19, commit
 `ba9d5c2` : poussé à 04:37:15 UTC, fichier écrit sur l'origine à 04:37:20 —

@@ -70,7 +70,7 @@ par version. Aucun des deux n'existe aujourd'hui.
 1. Plesk suit la branche `production`. Seul `.github/workflows/mise-en-ligne.yml` la
    déplace, vers le tag d'une version : personne n'y pousse.
 2. Fusionner la pull request de version met en ligne : c'est une décision du mainteneur.
-3. Revenir en arrière, c'est relancer ce workflow avec un tag antérieur. La base de données
+3. Revenir en arrière, c'est relancer ce workflow depuis un tag antérieur. La base de données
    ne recule pas.
 4. Une montée Composer porte le type `fix`, pour donner lieu à une version.
 5. Une documentation rendue fausse par un changement se corrige dans la même pull request.
