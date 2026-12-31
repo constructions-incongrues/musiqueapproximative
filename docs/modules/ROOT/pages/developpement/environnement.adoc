@@ -53,7 +53,7 @@ MYSQL_USER=app
 MYSQL_PASSWORD=app
 
 # PHP
-PHP_VERSION=7.4
+PHP_VERSION=8.3
 ----
 
 === 3. Démarrage
@@ -113,7 +113,7 @@ Si le message mentionne un DSN contenant le littéral `${DATABASE_NAME_TEST}`, c
 |Service |Description |Port
 
 |`php`
-|PHP-FPM 7.4 avec Symfony
+|PHP 8.3 avec Symfony
 |9000
 
 |`nginx`

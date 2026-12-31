@@ -6,7 +6,7 @@ do not add one.
 
 ## Project
 
-Musique Approximative — a daily music-sharing/playlist site. **Legacy PHP stack: Symfony 1.5 + Doctrine 1.4 on PHP 7.4.** Modern Symfony/Doctrine patterns do not apply here; check the existing code before assuming APIs.
+Musique Approximative — a daily music-sharing/playlist site. **Legacy PHP stack: Symfony 1.5 + Doctrine 1.4 on PHP 8.3.** Modern Symfony/Doctrine patterns do not apply here; check the existing code before assuming APIs.
 
 Project language and docs are in French. Conventional Commits messages are in French (see `CONTRIBUTING.adoc`, changelog sections defined in `release-please-config.json`).
 

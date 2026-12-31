@@ -6,7 +6,7 @@
 === Backend
 
 * **Framework** : Symfony 1.5
-* **Langage** : PHP 7.4+
+* **Langage** : PHP 8.3
 * **ORM** : Doctrine
 * **Base de données** : MySQL/MariaDB
 
