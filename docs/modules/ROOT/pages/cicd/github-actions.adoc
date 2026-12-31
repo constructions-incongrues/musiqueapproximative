@@ -7,7 +7,6 @@ Le projet utilise GitHub Actions pour automatiser :
 
 * La validation du code (CI)
 * La construction des images Docker
-* La publication sur GHCR
 * La gestion des releases
 * La génération de la documentation
 
@@ -19,39 +18,27 @@ Le projet utilise GitHub Actions pour automatiser :
 
 **Déclencheurs** :
 
-* Push sur `main` et `develop`
-* Pull requests
+* Pull requests vers `main`
+* File de fusion
 
 **Jobs** :
 
-1. **validate** : Validation de la syntaxe PHP
-2. **docker-build** : Construction et publication de l'image Docker
+1. **validate** : Validation de la syntaxe PHP, de `composer.json` et de la navigation de la documentation
+2. **docker-build** : Construction de l'image Docker de développement, sans publication
 
-[source,yaml]
-----
-name: CI
+=== Tests
 
-on:
-  push:
-    branches: [main, develop]
-  pull_request:
+**Fichier** : `.github/workflows/tests.yml`
 
-jobs:
-  validate:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Validate PHP syntax
-        run: find src -name "*.php" -exec php -l {} \;
-  
-  docker-build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: docker/build-push-action@v5
-        with:
-          push: ${{ github.event_name != 'pull_request' }}
-----
+Lance la suite sur chaque version de PHP de la matrice. Le job **Verdict des tests** résume
+le résultat sous un seul nom, à exiger dans les règles de `main`.
+
+=== Site en ligne
+
+**Fichier** : `.github/workflows/site-en-ligne.yml`
+
+Vérifie que la production répond, après chaque poussée sur `main` et chaque matin. Voir
+xref:deploiement.adoc[Déploiement].
 
 === Release Please
 
@@ -97,9 +84,6 @@ Les workflows utilisent les permissions suivantes :
 
 |`contents: write`
 |Créer des releases et pousser des commits
-
-|`packages: write`
-|Publier sur GHCR
 
 |`pull-requests: write`
 |Créer des PRs (Release Please)
@@ -168,5 +152,4 @@ Vérifier que les permissions sont bien configurées dans le workflow :
 ----
 permissions:
   contents: write
-  packages: write
 ----

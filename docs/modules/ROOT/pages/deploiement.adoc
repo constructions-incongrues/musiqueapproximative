@@ -162,36 +162,6 @@ morceau n'a de durée et les clients Subsonic n'affichent ni barre de
 progression ni seek. Commencer par `--limit=200` pour mesurer avant de lancer
 les ~7 000 fichiers.
 
-== Déploiement avec Docker
-
-=== Prérequis
-
-* Docker et Docker Compose installés
-* Accès au serveur de production
-* Variables d'environnement configurées
-
-=== Utilisation de l'image GHCR
-
-[source,bash]
-----
-# Pull de l'image depuis GHCR
-docker pull ghcr.io/constructions-incongrues/musiqueapproximative:latest
-
-# Démarrage avec docker-compose
-docker-compose up -d
-----
-
-=== Configuration de production
-
-Créer un fichier `.env` avec les variables nécessaires :
-
-[source,env]
-----
-DATABASE_URL=mysql://user:password@host:3306/database
-APP_ENV=prod
-APP_DEBUG=false
-----
-
 == Déploiement manuel
 
 === Publication d'une nouvelle version
@@ -244,12 +214,6 @@ En cas de problème, revenir à la version précédente :
 
 [source,bash]
 ----
-# Avec Docker
-docker-compose down
-docker pull ghcr.io/constructions-incongrues/musiqueapproximative:previous-tag
-docker-compose up -d
-
-# Avec Git
 git checkout <previous-version>
 ant configure build deploy -Dprofile=pastishosting
 ----
