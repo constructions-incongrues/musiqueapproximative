@@ -8,19 +8,24 @@ Desastres.register("robot", function (scene) {
   let phrase = robotLetter.textContent;
   console.log("[desastres/robot] Found title:", phrase);
 
-  // Utilisation de la méthode replace pour ajouter un span autour de chaque lettre du mot "robot"
-  let newPhrase = phrase.replace(/robot/gi, (match) => {
-    return match
-      .split("")
-      .map(
-        (letter) =>
-          `<span class="letter-wrapper"><span class="letter">${letter}</span></span>`,
-      )
-      .join("");
+  // Un span autour de chaque lettre du mot "robot". Le titre reste du texte :
+  // le repasser par innerHTML interpreterait le balisage qu'il contiendrait.
+  robotLetter.textContent = "";
+  phrase.split(/(robot)/i).forEach((part) => {
+    if (part.toLowerCase() !== "robot") {
+      robotLetter.append(part);
+      return;
+    }
+    part.split("").forEach((character) => {
+      const wrapper = document.createElement("span");
+      wrapper.className = "letter-wrapper";
+      const letter = document.createElement("span");
+      letter.className = "letter";
+      letter.textContent = character;
+      wrapper.append(letter);
+      robotLetter.append(wrapper);
+    });
   });
-
-  // Remplacer le contenu de l'élément h2 avec la nouvelle phrase
-  robotLetter.innerHTML = newPhrase;
   let lettersWrapper = document.querySelectorAll(".letter-wrapper");
   lettersWrapper.forEach((wrapper, index) => {
     wrapper.style.display = "inline-block";
