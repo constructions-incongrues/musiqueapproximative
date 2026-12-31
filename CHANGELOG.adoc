@@ -1,5 +1,32 @@
 # Changelog
 
+## [1.14.2](https://github.com/constructions-incongrues/musiqueapproximative/compare/v1.14.1...v1.14.2) (2026-12-31)
+
+
+### Corrections de bugs
+
+* **deps:** remplacer lexpress par friendsofsymfony1 ([#289](https://github.com/constructions-incongrues/musiqueapproximative/issues/289)) ([3e23077](https://github.com/constructions-incongrues/musiqueapproximative/commit/3e23077732f7ad025b62eddf3a23b9748763ea81))
+* **php8:** ne garder que PHP 8.3 ([#297](https://github.com/constructions-incongrues/musiqueapproximative/issues/297)) ([c2639f5](https://github.com/constructions-incongrues/musiqueapproximative/commit/c2639f5e12d253ff9eb0671f3d30b42af90b24bb))
+* **securite:** générer la clé des formulaires sur chaque machine ([#301](https://github.com/constructions-incongrues/musiqueapproximative/issues/301)) ([5b62732](https://github.com/constructions-incongrues/musiqueapproximative/commit/5b62732a60c3117614c496d040301a6d7b37da67))
+* **site:** contrôle les paramètres des adresses publiques ([#292](https://github.com/constructions-incongrues/musiqueapproximative/issues/292)) ([5dd4285](https://github.com/constructions-incongrues/musiqueapproximative/commit/5dd4285676b609194b01ad9d464d5b1ff84d86f2)), refs [#271](https://github.com/constructions-incongrues/musiqueapproximative/issues/271)
+* **site:** rend un XML valide sur /oembed et lit &gt;= et &lt;= dans les désastres ([#303](https://github.com/constructions-incongrues/musiqueapproximative/issues/303)) ([ca1642d](https://github.com/constructions-incongrues/musiqueapproximative/commit/ca1642d3084e249673868f4dbd76eb9e64391b20))
+* **site:** retire l'ancien Google Analytics ([#288](https://github.com/constructions-incongrues/musiqueapproximative/issues/288)) ([c021551](https://github.com/constructions-incongrues/musiqueapproximative/commit/c02155121bedeee1906f765352b5d69575ea052e))
+* **site:** sert Arvo et Rambla depuis le site plutôt que Google Fonts ([#287](https://github.com/constructions-incongrues/musiqueapproximative/issues/287)) ([7804df2](https://github.com/constructions-incongrues/musiqueapproximative/commit/7804df260c6e314f7783c89faf2e52841327ce68))
+
+
+### Documentation
+
+* **docs:** construire la documentation avec Starlight ([#294](https://github.com/constructions-incongrues/musiqueapproximative/issues/294)) ([961f013](https://github.com/constructions-incongrues/musiqueapproximative/commit/961f0139f0fbe69443712c6eb74ec6e13370ffdd))
+* **docs:** écrire la documentation d'architecture (arc42, LikeC4) ([#290](https://github.com/constructions-incongrues/musiqueapproximative/issues/290)) ([38360a3](https://github.com/constructions-incongrues/musiqueapproximative/commit/38360a3d3685d81046d490b9084ec6063627b1d0))
+* **docs:** ne citer que PHP 8.3 dans l'architecture ([#299](https://github.com/constructions-incongrues/musiqueapproximative/issues/299)) ([60a8684](https://github.com/constructions-incongrues/musiqueapproximative/commit/60a86842e79266fd156e7f612644b7a1a38db794))
+
+
+### Tests
+
+* **ci:** mesure la couverture avec PCOV sous PHP 8.3 ([#302](https://github.com/constructions-incongrues/musiqueapproximative/issues/302)) ([953c55a](https://github.com/constructions-incongrues/musiqueapproximative/commit/953c55a326b365232dcb6dad9a7eb64f06782392)), refs [#268](https://github.com/constructions-incongrues/musiqueapproximative/issues/268)
+* **ci:** mesure la couverture et la porte à 93,9 % ([#295](https://github.com/constructions-incongrues/musiqueapproximative/issues/295)) ([3ac9704](https://github.com/constructions-incongrues/musiqueapproximative/commit/3ac970403e28eef89e03b1e8d4203f2611ec9855)), refs [#268](https://github.com/constructions-incongrues/musiqueapproximative/issues/268)
+* **desastres:** vérifier les fichiers des désastres avec leurs schémas ([#285](https://github.com/constructions-incongrues/musiqueapproximative/issues/285)) ([05a4be6](https://github.com/constructions-incongrues/musiqueapproximative/commit/05a4be675ae7fd08f3212f6085d741496ac13fc1)), refs [#272](https://github.com/constructions-incongrues/musiqueapproximative/issues/272)
+
 ## [1.14.1](https://github.com/constructions-incongrues/musiqueapproximative/compare/v1.14.0...v1.14.1) (2026-12-31)
 
 
