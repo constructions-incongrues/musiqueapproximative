@@ -1,0 +1,25 @@
+// Les types d'éléments du modèle d'architecture (ADR-0010).
+specification {
+  element person {
+    style {
+      shape person
+      color green
+    }
+  }
+  element system
+  element container
+  element component
+  element database {
+    style {
+      shape storage
+    }
+  }
+  element external {
+    style {
+      color muted
+    }
+  }
+
+  deploymentNode host
+  deploymentNode runtime
+}
