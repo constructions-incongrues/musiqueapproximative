@@ -77,6 +77,13 @@ license:
   spdx: AGPL-3.0-or-later
 ```
 
+### Tools outside the package manager (ontrack-engineering/ADR-0025-tools)
+
+```yaml
+tools:
+  manager: mise
+```
+
 ### Task runner (ontrack-engineering/ADR-0031-task-runner)
 
 ```yaml
@@ -104,7 +111,6 @@ tasks:
 - Build provenance (ontrack-engineering/ADR-0021-build-provenance)
 - Review and merge (ontrack-engineering/ADR-0022-review-and-merge)
 - Code scanning (ontrack-engineering/ADR-0024-code-scanning)
-- Tools outside the package manager (ontrack-engineering/ADR-0025-tools)
 - Agent identity (ontrack-engineering/ADR-0026-agent-identity)
 - Infrastructure (ontrack-engineering/ADR-0027-infrastructure)
 - Writing (ontrack-engineering/ADR-0028-writing)

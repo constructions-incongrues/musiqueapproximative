@@ -6,22 +6,22 @@ summary: >-
   Pin every tool outside the package manager, with its checksum, in one
   committed place. Recommended: a script for one tool, mise or aqua for
   several.
-status: proposed
+status: accepted
 revision: 1
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0025
 traits:
   tools:
-    manager:
+    manager: mise
 ---
 
 # Tools outside the package manager
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -54,98 +54,53 @@ network, and it fetches others.
 
 ## Decision
 
-**What ontrack-engineering recommends, and why.**
+**Ce que ce dépôt décide.**
 
-| Key | Recommended value | Reason |
+| Clé | Valeur | Constat |
 | --- | --- | --- |
-| `tools.manager` | `script` with one tool; `mise` or `aqua` with several | one pinned script is a few lines anyone can read, and a manager is one more binary to pin for a single tool. With several, a manager keeps every version and checksum in one committed file. A script grows a download and a checksum line per tool and per platform |
+| `tools.manager` | `mise` | installé avec cette décision : `mise.toml` et `mise.lock` épinglent les outils |
 
-`none` is a valid value only when no accepted ADR names such a tool.
+La recommandation est adoptée telle quelle : elle retient un gestionnaire dès qu'il y a
+plusieurs outils.
 
-**What ontrack-engineering fixes, whatever you rule:**
+| Outil | Rôle |
+| --- | --- |
+| `trufflehog` | la recherche de secrets ([ADR-0015](ADR-0015-secrets.md)) |
+| `@trunkio/launcher` | la commande `trunk` ; il installe la version de Trunk qu'épingle `.trunk/trunk.yaml` |
 
-1. **One place holds each tool's version and checksum.** Every tool an
-   accepted ADR names is listed in one committed place: the script, or the
-   manager's files (`mise.toml` and `mise.lock`; `aqua.yaml` and
-   `aqua-checksums.json`). A version without a checksum is not a pin.
-2. **The same place serves the workstation, the runner and an agent
-   session.** A hook, a workflow and a session setup all call it. None
-   carries a version of its own, and none falls back to `brew install` or
-   to whatever is on the `PATH`.
-3. **The manager is installed pinned.** It is a dependency under ADR-0020:
-   its version is written down. What installs it is pinned by hash where it
-   is an action (ADR-0011 rule 3).
-4. **What keeps the pins current is written in this file.** Dependabot,
-   which [ADR-0018](ADR-0018-dependencies.md) recommends, lists none of
-   mise, aqua or asdf among its ecosystems. When you rule, say who or what
-   moves each pin, and that the checksum moves in the same pull request.
+**Règles.**
 
-**What each value looks like in practice:**
+1. La version et l'empreinte de chaque outil vivent dans `mise.toml`, `mise.lock` et
+   `.mise/locks/`, et nulle part ailleurs. Une version sans empreinte n'est pas épinglée.
+2. Le poste, la CI et une session d'agent installent depuis là, avec
+   `mise install --locked`. Aucun ne se rabat sur `brew install`.
+3. mise lui-même s'installe à une version connue ; `min_version` dans `mise.toml` donne
+   le minimum.
 
-| Value | Where the pins live | Refusing an unpinned tool | The manager itself | What can move the pins |
-| --- | --- | --- | --- | --- |
-| `script` | one script in the repository, holding the version, the checksum per platform and the `sha256sum -c` | the script exits on a mismatch | none | a person; Renovate's regex manager can propose the version, and is not documented to update a checksum beside it |
-| `mise` | `mise.toml`, and `mise.lock` with `lockfile = true` | `mise install --locked` fails on a tool with no lockfile entry; a checksum mismatch fails the download | `MISE_VERSION` for the install script, `version:` for `jdx/mise-action` | Renovate's `mise` manager, which also updates `mise.lock` |
-| `aqua` | `aqua.yaml`, and `aqua-checksums.json` with `checksum.enabled: true` (off by default) | `AQUA_ENFORCE_CHECKSUM` and `AQUA_ENFORCE_REQUIRE_CHECKSUM` | `aqua_version:` for `aquaproj/aqua-installer` | Renovate with the `aqua-renovate-config` preset for versions; its documentation does not say it updates `aqua-checksums.json` |
+Les linters que Trunk lance restent épinglés dans `.trunk/trunk.yaml`. `trufflehog` y
+figure aussi : les deux versions bougent ensemble.
 
-Two limits to know before choosing:
-
-- `mise.lock` holds a checksum only where the backend provides one. A tool
-  installed through mise's asdf backend is recorded by version alone, which
-  rule 1 refuses.
-- With aqua, a checksum missing from `aqua-checksums.json` is added on
-  first download. Review the file's diff as you would a lockfile's.
-
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-In place of this block, also write what keeps the pins current (rule 4).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root. It lists the tools your rulings name
-outside the package manager. They are the value of `secrets.guard`
-([ADR-0015](ADR-0015-secrets.md)) and of `forge.audit`
-([ADR-0011](ADR-0011-forge-and-ci.md)). Each counts when its ADR is accepted
-and not superseded, unless the value is `none`.
-
-- with `mise`, it runs `mise which` for each tool and prints the binary mise
-  pins. It fails on `gitleaks` or `zizmor` when mise does not provide it. Any
-  other value is only noted when mise does not find it: its binary may have
-  another name;
-- with `script` or `aqua`, it lists the tools and says their pins are not
-  verified;
-- with `none`, it fails when a tool is listed.
-
-The checks of ADR-0015 and ADR-0011 take their tool from the same place:
-from mise when this ADR rules `mise`, from the `PATH` otherwise. Never from
-`node_modules/.bin`, where any npm package's bin may sit.
+**Qui met à jour.** Le mainteneur, à la main : il change la version dans `mise.toml`,
+lance `mise lock`, et commite l'empreinte dans la même pull request. Dependabot ne lit
+pas ces fichiers.
 
 ## Consequences
 
 ### Positive
 
-- An agent that needs a tool an ADR names knows where its version is, and
-  how to install it. That holds in a session as on a runner.
-- The workstation, the runner and the session run the same binary.
-- A tool's version moves in a pull request, with its checksum.
+- Tous les postes et les agents utilisent la même version de chaque outil.
+- Une version change dans une pull request, avec son empreinte.
 
 ### Negative
 
-- One more file to keep current, by a means Dependabot does not offer.
-- With a manager, one more binary to pin and to trust.
-- A new platform (a contributor on another architecture) needs its own
-  checksum before the tool installs there.
+- Rien ne signale qu'un outil a vieilli.
+- La version de `trufflehog` est écrite à deux endroits.
+- La CI n'installe pas encore ses outils par mise : elle passe par l'action de Trunk.
 
 ### Neutral
 
-- `ontrack-engineering-check ADR-0025` verifies, with `mise`, that the tools
-  `secrets.guard` and `forge.audit` name are pinned. Review still covers a
-  tool another trait or a local ADR names, and a tool whose binary has
-  another name than the value. It covers the pins under `script` and `aqua`,
-  and rule 4.
-- ontrack-engineering installs no tool by ruling this; each repository writes its
-  script or its manager's files.
+- Une nouvelle plateforme demande de relancer `mise lock`. Linux et macOS, Intel et ARM,
+  sont couverts.
 
 ## Alternatives Considered
 
