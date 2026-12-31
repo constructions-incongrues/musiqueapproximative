@@ -86,6 +86,11 @@ La recommandation pour GitHub est adoptée telle quelle.
 - Un agent a les mêmes droits que le mainteneur : ses consignes et le ruleset sont les
   seules barrières.
 
+### Neutral
+
+- Certains commits d'agent portent « Claude » comme auteur : c'est la fusion en un seul
+  commit qui les rattache au mainteneur.
+
 ## Alternatives Considered
 
 ### `maintainer`

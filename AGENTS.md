@@ -237,7 +237,6 @@ tasks:
 
 ### Not yet decided
 
-- Infrastructure (ontrack-engineering/ADR-0027-infrastructure)
 - Writing (ontrack-engineering/ADR-0028-writing)
 - Reading load (ontrack-engineering/ADR-0029-reading-load)
 - Pipeline optimization (ontrack-engineering/ADR-0030-pipeline-optimization)

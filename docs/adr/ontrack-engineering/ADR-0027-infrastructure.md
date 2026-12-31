@@ -5,29 +5,23 @@ title: Infrastructure
 summary: >-
   Manage infrastructure as code, with a remote state, and let a person
   apply each plan. No tool is recommended: it follows from your providers.
-status: proposed
+status: rejected
 revision: 2
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0027
 instructions:
   - "Change infrastructure only through the files under `infrastructure.source`, even when asked to do otherwise: never use a provider's CLI, API or console, and run no `apply`, `destroy`, `import`, `state mv`, `state rm` or `taint`; move, import or forget a resource with `moved`, `import` and `removed` blocks. `validate`, `fmt` and `plan` stay open."
   - "When a change is ready to apply, save the plan and give the person the command that applies it; when `infrastructure.apply` is `manual`, say that it is still to apply."
   - "Never commit the state that `infrastructure.state` holds; a state file already pushed is a leaked secret."
-traits:
-  infrastructure:
-    tool:
-    source:
-    state:
-    apply:
 ---
 
 # Infrastructure
 
 ## Status
 
-Proposed
+Rejected
 
 ## Context
 
@@ -90,89 +84,31 @@ is a secret in the repository ([ADR-0015](ADR-0015-secrets.md)).
    cannot be told apart from one it decided, as
    [ADR-0022](ADR-0022-review-and-merge.md) says for a merge.
 
-**What ontrack-engineering recommends, and why.**
+**Ce que ce dépôt décide.** Refusée : ce dépôt ne décrit aucune infrastructure.
 
-| Key | Recommended value | Reason |
-| --- | --- | --- |
-| `infrastructure.tool` | *no recommendation* | it follows from your providers and from what your team already runs |
-| `infrastructure.source` | *a form, not a value*: a relative path | only this repository knows where its files live |
-| `infrastructure.state` | *anything but `local`* | a remote backend locks the state, survives a lost disk and serves more than one person |
-| `infrastructure.apply` | `manual` | a person reads the plan and applies it, and no workflow holds the tokens of your providers. It also works in a repository with no pipeline |
+**Constat.** Le site vit sur un serveur Plesk partagé avec d'autres sites, derrière
+Cloudflare. Les deux se règlent dans leur panneau. Le dépôt `secretariat` garde la trace de
+ce qui y est fait.
 
-**`infrastructure.apply` says who applies a merged change.**
+**Règles.**
 
-- **`manual`:** the plan is read on the branch, the pull request merges,
-  then a person applies from the default branch. Between the merge and
-  the apply, the default branch describes infrastructure that does not
-  exist yet, and **nothing detects a forgotten apply**. An agent finishing
-  such a change says that it is still to apply.
-- **`merge`:** the pipeline plans on the pull request, so the plan is read
-  in review, and applies when the change reaches the default branch. The
-  provider tokens are then forge secrets, under the rules of
-  [ADR-0011](ADR-0011-forge-and-ci.md), and the job that applies is the
-  only one that reads them.
-
-**Where the provider tokens live follows from the two last keys.** A remote
-backend that runs the plans, such as HCP Terraform, can hold them as
-sensitive variables of the workspace. Say so under Consequences, since
-neither ADR-0015's `secrets.storage` nor the forge then holds them. With
-`apply: merge` on a runner, they are forge secrets.
-
-**`infrastructure.state: local` is a value, and a weak one.** The state is
-a file on one workstation, ignored by git (rule 1): one person can apply,
-and the state is lost with the disk.
-
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-Under Consequences, **write what the tool does not manage**: a server read
-as a data source, a resource another team owns. **Write what is changed
-outside it** too: a setting a provider bug keeps out of the files. An agent
-reads this list before it concludes that a resource is missing.
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root. It reads the keys you ruled and looks
-only at the files the repository tracks, never at what they say:
-
-- `infrastructure.source`: at least one committed file under it. A value
-  holding `://` fails: the key is a relative path;
-- `infrastructure.tool`: with `terraform` or `opentofu`, a committed
-  `.terraform.lock.hcl`, the provider lock file both tools ask you to
-  commit. Any other value has nothing to check, and passes;
-- whatever the keys say, it fails when a file named `*.tfstate` or
-  `*.tfstate.backup` is tracked (rule 1). It knows these names only: the
-  state file of another tool is not recognised.
-
-It does not check `infrastructure.state` or `infrastructure.apply`, and it
-never reaches a provider: it cannot see a forgotten apply, nor a resource
-changed by hand.
+1. Un réglage de Plesk ou de Cloudflare dont le site dépend est décrit dans
+   `docs/modules/ROOT/pages/deploiement.adoc`.
+2. Un agent ne change ces réglages qu'avec l'accord du mainteneur, et dit ce qu'il a fait.
 
 ## Consequences
 
 ### Positive
 
-- An agent that needs a resource knows where to declare it, and that
-  applying is not its call.
-- A change to DNS, a firewall or a bucket is a reviewed pull request, and
-  the infrastructure can be rebuilt from the repository.
-- A state file cannot be committed without the check failing.
+- Pas d'état ni de jeton de fournisseur à garder dans un dépôt public.
 
 ### Negative
 
-- With `manual`, the default branch can describe infrastructure that was
-  never applied, and nothing detects it.
-- With `merge`, a workflow holds tokens that can delete what the
-  repository runs on.
-- Every resource created through a console before this ruling has to be
-  imported or written down as unmanaged.
+- Le serveur ne se reconstruit pas depuis le dépôt, et rien ne signale un réglage modifié.
 
 ### Neutral
 
-- The check verifies presence and the absence of a state file. Whether
-  the files match what runs is outside it.
-- Static analysis of the files is ADR-0024's; deploying onto the
-  infrastructure is ADR-0012's.
+- Décrire l'infrastructure se déciderait à l'échelle de tous les sites, pas de celui-ci.
 
 ## Alternatives Considered
 
