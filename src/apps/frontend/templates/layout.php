@@ -32,6 +32,7 @@
   <!--[if lt IE 9]>
     <script src="<?php echo $sf_request->getRelativeUrlRoot() ?>/frontend/assets/javascripts/html5.js?v=<?php echo $chk ?>"></script>
     <![endif]-->
+  <link rel="stylesheet" href="<?php echo $actif('/frontend/assets/stylesheets/polices.css') ?>" type="text/css">
   <link rel="stylesheet" href="<?php echo $actif('/frontend/assets/stylesheets/main.css') ?>" type="text/css">
   <link rel="stylesheet" href="<?php echo $sf_request->getRelativeUrlRoot() ?>/frontend/assets/stylesheets/reset.css?v=<?php echo $chk ?>" type="text/css"><!--[if (gt IE 8) | (IEMobile)]><!-->
   <link rel="stylesheet" href="<?php echo $actif('/frontend/assets/stylesheets/layout.css') ?>" type="text/css"><!--<![endif]-->

@@ -48,10 +48,9 @@ trois échelles :
 - **Corps, listes, en-tête** : **Rambla** — une linéale humaniste. Porte les
   paragraphes, la liste des morceaux, la liste des contributeurs, le bandeau.
 - **Données, code** : aucune. Le site n'a pas de tableaux ni de code.
-- **Chargement** : `@import url(//fonts.googleapis.com/css?family=Arvo)` et de même
-  pour Rambla, en tête de `main.css`. Deux remarques factuelles : l'URL est en
-  protocol-relative (`//`), forme abandonnée depuis que le web est en HTTPS ; et un
-  `@import` en CSS bloque le rendu en série plutôt qu'en parallèle d'un `<link>`.
+- **Chargement** : `polices.css`, chargée avant `main.css`, déclare les fichiers que le
+  site sert lui-même (`web/frontend/assets/font/google-fonts/`). Seule la graisse
+  normale existe : un texte en gras est épaissi par le navigateur.
 
 ### Échelle typographique
 
