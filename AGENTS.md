@@ -154,6 +154,13 @@ changes:
   schema: spec-driven-with-adr
 ```
 
+### Agent tooling (ontrack-engineering/ADR-0017-agent-tooling)
+
+```yaml
+agent:
+  hosts: [claude-code]
+```
+
 ### Dependencies (ontrack-engineering/ADR-0018-dependencies)
 
 ```yaml
@@ -224,7 +231,6 @@ tasks:
 ### Not yet decided
 
 - Frontend (ontrack-engineering/ADR-0013-frontend)
-- Agent tooling (ontrack-engineering/ADR-0017-agent-tooling)
 - Build provenance (ontrack-engineering/ADR-0021-build-provenance)
 - Agent identity (ontrack-engineering/ADR-0026-agent-identity)
 - Infrastructure (ontrack-engineering/ADR-0027-infrastructure)
