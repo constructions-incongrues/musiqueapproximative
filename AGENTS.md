@@ -100,6 +100,8 @@ Helper classes `ApiResponse` / `ApiErrorResponse` in `src/lib/helper/` are the p
 
 `sfDesastrePlugin` applies random visual/behavioral effects to pages. Recipes live under `src/web/desastres/` and are declared in `src/apps/frontend/config/desastres.yml`. Actions call `apply_desastre(...)` (loaded via the `Desastre` helper) — see how `executeShow` passes `artist`/`title`/`contributor` into it.
 
+Page changes do not reload the document: `web/frontend/assets/javascripts/lecteur.js` swaps `header`, `#page` and `#formats` so the music keeps playing. A recipe therefore never relies on `DOMContentLoaded`; it registers with `Desastres.register(name, scene => …)` and everything done through `scene` is undone when the visitor leaves. See `src/web/desastres/shared/README.adoc`.
+
 ### Glitch logo
 
 External service `https://gliche.constructions-incongrues.net/` is hit with `seed`, `amount`, `url` params; triggered probabilistically via `app_glitch_divisor` (1-in-N). Used in post views and RSS items.

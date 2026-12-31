@@ -414,25 +414,18 @@ mkdir -p src/web/desastres/mon-desastre/css
 /**
  * Désastre Mon Désastre
  */
-(function() {
-  console.log('🎭 Désastre "mon-desastre" activé');
-  
-  // Récupérer les options depuis window.desastreOptions
-  const options = window.desastreOptions || {};
-  
-  // Implémenter l'effet
-  function appliquerDesastre() {
-    // Votre code ici
-  }
-  
-  // Initialiser
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', appliquerDesastre);
-  } else {
-    appliquerDesastre();
-  }
-})();
+Desastres.register("mon-desastre", function (scene) {
+  const element = document.createElement("div");
+
+  element.style.opacity = scene.options.intensity;
+
+  // Tout ce qui passe par `scene` est défait quand le visiteur change de page.
+  scene.append(document.body, element);
+  scene.after(3000, () => element.classList.add("explose"));
+});
 ----
++
+On change de morceau sans recharger la page : `DOMContentLoaded` ne suffit pas, et un effet qui ne se défait pas suivrait le visiteur. Voir `src/web/desastres/shared/README.adoc`.
 
 . **Créer le fichier CSS** (optionnel) `css/mon-desastre.css`
 
@@ -520,11 +513,11 @@ console.log('Options:', options);
 
 ==== Inspecter la configuration
 
-La configuration est disponible dans `window.desastreOptions` :
+La configuration est disponible dans `window.DesastreOptions` :
 
 [source,javascript]
 ----
-console.log(window.desastreOptions);
+console.log(window.DesastreOptions);
 ----
 
 == Liste des désastres disponibles

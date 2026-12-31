@@ -1,10 +1,9 @@
-const CACHE_NAME = "musiqueapprox-v1";
+const CACHE_NAME = "musiqueapprox-v2";
 const STATIC_ASSETS = [
   "/frontend/assets/stylesheets/main.css",
   "/frontend/assets/stylesheets/reset.css",
   "/frontend/assets/stylesheets/layout.css",
-  "/frontend/assets/javascripts/jquery.js",
-  "/frontend/assets/player/jquery.jplayer.min.js",
+  "/frontend/assets/javascripts/lecteur.js",
   "/images/logo.png",
 ];
 
