@@ -24,10 +24,21 @@ build: ## Génération de l'image Docker
 clean: stop ## Suppression des containers de l'application
 	docker-compose rm -f
 
-database-import: ## Récupération de la base de donnée de production
-	ssh musiqueapproxima@ftp.pastis-hosting.net mysqldump -h127.0.0.1 -umusiqueapproxima -pmusiqueapproxi musiqueapproxima > ./src/data/fixtures/musiqueapproximative.sql
+# Le mot de passe de production ne vit pas dans le dépôt, qui est public : il se
+# passe par l'environnement, et transite par l'entrée standard de ssh pour ne pas
+# apparaître dans la liste des processus. Avec le trousseau macOS :
+#   security add-generic-password -a "$USER" -s musiqueapproximative-db -w
+#   PROD_DATABASE_PASSWORD="$(security find-generic-password -s musiqueapproximative-db -w)" make database-import
+require-prod-password:
+	@test -n "$$PROD_DATABASE_PASSWORD" || { \
+		echo "PROD_DATABASE_PASSWORD n'est pas défini : voir le commentaire de cette cible dans le Makefile." >&2; \
+		exit 1; \
+	}
 
-deploy: ## Configure et déploie l'application
+database-import: require-prod-password ## Récupération de la base de donnée de production
+	@printf '%s\n' "$$PROD_DATABASE_PASSWORD" | ssh musiqueapproxima@ftp.pastis-hosting.net 'read -r MYSQL_PWD && export MYSQL_PWD && mysqldump -h127.0.0.1 -umusiqueapproxima musiqueapproxima' > ./src/data/fixtures/musiqueapproximative.sql
+
+deploy: require-prod-password ## Configure et déploie l'application
 	@echo ""
 	@echo "  ATTENTION : une migration de schéma doit avoir été exécutée sur la base"
 	@echo "  de production AVANT cette synchronisation, faute de quoi tout le site"
@@ -35,7 +46,7 @@ deploy: ## Configure et déploie l'application
 	@echo "  de l'administration comprises."
 	@echo "  Voir docs/modules/ROOT/pages/deploiement.adoc"
 	@echo ""
-	PROFILE=$(PROFILE) docker-compose run --rm --entrypoint fixuid php make configure
+	PROFILE=$(PROFILE) docker-compose run --rm -e PROD_DATABASE_PASSWORD --entrypoint fixuid php make configure
 	# src/vendor est gitignoré mais part bien par rsync, les fichiers
 	# d'exclusion étant vides. Sans cette étape le déploiement n'emporte les
 	# dépendances que si quelqu'un a pensé à les construire localement.
