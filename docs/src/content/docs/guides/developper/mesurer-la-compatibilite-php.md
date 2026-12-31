@@ -9,7 +9,7 @@ sidebar:
 
 ```bash
 docker run --rm --network musiqueapproximative_default \
-  -v "$PWD/src:/app" -v /app/cache -v /app/log -w /app php:8.1-cli sh -c '
+  -v "$PWD/src:/app" -v /app/cache -v /app/log -w /app php:8.3-cli sh -c '
   docker-php-ext-install pdo_mysql >/dev/null 2>&1
   php symfony test:unit
   php symfony test:functional frontend
@@ -25,11 +25,11 @@ voir avec PHP 8.
 Un chiffre écrit dans une page vieillit sans prévenir. C'est arrivé quatre fois dans
 cette release.
 
-La suite tourne donc sous **les deux** versions, 7.4 et 8.1, dans
-`.github/workflows/tests.yml`, avec le même statut bloquant. `fail-fast` est désactivé
-pour que les deux rendent leur verdict.
+La suite tourne donc à chaque pull request sous la version servie, dans
+`.github/workflows/tests.yml`. Pour préparer une montée, on ajoute la version visée à la
+matrice, avec le même statut bloquant.
 
-La matrice a payé dès ses deux premières exécutions, en trouvant deux défauts que la
+Pendant la montée, la matrice a payé dès ses deux premières exécutions, en trouvant deux défauts que la
 mesure locale n'avait pas vus : la contrainte `php` de `composer.json`, invisible tant que
 `vendor/` était déjà installé, et l'échec de `doctrine:insert-sql` décrit plus haut,
 invisible tant que la base de test existait déjà.

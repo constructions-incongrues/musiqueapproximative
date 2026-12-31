@@ -1,0 +1,26 @@
+// Une vue par section d'arc42 qui montre la structure : 3, 5 et 7.
+views {
+  view index {
+    title 'Contexte'
+    include
+      *,
+      cloudflare -> site with {
+        title 'transmet les demandes'
+      }
+  }
+
+  view conteneurs of site {
+    title 'Conteneurs'
+    include *
+  }
+
+  view frontend of site.frontend {
+    title 'Application publique'
+    include *
+  }
+
+  deployment view production {
+    title 'Production'
+    include plesk.**, device.**, edge.**, forge.**
+  }
+}

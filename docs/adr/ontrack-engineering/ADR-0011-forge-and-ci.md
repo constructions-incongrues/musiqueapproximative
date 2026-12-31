@@ -78,7 +78,6 @@ code de la pull request, et l'installation d'Antora sans verrou, qui part avec S
 
 - Le ruleset n'exige que « Validation du code ». Les tests et les contrôles ajoutés
   depuis préviennent, mais ne bloquent pas tant que le mainteneur ne les y ajoute pas.
-- La version de zizmor est écrite à deux endroits, `mise.toml` et `zizmor.yml`.
 
 ### Neutral
 

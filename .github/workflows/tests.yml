@@ -25,34 +25,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
-    # Les deux versions sont BLOQUANTES, et `fail-fast: false` les laisse toutes deux
-    # rendre leur verdict. Une passe PHP 8 seulement consultative aurait vire au rouge
-    # permanent puis a l'ignorance — c'est le mode de defaillance habituel des
-    # verifications facultatives.
+    # Une seule version : la 8.3, celle que la production sert depuis le 2026-08-29. Choix de
+    # Tristan du 2027-01-01. 7.4, 8.1 et 8.2 servaient à préparer la montée, qui est faite.
     #
-    # Ce que chaque branche mesure, et pourquoi elle est la :
-    #
-    #   7.4  la version SERVIE en production (plesk-php74-fpm-dedicated).
-    #   8.1  le TEMOIN. Elle n'est pas une cible : releve du 2026-08-29 sur
-    #        panel.pastis-hosting.net, l'hebergement ne propose que 7.4, 8.2 et 8.3, et
-    #        `plesk-php81` n'est meme pas installable. Elle reste parce que tout l'audit du
-    #        2026-08-19 porte sur elle : si 8.2 casse et que 8.1 passe, le defaut est date,
-    #        il vient de 8.2. Sans ce temoin on ne saurait que « PHP 8 casse », ce que la
-    #        capacite interdit — un echec doit nommer le fichier et la ligne, pas une
-    #        version majeure.
-    #   8.2  premiere cible reellement atteignable. C'est aussi la version ou les
-    #        proprietes dynamiques se deprecient, et Doctrine 1 en fait un usage massif :
-    #        c'est le risque de fond de cette montee.
-    #   8.3  la plus recente que l'hebergement propose.
-    #
-    # Cette matrice est ce qui empeche le verdict de docs/.../php-8/verdict.md de
-    # vieillir en silence. Elle a trouve deux defauts que la mesure locale n'avait pas vus,
-    # des ses deux premieres executions : la contrainte php de composer.json, et
-    # `doctrine:insert-sql` sous PHP 8.
+    # La matrice reste, à une entrée : le jour où une montée est envisagée, on y ajoute la
+    # version visée, et elle bloque comme l'autre. Une passe consultative ne serait pas lue.
     strategy:
       fail-fast: false
       matrix:
-        php: ["7.4", "8.1", "8.2", "8.3"]
+        php: ["8.3"]
 
     # MariaDB 10.11, la version de production — la meme que docker-compose.yml.
     #
@@ -105,27 +86,11 @@ jobs:
             ${{ runner.os }}-php${{ matrix.php }}-composer-
 
       - name: Installer les dépendances
-        # `--ignore-platform-req=php` pour 8.1 SEULEMENT.
-        #
-        # `src/composer.json` declare desormais `"php": "^7.4 || ^8.2"` : 7.4, 8.2 et 8.3
-        # s'installent sans drapeau, et c'est ce qui PROUVE la declaration. Un drapeau
-        # partout rendrait la contrainte inverifiable — elle redeviendrait une intention.
-        #
-        # 8.1 garde le drapeau parce qu'elle n'est pas declaree supportee, et elle ne l'est
-        # pas parce que l'hebergement ne la propose pas (releve du 2026-08-29 : 7.4, 8.2,
-        # 8.3, et `plesk-php81` n'est pas installable). Elle reste dans la matrice comme
-        # temoin, pas comme cible : declarer une version qu'on ne peut pas servir serait
-        # exactement le genre d'annonce non verifiee que cette matrice existe pour empecher.
-        #
-        # L'ordre a compte : le drapeau est tombe pour 8.2 et 8.3 AVANT que la contrainte
-        # s'elargisse. L'inverse aurait elargi sans que rien ne le verifie.
+        # Sans `--ignore-platform-req` : c'est ce qui prouve la contrainte `php` déclarée
+        # dans `src/composer.json`.
         run: |
           cd src
-          if [ "${{ matrix.php }}" = "8.1" ]; then
-            composer install --prefer-dist --no-progress --ignore-platform-req=php
-          else
-            composer install --prefer-dist --no-progress
-          fi
+          composer install --prefer-dist --no-progress
 
       - name: Générer la configuration
         # Rendu explicite plutôt que `make configure`. La cible du Makefile
@@ -251,20 +216,13 @@ jobs:
           php symfony doctrine:build --sql --env=test
           php symfony musiqueapproximative:build-test-schema --env=test
 
-      - name: Tests unitaires
-        run: |
-          cd src
-          php symfony test:unit
+      - name: mise
+        uses: ./.github/actions/mise # zizmor: ignore[self-repository]
 
-      - name: Tests fonctionnels — frontend
-        run: |
-          cd src
-          php symfony test:functional frontend
-
-      - name: Tests fonctionnels — admin
-        run: |
-          cd src
-          php symfony test:functional admin
+      - name: Tests unitaires et fonctionnels
+        env:
+          DANS_PHP: env
+        run: mise run test
 
       - name: Couverture des tests unitaires
         # Une seule version suffit : le code mesuré est le même. 7.4, parce que c'est
@@ -276,7 +234,7 @@ jobs:
           phpdbg -qrr test/bin/couverture.php --minimum="$minimum" --resume="$GITHUB_STEP_SUMMARY"
 
   # Un seul nom à exiger dans le ruleset, qui ne change pas quand la matrice change.
-  # Exiger « Suite de tests (PHP 8.1) » bloquerait toute fusion le jour où 8.1 sort de
+  # Exiger « Suite de tests (PHP 8.3) » bloquerait toute fusion le jour où 8.3 sort de
   # la matrice.
   #
   # `if: always()` est indispensable : sans lui, un échec de la matrice fait SAUTER ce

@@ -1,13 +1,16 @@
 ---
 title: Compatibilité PHP 8
-description: Où en est la montée en PHP 8
+description: La montée de PHP 7.4 à 8.3, et ce qui a été mesuré
 sidebar:
   order: 1
 ---
 
-Le projet tourne en PHP 7.4, hors support depuis novembre 2022. Cette page dit où en est
-la montée en PHP 8 : ce qui a été mesuré, quand, avec quoi — et surtout ce que la mesure
-ne prouve pas.
+Le projet tourne en PHP 8.3 depuis le 2026-08-29. C'est la seule version prise en charge
+depuis le 2027-01-01 : la suite de tests, `src/composer.json` et le conteneur de
+développement n'en connaissent plus d'autre.
+
+Le reste de la page raconte la montée depuis 7.4 : ce qui a été mesuré, quand, avec quoi,
+et ce que la mesure ne prouve pas.
 
 ## Ce que l'hébergement peut servir
 
@@ -19,7 +22,7 @@ avant le verdict.
 | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | Relevé le                       | 2026-08-29, sur l'hébergement de production                                                                                             |
 | Versions proposées              | **7.4, 8.2, 8.3** — et rien d'autre. `apt-cache search ^plesk-php` ne connaît que `plesk-php74`, `plesk-php82`, `plesk-php83`.          |
-| Version servie                  | 7.4.33, par le gestionnaire `plesk-php74-fpm-dedicated`                                                                                 |
+| Version servie                  | 7.4.33 au moment du relevé ; 8.3.33 après la bascule du même jour                                                                       |
 | **PHP 8.1 est hors d'atteinte** | Ni installée, ni installable. Or c'est la seule version sur laquelle portait le verdict du 2026-08-19. La cible mesurée n'existait pas. |
 
 Cet inventaire dépend de l'hébergeur et changera sans prévenir : c'est pourquoi il porte sa

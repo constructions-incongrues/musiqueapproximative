@@ -9,7 +9,7 @@ sidebar:
 
 | Couche                 | Choix                                                                |
 | ---------------------- | -------------------------------------------------------------------- |
-| Langage                | PHP, versions déclarées dans `src/composer.json`                     |
+| Langage                | PHP 8.3                                                              |
 | Cadre                  | Symfony 1.5                                                          |
 | Accès aux données      | Doctrine 1.4                                                         |
 | Base de données        | MariaDB 10.11                                                        |
@@ -59,6 +59,7 @@ musiqueapproximative/
 
 ## Pour aller plus loin
 
+- [Documentation d'architecture](https://github.com/constructions-incongrues/musiqueapproximative/tree/main/docs/architecture), selon le plan arc42
 - [Comment fonctionnent les désastres](/musiqueapproximative/explications/desastres/fonctionnement/)
 - [Mettre en ligne](/musiqueapproximative/guides/exploiter/mettre-en-ligne/)
 - [Les caches](/musiqueapproximative/explications/exploitation/caches/)

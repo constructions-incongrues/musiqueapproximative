@@ -56,7 +56,7 @@ Deux amorces évitent de passer par HTTP ou par la ligne de commande :
 
 ### Avant de commiter
 
-1. **Vérifier la syntaxe** : `find src -name "*.php" -exec php -l {} \;`
+1. **Vérifier la syntaxe** : `mise run lint-php`
 1. **Tester localement** : Vérifier que l'application fonctionne
 1. **Vérifier Docker** : `docker-compose build`
 

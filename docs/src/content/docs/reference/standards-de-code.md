@@ -7,7 +7,7 @@ sidebar:
 
 ## PHP
 
-- PHP 7.4+
+- PHP 8.3
 - Suivre les conventions Symfony 1.5
 - Utiliser Doctrine pour les requêtes de base de données
 

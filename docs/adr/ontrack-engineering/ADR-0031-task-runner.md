@@ -102,8 +102,10 @@ propres au site (`attach`, `deploy`, `database-import`…), et mise y délègue.
 
 - mise s'installe sur chaque poste.
 - Deux fichiers à lire, `mise.toml` puis le `Makefile`.
-- La règle 3 n'est pas encore suivie : la CI lance PHP directement sur sa machine,
-  alors que les tâches passent par le conteneur Docker.
+- La CI installe PHP sur sa machine, sans Docker : la variable `DANS_PHP` dit aux tâches
+  où lancer PHP.
+- Vale et Trunk passent encore en CI par leurs actions, qui ne relisent que les lignes
+  modifiées et les annotent.
 - `mise run check` échoue tant que des décisions tranchées attendent leur travail
   (ADR-0008, ADR-0010).
 - Trunk n'est installé par aucune tâche : voir [ADR-0025](ADR-0025-tools.md).

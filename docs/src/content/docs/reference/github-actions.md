@@ -13,6 +13,9 @@ Le projet utilise GitHub Actions pour automatiser :
 - La gestion des releases
 - La génération de la documentation
 
+Les workflows appellent les tâches de `mise.toml`, les mêmes que sur un poste. mise vient de
+`.github/actions/mise`, qui épingle sa version.
+
 ## Workflows disponibles
 
 ### CI (Continuous Integration)
@@ -34,6 +37,14 @@ Le projet utilise GitHub Actions pour automatiser :
 
 Lance la suite sur chaque version de PHP de la matrice. Le job **Verdict des tests** résume
 le résultat sous un seul nom, à exiger dans les règles de `main`.
+
+### Conventions
+
+**Fichier** : `.github/workflows/conventions.yml`
+
+Lance `mise run ontrack`, qui confronte le dépôt aux décisions de `docs/adr/`. Une décision
+qui attend encore son travail peut être listée dans le workflow, sous `ATTENDUS` : son
+échec s'affiche alors sans bloquer.
 
 ### Site en ligne
 

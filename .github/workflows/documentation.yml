@@ -38,8 +38,11 @@ jobs:
       - name: Installer les dépendances
         run: npm ci
 
+      - name: mise
+        uses: ./.github/actions/mise # zizmor: ignore[self-repository]
+
       - name: Construire le site
-        run: npm run docs:build
+        run: mise run docs-build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1

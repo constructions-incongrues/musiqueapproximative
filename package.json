@@ -12,6 +12,7 @@
     "@fission-ai/openspec": "2.5.0",
     "@trivoallan/ontrack": "^0.13.0",
     "astro": "7.5.3",
+    "likec4": "1.62.0",
     "ontrack-engineering": "npm:@trivoallan/ontrack-engineering@^0.15.0",
     "starlight-links-validator": "0.27.2"
   },

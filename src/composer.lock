@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5764572d7cf9e78aea8790f4e190d87e",
+    "content-hash": "df83add20a203dc8fb658da834166aed",
     "packages": [
         {
             "name": "friendsofsymfony1/swiftmailer",
@@ -602,8 +602,8 @@
     "prefer-lowest": false,
     "platform": {
         "ext-mbstring": "*",
-        "php": "^7.4 || ^8.2"
+        "php": "~8.3.0"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.6.0"
 }

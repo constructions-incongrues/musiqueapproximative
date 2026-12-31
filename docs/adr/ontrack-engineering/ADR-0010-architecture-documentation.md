@@ -46,8 +46,8 @@ one without the other.
 
 | Clé | Valeur | Constat |
 | --- | --- | --- |
-| `architecture.document` | `arc42` | pas encore en place : l'architecture tient dans `docs/modules/ROOT/pages/architecture.adoc` |
-| `architecture.model` | `likec4` | pas encore en place : aucun modèle dans le dépôt |
+| `architecture.document` | `arc42` | en place : douze sections dans `docs/architecture/arc42/` |
+| `architecture.model` | `likec4` | en place : `docs/architecture/model/`, dont `mise run architecture` recopie les vues dans les sections |
 | `architecture.diagrams` | `mermaid` | en place : les schémas existants sont déjà en Mermaid |
 
 La recommandation est adoptée telle quelle. Le document vit dans
@@ -66,8 +66,6 @@ sans contenu garde son fichier, avec une ligne qui le dit. Le modèle vit dans
 
 ### Negative
 
-- Le dépôt ne suit pas encore cette décision, et `ontrack check` échoue sur cette
-  ADR tant que les douze fichiers et le modèle n'existent pas.
 - Rien ne signale que le document s'éloigne du code.
 - LikeC4 est un outil et un langage de plus à apprendre.
 
