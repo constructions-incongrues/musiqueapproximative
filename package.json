@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "devDependencies": {
+    "@trivoallan/ontrack": "^0.13.0",
+    "ontrack-engineering": "npm:@trivoallan/ontrack-engineering@^0.15.0"
+  }
+}

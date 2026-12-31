@@ -57,6 +57,13 @@ lint:
       paths:
         - .nanopm/**
         - CONTEXT.md
+    # Conventions importees par ontrack depuis le paquet `ontrack-engineering`, et bloc
+    # de `AGENTS.md` qu'il regenere. Les reformater les ferait diverger de leur source.
+    # Seuls les linters de forme sont desactives ici aussi.
+    - linters: [markdownlint, prettier]
+      paths:
+        - docs/adr/ontrack-engineering/**
+        - AGENTS.md
     # Le contrat OpenAPI decrit une API PUBLIQUE et NON AUTHENTIFIEE. Les regles
     # checkov ci-dessous exigent une section `security` et un plafond sur les
     # tableaux ; les satisfaire demanderait de declarer des faits faux :

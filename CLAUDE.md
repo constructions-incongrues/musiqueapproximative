@@ -115,6 +115,20 @@ External service `https://gliche.constructions-incongrues.net/` is hit with `see
 - The legacy JW Player (Flash SWF) under `src/web/swf/mediaplayer-5.9/` is still referenced but broken in modern browsers; treat as legacy.
 - `docs/memory-bank/README.adoc` holds a fuller project knowledge dump (in French) — consult it for domain context (contributors, desastres inventory, external services, deployment history).
 
+## Conventions (ontrack)
+
+@AGENTS.md
+
+Conventions are imported from the `ontrack-engineering` track into
+`docs/adr/ontrack-engineering/`. The root `package.json` exists only for this: the
+site has no JavaScript build. Plesk pulls these files with the rest of `main` but does
+not serve them (the web root is `src/web/`).
+
+- An ADR listed under "Not yet decided" is a proposal, **not a rule**: what this file
+  and `CONTRIBUTING.adoc` say prevails until the maintainer rules on it.
+- Never hand-edit the ontrack block of `AGENTS.md`: run
+  `npx -p @trivoallan/ontrack ontrack apply` (Node 22.18 or later, after `npm ci`).
+
 ## Skill routing
 
 When the user's request matches an available skill, invoke it via the Skill tool. When in doubt, invoke the skill.
