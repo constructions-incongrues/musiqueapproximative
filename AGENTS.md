@@ -218,6 +218,13 @@ tools:
   manager: mise
 ```
 
+### Agent identity (ontrack-engineering/ADR-0026-agent-identity)
+
+```yaml
+agent:
+  identity: maintainer
+```
+
 ### Task runner (ontrack-engineering/ADR-0031-task-runner)
 
 ```yaml
@@ -230,7 +237,6 @@ tasks:
 
 ### Not yet decided
 
-- Agent identity (ontrack-engineering/ADR-0026-agent-identity)
 - Infrastructure (ontrack-engineering/ADR-0027-infrastructure)
 - Writing (ontrack-engineering/ADR-0028-writing)
 - Reading load (ontrack-engineering/ADR-0029-reading-load)
