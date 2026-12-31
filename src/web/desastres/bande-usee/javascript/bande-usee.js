@@ -31,11 +31,11 @@
  * @see openspec/changes/archive/*-desastre-la-bande-usee/
  */
 
-(function () {
+Desastres.register("bande-usee", function (scene) {
   "use strict";
 
   var NOM = "bande-usee";
-  var options = (window.DesastreOptions && window.DesastreOptions[NOM]) || {};
+  var options = scene.options;
 
   /**
    * Sortie de secours.
@@ -198,7 +198,7 @@
   }
 
   /**
-   * Une ecoute est comptee au DEMARRAGE DE LA LECTURE, et une seule fois par chargement de
+   * Une ecoute est comptee au DEMARRAGE DE LA LECTURE, et une seule fois par affichage de
    * page. Compter a l'affichage userait la bande de quelqu'un qui n'a rien entendu ; compter
    * chaque reprise apres pause compterait une meme ecoute plusieurs fois.
    */
@@ -331,16 +331,19 @@
 
   // --------------------------------------------------------------------- le son
 
-  var contexte = null;
+  /**
+   * L'element audio est le meme sur toutes les pages, et `createMediaElementSource()` ne
+   * peut etre appele qu'UNE fois par element, sans retour possible. Le contexte et la source
+   * survivent donc a la page, gardes sur l'element ; seul le noeud d'usure est pose puis
+   * retire. Quand le desastre s'arrete, la source rejoint la sortie en direct : sans cela, le
+   * morceau suivant serait muet.
+   */
+  var graphe = scene.audio.bandeUsee || null;
+  var contexte = graphe && graphe.contexte;
   var noeud = null;
-  var branche = false;
   var messagesRecus = 0;
 
   function brancher(audio) {
-    if (branche) {
-      return;
-    }
-
     var Contexte = window.AudioContext || window.webkitAudioContext;
 
     if (!Contexte || typeof window.AudioWorkletNode !== "function") {
@@ -353,8 +356,7 @@
       return;
     }
 
-    branche = true;
-    contexte = new Contexte();
+    contexte = contexte || new Contexte();
 
     // `audioWorklet` est un ACCESSEUR sur BaseAudioContext : le lire sur le prototype leve
     // « Illegal invocation », il exige une instance. C'est exactement l'erreur qui avait
@@ -372,10 +374,35 @@
       return;
     }
 
-    contexte.audioWorklet
-      .addModule("/desastres/" + NOM + "/worklet/" + NOM + "-processeur.js")
+    var intensite = intensiteDeLUsure();
+
+    // Un module se charge une fois par contexte : `registerProcessor` refuse les doublons.
+    var module = graphe
+      ? Promise.resolve()
+      : contexte.audioWorklet.addModule(
+          "/desastres/" + NOM + "/worklet/" + NOM + "-processeur.js",
+        );
+
+    module
       .then(function () {
-        var source = contexte.createMediaElementSource(audio);
+        if (scene.stopped) {
+          return;
+        }
+
+        if (!graphe) {
+          graphe = audio.bandeUsee = {
+            contexte: contexte,
+            source: contexte.createMediaElementSource(audio),
+          };
+
+          // Tout le son passe desormais par ce contexte, y compris sur les pages sans
+          // desastre : une reprise doit toujours le reveiller.
+          audio.addEventListener("play", function () {
+            contexte.resume();
+          });
+        }
+
+        var source = graphe.source;
 
         noeud = new AudioWorkletNode(contexte, NOM, {
           processorOptions: {
@@ -386,7 +413,7 @@
           },
         });
 
-        noeud.parameters.get("intensite").value = intensiteDeLUsure();
+        noeud.parameters.get("intensite").value = intensite;
 
         noeud.port.onmessage = function (e) {
           if (e.data && typeof e.data.modulateur === "number") {
@@ -395,8 +422,17 @@
           }
         };
 
+        source.disconnect();
         source.connect(noeud);
         noeud.connect(contexte.destination);
+
+        scene.onStop(function () {
+          noeud.port.onmessage = null;
+          noeud.disconnect();
+          source.disconnect();
+          source.connect(contexte.destination);
+          delete window.DesastreBandeUsee;
+        });
 
         console.log("[desastres/" + NOM + "] la bande est usee");
 
@@ -443,64 +479,28 @@
   }
 
   /**
-   * Se brancher des que l'element audio existe.
+   * Se brancher tout de suite, sans attendre les METADONNEES du morceau.
    *
-   * ON N'UTILISE PAS `DesastreAudio`, ET C'EST UNE CORRECTION.
-   *
-   * La premiere version passait par son `onReady`, qui n'appelle qu'apres le chargement des
-   * METADONNEES du morceau. Or `createMediaElementSource()` n'a besoin que de L'ELEMENT :
-   * attendre le media etait une exigence inutile, et elle rendait le desastre dependant du
-   * bon vouloir du reseau — fichier lent, absent ou en erreur, il ne s'appliquait jamais.
-   *
-   * Elle a aussi cache une dependance non declaree : `desastre-audio.js` n'etait pas dans
-   * les `scripts:` de la recette. En developpement, `mangelettres` se declenchait sur la
-   * meme page et le chargeait, si bien que ce desastre en profitait sans l'avoir demande.
-   * Force seul en production, il rendait « DesastreAudio absent » et ne faisait rien.
-   *
-   * Chercher l'element soi-meme supprime les deux problemes d'un coup. jPlayer le cree a
-   * l'execution, d'ou l'attente courte.
+   * `createMediaElementSource()` n'a besoin que de L'ELEMENT, que la page porte toujours.
+   * Attendre le media rendrait le desastre dependant du bon vouloir du reseau : fichier
+   * lent, absent ou en erreur, il ne s'appliquerait jamais.
    */
-  function surElementAudio(action) {
-    var essais = 0;
+  brancher(scene.audio);
+  scene.on(scene.audio, "play", reveiller);
 
-    var chercher = function () {
-      var element =
-        document.querySelector("#jp_audio_0") ||
-        document.querySelector("audio");
+  // L'intensite est posee par `brancher()` AVANT que cette ecoute soit comptee : elle porte
+  // l'usure des precedentes, pas la sienne. C'est la lecture voulue — vous avez use la
+  // bande, vous l'entendez la fois d'apres.
+  scene.on(scene.audio, "play", compterUneEcoute);
 
-      if (element) {
-        action(element);
-
-        return;
-      }
-
-      if (essais++ < 40) {
-        window.setTimeout(chercher, 250);
-      } else {
-        console.warn(
-          "[desastres/" + NOM + "] aucun element audio trouve, rien a user",
-        );
-      }
-    };
-
-    chercher();
+  // En enchainant d'une page a l'autre, le morceau joue deja quand le desastre arrive.
+  if (!scene.audio.paused) {
+    reveiller();
+    compterUneEcoute();
   }
 
-  surElementAudio(function (element) {
-    brancher(element);
-    element.addEventListener("play", reveiller);
-
-    // L'intensite a ete posee par `brancher()` AVANT ce premier `play` : l'ecoute en cours
-    // porte l'usure des precedentes, pas la sienne. C'est la lecture voulue — vous avez use
-    // la bande, vous l'entendez la fois d'apres.
-    element.addEventListener("play", compterUneEcoute);
-  });
-
   ["click", "keydown", "touchstart"].forEach(function (evenement) {
-    document.addEventListener(evenement, reveiller, {
-      once: false,
-      passive: true,
-    });
+    scene.on(document, evenement, reveiller, { passive: true });
   });
 
   // ------------------------------------------------------- les deux contrepoints
@@ -509,6 +509,10 @@
   var titre = document.querySelector(selecteurTitre);
   var derniereValeur = 0;
   var enAttente = false;
+
+  scene.onStop(function () {
+    document.documentElement.style.removeProperty("--bande-usee-retard");
+  });
 
   /**
    * Le titre du morceau, et non `h1` ni `.title`.
@@ -540,6 +544,10 @@
     window.requestAnimationFrame(function () {
       enAttente = false;
 
+      if (scene.stopped) {
+        return;
+      }
+
       var m = derniereValeur;
 
       // Le script peut avoir ete evalue avant que `article h2` soit analyse : on retente
@@ -568,4 +576,4 @@
       );
     });
   }
-})();
+});

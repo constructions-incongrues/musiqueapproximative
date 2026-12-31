@@ -13,7 +13,7 @@
 === Frontend
 
 * **HTML/CSS** : Vanilla CSS avec support des thèmes
-* **JavaScript** : jQuery pour la compatibilité
+* **JavaScript** : celui du navigateur, sans bibliothèque ; lecteur et navigation dans `src/web/frontend/assets/javascripts/lecteur.js`
 * **Lecteur audio** : Player personnalisé
 
 === Infrastructure

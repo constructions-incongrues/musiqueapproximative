@@ -9,7 +9,7 @@ Il découpe le texte de la page en caractères, mots ou lignes, puis les anime a
 == Fonctionnement
 
 . *Découpage du texte* : SplitText transforme le texte sélectionné en éléments animables
-. *Synchronisation audio* : Attend que l'élément audio soit prêt via `DesastreAudio.onReady()`
+. *Synchronisation audio* : Attend que l'élément audio soit prêt via `scene.whenDurationKnown()`
 . *Animation* : GSAP anime les éléments découpés avec les effets configurés
 . *Durée automatique* : Si aucune durée n'est spécifiée, l'animation utilise la durée du morceau audio
 
@@ -20,7 +20,6 @@ Ce désastre nécessite les scripts suivants :
 [,yaml]
 ----
 scripts:
-  - /desastres/shared/desastre-audio.js
   - /frontend/assets/javascripts/gsap/gsap-3.13.0.min.js
   - /frontend/assets/javascripts/gsap/SplitText-3.13.0.min.js
 ----
@@ -36,7 +35,6 @@ recettes:
     enabled: true
     desastre: splitouine
     scripts:
-      - /desastres/shared/desastre-audio.js
       - /frontend/assets/javascripts/gsap/gsap-3.13.0.min.js
       - /frontend/assets/javascripts/gsap/SplitText-3.13.0.min.js
     options:

@@ -64,16 +64,24 @@
 </head>
 
 <body>
-  <script type="text/javascript">
-    window.script_name = '<?php echo $sf_request->getScriptName() ?>';
-    window.autoplay = <?php echo (int) $sf_request->getParameter('play', sfConfig::get('app_autoplay', 0)) ?>;
-    window.random = <?php echo (int) $sf_request->getParameter('random', 0) ?>;
-    <?php if ($sf_request->getParameter('c')): ?>
-      window.c = '<?php echo $sf_request->getParameter('c') ?>';
-    <?php endif; ?>
-  </script>
+  <?php
+  /**
+   * Ce que le lecteur a besoin de savoir de la requête. Les valeurs viennent de l'adresse :
+   * elles sont converties ou échappées ici, jamais recopiées telles quelles dans un script.
+   */
+  $attribut = function ($valeur) {
+    return htmlspecialchars((string) $valeur, ENT_QUOTES, 'UTF-8', false);
+  };
+  ?>
+  <p id="ecoute-en-cours" hidden>
+    En cours : <a href=""></a> <button type="button">pause</button>
+  </p>
 
-  <div class="grid-container">
+  <div class="grid-container"
+    data-script="<?php echo $attribut($sf_request->getScriptName()) ?>"
+    data-autoplay="<?php echo (int) $sf_request->getParameter('play', sfConfig::get('app_autoplay', 0)) ?>"
+    data-random="<?php echo (int) $sf_request->getParameter('random', 0) ?>"
+    data-contributor="<?php echo $attribut($sf_request->getParameter('c')) ?>">
     <header>
       <?php include_slot('browse') ?>
       <div class="search-container">
@@ -86,7 +94,10 @@
 
     </header>
 
-    <?php echo $sf_content ?>
+    <!-- Remplacé quand on change de page sans recharger : voir lecteur.js -->
+    <div id="page" tabindex="-1">
+      <?php echo $sf_content ?>
+    </div>
 
 
     <?php if (sfConfig::get('app_theme') == 'quickos'): ?>
@@ -177,7 +188,9 @@
           <p>Le fonctionnement de ce site demande du temps et de l'argent. Vous pouvez nous aider en nous faisant un <a href="https://www.helloasso.com/associations/constructions-incongrues">don</a>!</p>
           <h2>Contribution</h2>
           <p><a href="https://www.musiqueapproximative.net/login">Se connecter</a></p>
-          <?php include_slot('formats_footer') ?>
+          <div id="formats">
+            <?php include_slot('formats_footer') ?>
+          </div>
         </div>
         <div class="contributors_ul">
           <?php include_component('post', 'contributors') ?>
@@ -186,310 +199,12 @@
     </section>
 
   </div><!-- grid-container -->
-  <script src="<?php echo $sf_request->getRelativeUrlRoot() ?>/frontend/assets/javascripts/jquery.js?v=<?php echo $chk ?>" type="text/javascript"></script>
-  <script src="<?php echo $sf_request->getRelativeUrlRoot() ?>/frontend/assets/javascripts/jquery.hotkeys.js?v=<?php echo $chk ?>" type="text/javascript"></script>
-  <script src="<?php echo $sf_request->getRelativeUrlRoot() ?>/frontend/assets/player/jquery.jplayer.min.js?v=<?php echo $chk ?>" type="text/javascript"></script>
+  <!-- Hors de #page, et jamais remplacé : c'est ce qui permet à la musique de continuer -->
+  <audio id="lecteur-audio" preload="metadata"></audio>
+  <script src="<?php echo $sf_request->getRelativeUrlRoot() ?>/desastres/shared/desastres.js?v=<?php echo $chk ?>"></script>
+  <script src="<?php echo $sf_request->getRelativeUrlRoot() ?>/frontend/assets/javascripts/lecteur.js?v=<?php echo $chk ?>"></script>
   <!-- Désastres -->
   <?php include_javascripts(); ?>
-  <script type="text/javascript">
-    //<![CDATA[
-    $(document).ready(function() {
-      $('#jquery_jplayer_1').jPlayer({
-        cssSelectorAncestor: '#jp_container_1',
-        swfPath: '<?php echo $sf_request->getRelativeUrlRoot() ?>/frontend/assets/player',
-        solution: 'html, flash',
-        supplied: 'mp3',
-        volume: 0.8,
-        errorAlerts: false,
-        warningAlerts: false,
-        preload: 'metadata',
-        ready: function(event) {
-          $(this).jPlayer("setMedia", {
-            mp3: window.trackUrl
-          });
-          if (window.autoplay) {
-            $('#jquery_jplayer_1').jPlayer("play");
-          }
-        }
-      });
-
-      $("#jquery_jplayer_1").bind($.jPlayer.event.ended, function(event) {
-        window.location = $('.nav-l a').attr('href') + '&play=1';
-      });
-
-      // Volume sliding support
-      var moveVolume = function(e) {
-        var $bar = $('.jp-volume-bar');
-        var offset = $bar.offset();
-        var x = e.pageX - offset.left;
-        var w = $bar.width();
-        var pc = x / w;
-        if (pc > 1) pc = 1;
-        if (pc < 0) pc = 0;
-        $('#jquery_jplayer_1').jPlayer("volume", pc);
-      };
-
-      $('.jp-volume-bar').mousedown(function(e) {
-        $(document).on('mousemove.jp-volume', moveVolume);
-        moveVolume(e);
-        return false;
-      });
-
-      $(document).mouseup(function() {
-        $(document).off('mousemove.jp-volume');
-        $(document).off('mousemove.jp-pitch');
-      });
-
-      // Pitch sliding support
-      // playbackRate: 0.5 = 1 octave en dessous, 1.0 = normal (centré), 1.5 = limite supérieure
-      var pitchValue = 1.0; // Valeur par défaut (normal)
-      var pitchMin = 0.5;
-      var pitchMax = 1.5;
-      var updatePitchBar = function() {
-        // Convertir playbackRate (0.5-1.5) en pourcentage (0-100%)
-        // 0.5 -> 0%, 1.0 -> 50% (centré), 1.5 -> 100%
-        var percentage = ((pitchValue - pitchMin) / (pitchMax - pitchMin)) * 100;
-        // Positionner le rond (handle) selon le pourcentage
-        var $handle = $('.jp-pitch-handle');
-        if ($handle.length) {
-          $handle.css({
-            'left': percentage + '%',
-            'transform': 'translate(-50%, -50%)'
-          });
-          // Mettre à jour l'affichage de la valeur
-          $('.jp-pitch-value').text('x' + pitchValue.toFixed(2));
-        }
-      };
-
-      var movePitch = function(e) {
-        var $bar = $('.jp-pitch-bar');
-        var offset = $bar.offset();
-        var x = e.pageX - offset.left;
-        var w = $bar.width();
-        var pc = x / w;
-        if (pc > 1) pc = 1;
-        if (pc < 0) pc = 0;
-        // Convertir pourcentage (0-100%) en playbackRate (0.5-1.5)
-        pitchValue = pitchMin + (pc * (pitchMax - pitchMin));
-        var audioElement = document.querySelector('.jp-jplayer audio');
-        if (audioElement) {
-          audioElement.playbackRate = pitchValue;
-        }
-        updatePitchBar();
-      };
-
-      // Détecter le double-clic pour réinitialiser à 1.0
-      var isDoubleClick = false;
-      
-      $('.jp-pitch-bar').dblclick(function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        isDoubleClick = true;
-        
-        // Réinitialiser à 1.0
-        pitchValue = 1.0;
-        var audioElement = document.querySelector('.jp-jplayer audio');
-        if (audioElement) {
-          audioElement.playbackRate = pitchValue;
-        }
-        updatePitchBar();
-        
-        // Réinitialiser le flag après un court délai
-        setTimeout(function() {
-          isDoubleClick = false;
-        }, 100);
-        
-        return false;
-      });
-
-      $('.jp-pitch-bar').mousedown(function(e) {
-        // Ignorer le mousedown si c'est un double-clic
-        if (isDoubleClick) {
-          return false;
-        }
-        $(document).on('mousemove.jp-pitch', movePitch);
-        movePitch(e);
-        return false;
-      });
-
-      $('.jp-pitch-handle').mousedown(function(e) {
-        e.stopPropagation();
-        $(document).on('mousemove.jp-pitch', movePitch);
-        return false;
-      });
-
-      // Initialiser la barre de pitch une fois le DOM prêt
-      setTimeout(function() {
-        updatePitchBar();
-      }, 100);
-
-      $('a.email-subscription-link').click(function(event) {
-        $('div#email-subscription').toggle();
-      });
-
-      var h = $('.content').height();
-      var pad = (h - 30) / 2;
-      
-      // Positionner verticalement nav-l et nav-r selon la position de .jp-progress
-      function positionNavElements() {
-        var $progress = $('.jp-progress');
-        var $navL = $('.nav-l');
-        var $navR = $('.nav-r');
-        
-        if ($progress.length && ($navL.length || $navR.length)) {
-          // Récupérer la position de .jp-progress par rapport au document
-          var progressOffset = $progress.offset();
-          var progressHeight = $progress.outerHeight();
-          
-          // Récupérer la position du parent (wrapper) pour calculer la position relative
-          var $wrapper = $('.content > .wrapper');
-          var wrapperOffset = $wrapper.offset();
-          
-          if (progressOffset && wrapperOffset) {
-            // Calculer la position verticale du centre de .jp-progress par rapport au wrapper
-            var progressCenterY = (progressOffset.top - wrapperOffset.top) + (progressHeight / 2);
-            
-            // Appliquer le positionnement
-            $navL.css({
-              'position': 'relative',
-              'top': progressCenterY + 'px',
-              'transform': 'translateY(-50%)'
-            });
-            
-            $navR.css({
-              'position': 'relative',
-              'top': progressCenterY + 'px',
-              'transform': 'translateY(-50%)'
-            });
-          }
-        }
-      }
-      
-      // Positionner immédiatement
-      positionNavElements();
-      
-      // Repositionner lors du redimensionnement de la fenêtre
-      $(window).on('resize', positionNavElements);
-      
-      // Repositionner après un court délai pour s'assurer que le DOM est complètement chargé
-      setTimeout(positionNavElements, 100);
-      // $('.nav-l img, .nav-r img').height(h);
-      // $('.nav-l img, .nav-r img').css({
-      //   'padding-top': pad + 'px',
-      //   'padding-bottom': pad + 'px'
-      // });
-
-      if (window.random !== 0) {
-        var current_post_id = $('#download').data().postid;
-        var queryCommon = 'play=' + window.autoplay + '&random=' + window.random;
-        if (window.c != undefined) {
-          queryCommon += '&c=' + window.c;
-        }
-        var urlRandom = window.script_name + '/posts/random?current=' + current_post_id + '&' + queryCommon;
-        $.get(urlRandom, {}, function(data) {
-          $('.nav-l a').attr('href', data.url + '?' + queryCommon).attr('title', data.title);
-        });
-        $.get(urlRandom, {}, function(data) {
-          $('.nav-r a').attr('href', data.url + '?' + queryCommon).attr('title', data.title);
-        });
-      } else {
-        $('#random').addClass('not');
-      }
-
-      // Randomx button
-      $('#random').click(
-        function(event) {
-          var current_post_id = $('#download').data().postid;
-          if ($(this).hasClass('not')) {
-            $(this).removeClass('not');
-            window.random = 1;
-            var queryCommon = 'play=' + window.autoplay + '&random=' + window.random;
-            if (window.c != undefined) {
-              queryCommon += '&c=' + window.c;
-            }
-            var urlRandom = window.script_name + '/posts/random?current=' + current_post_id + '&' + queryCommon;
-            $.get(urlRandom, {}, function(data) {
-              $('.nav-l a').attr('href', data.url + '?' + queryCommon).attr('title', data.title);
-            });
-            $.get(urlRandom, {}, function(data) {
-              $('.nav-r a').attr('href', data.url + '?' + queryCommon).attr('title', data.title);
-            });
-          } else {
-            $(this).addClass('not');
-            window.random = 0;
-            var queryCommon = 'play=' + window.autoplay + '&random=' + window.random;
-            if (window.c != undefined) {
-              queryCommon += '&c=' + window.c;
-            }
-            $.get(
-              window.script_name + '/posts/prev?current=' + current_post_id + '&' + queryCommon, {},
-              function(data) {
-                $('.nav-l a').attr('href', data.url + '?' + queryCommon).attr('title', data.title);
-              });
-            $.get(
-              window.script_name + '/posts/next?current=' + current_post_id + '&' + queryCommon, {},
-              function(data) {
-                $('.nav-r a').attr('href', data.url + '?' + queryCommon).attr('title', data.title);
-              });
-
-          }
-
-          // TODO : get appropriate information and update links titles
-          $('.nav-r a').attr('title', '');
-          $('.nav-l a').attr('title', '');
-
-          return false;
-        });
-
-      /*
-       * Hotkeys
-       * @see https://github.com/jeresig/jquery.hotkeys
-       */
-
-      // play / pause
-      $(document).bind('keydown', 'space', function() {
-        var $player = $('#jquery_jplayer_1');
-        var isPaused = $player.data().jPlayer.status.paused;
-        if (isPaused) {
-          $player.jPlayer('play');
-        } else {
-          $player.jPlayer('pause');
-        }
-        return false;
-      });
-
-      // random
-      $(document).bind('keydown', 'r', function() {
-        $('#random').click();
-        return false;
-      });
-
-      // random
-      $(document).bind('keydown', 's', function() {
-        $('.search').focus();
-        return false;
-      });
-
-      // previous track
-      $(document).bind('keydown', 'j', function() {
-        var url = $('.nav-l a').attr('href');
-        if (url != undefined) {
-          window.location = url;
-        }
-        return false;
-      });
-
-      // next track
-      $(document).bind('keydown', 'k', function() {
-        var url = $('.nav-r a').attr('href')
-        if (url != undefined) {
-          window.location = url;
-        }
-        return false;
-      });
-    });
-    //]]>
-  </script>
   <script type="text/javascript">
     var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
     document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));

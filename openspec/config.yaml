@@ -5,7 +5,9 @@ context: |
   Constructions Incongrues. Site en production : https://www.musiqueapproximative.net
 
   Stack : Symfony 1.5 (legacy, fin de vie) + Doctrine 1.4, PHP 7.4, MariaDB 10.11
-  en `utf8mb4`, templates PHP. jQuery côté client, lecteur audio jPlayer.
+  en `utf8mb4`, templates PHP. Côté client, JavaScript du
+  navigateur sans bibliothèque : `lecteur.js` tient le lecteur et la navigation
+  sans rechargement, `desastres.js` le début et la fin des désastres.
   Attention en lisant le code de Doctrine : `Doctrine_Core::VERSION` y vaut encore
   `1.2.4`, constante que le fork `lexpress/doctrine1` n'a jamais mise à jour. La
   version installée est `v1.4.6`.

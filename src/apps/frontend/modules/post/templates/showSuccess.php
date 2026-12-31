@@ -28,25 +28,8 @@
 <br />
 <?php end_slot() ?>
 
-<script>
-  window.trackUrl = <?php echo json_encode($post->getTrackUrl()) ?>;
-</script>
-
 <?php if (sfConfig::get('app_theme', 'musiqueapproximative') == 'musiqueapproximative' && $is_glitch_active): ?>
   <?php $glitchUrl = sprintf('https://gliche.constructions-incongrues.net/glitch?seed=%d&amount=%d&url=https://www.musiqueapproximative.net/images/logo_500.png', $post->id, rand(0, 100)) ?>
-  <script>
-    (function() {
-      var img = new Image();
-      img.onload = function() {
-        document.body.classList.add('glitch-active');
-      };
-      img.onerror = function() {
-        document.body.classList.add('glitch-error');
-      };
-      img.src = '<?php echo $glitchUrl ?>';
-    })();
-  </script>
-
   <style>
     @keyframes glitch-flash {
       0% {
@@ -255,7 +238,11 @@
   </style>
 <?php endif; ?>
 
-<section class="content">
+<section class="content"
+  data-post-id="<?php echo $post->id ?>"
+  data-track-url="<?php echo htmlspecialchars($post->getTrackUrl(), ENT_QUOTES, 'UTF-8', false) ?>"
+  data-track-label="<?php echo htmlspecialchars(sprintf('%s - %s', $post->track_author, $post->track_title), ENT_QUOTES, 'UTF-8', false) ?>"
+  <?php if (isset($glitchUrl)): ?>data-glitch-url="<?php echo htmlspecialchars($glitchUrl, ENT_QUOTES, 'UTF-8') ?>"<?php endif ?>>
   <?php
     /**
      * La date de publication, sous forme normalisee.
@@ -275,17 +262,17 @@
     <div class="nav-l">
       <p>
         <?php if ($post_previous): ?>
-          <a title="<?php echo sprintf('%s - %s', $post_previous->track_author, $post_previous->track_title) ?>" href="<?php echo url_for(sprintf('@post_show?slug=%s&%s', $post_previous->slug, $sf_data->getRaw('common_query_string'))) ?>"><img src="<?php echo $sf_request->getRelativeUrlRoot() ?>/theme/<?php echo sfConfig::get('app_theme', 'musiqueapproximative') ?>/images/left4.svg"></a>
+          <a data-nav="prev" title="<?php echo sprintf('%s - %s', $post_previous->track_author, $post_previous->track_title) ?>" href="<?php echo url_for(sprintf('@post_show?slug=%s&%s', $post_previous->slug, $sf_data->getRaw('common_query_string'))) ?>"><img src="<?php echo $sf_request->getRelativeUrlRoot() ?>/theme/<?php echo sfConfig::get('app_theme', 'musiqueapproximative') ?>/images/left4.svg"></a>
         <?php endif; ?>
       </p>
 
       <div class="nav-l mobile">
         <p>
           <?php if ($post_previous): ?>
-            <a title="<?php echo sprintf('%s - %s', $post_previous->track_author, $post_previous->track_title) ?>" href="<?php echo url_for(sprintf('@post_show?slug=%s&%s', $post_previous->slug, $sf_data->getRaw('common_query_string'))) ?>">Précédent</a> /
+            <a data-nav="prev" title="<?php echo sprintf('%s - %s', $post_previous->track_author, $post_previous->track_title) ?>" href="<?php echo url_for(sprintf('@post_show?slug=%s&%s', $post_previous->slug, $sf_data->getRaw('common_query_string'))) ?>">Précédent</a> /
           <?php endif; ?>
           <?php if ($post_next): ?>
-            <a title="<?php echo sprintf('%s - %s', $post_next->track_author, $post_next->track_title) ?>" href="<?php echo url_for(sprintf('@post_show?slug=%s&%s', $post_next->slug, $sf_data->getRaw('common_query_string'))) ?>">Suivant</a>
+            <a data-nav="next" title="<?php echo sprintf('%s - %s', $post_next->track_author, $post_next->track_title) ?>" href="<?php echo url_for(sprintf('@post_show?slug=%s&%s', $post_next->slug, $sf_data->getRaw('common_query_string'))) ?>">Suivant</a>
           <?php endif; ?>
         </p>
       </div>
@@ -308,7 +295,6 @@
 
       <div id="skin-loader"></div>
       <div id="skin-wrapper">
-        <div id="jquery_jplayer_1" class="jp-jplayer"></div>
         <div id="jp_container_1" class="jp-audio">
           <div class="jp-gui jp-interface">
             <div class="jp-progress">
@@ -318,16 +304,16 @@
             </div>
             <ul class="jp-controls">
               <li>
-                <a href="javascript:;" class="jp-play" tabindex="1">play</a>
+                <a href="#" role="button" class="jp-play" tabindex="1">play</a>
               </li>
               <li>
-                <a href="javascript:;" class="jp-pause" tabindex="1">pause</a>
+                <a href="#" role="button" class="jp-pause" tabindex="1">pause</a>
               </li>
               <li>
                 <?php if ($sf_request->getParameter('random') == '1'): ?>
-                  <a href="#" id="random">random</a>
+                  <a href="#" role="button" id="random">random</a>
                 <?php else: ?>
-                  <a href="#" id="random" class="not">random</a>
+                  <a href="#" role="button" id="random" class="not">random</a>
                 <?php endif; ?>
               </li>
             </ul>
@@ -361,7 +347,7 @@
     <div class="nav-r">
       <p>
         <?php if ($post_next): ?>
-          <a title="<?php echo sprintf('%s - %s', $post_next->track_author, $post_next->track_title) ?>" href="<?php echo url_for(sprintf('@post_show?slug=%s&%s', $post_next->slug, $sf_data->getRaw('common_query_string'))) ?>">
+          <a data-nav="next" title="<?php echo sprintf('%s - %s', $post_next->track_author, $post_next->track_title) ?>" href="<?php echo url_for(sprintf('@post_show?slug=%s&%s', $post_next->slug, $sf_data->getRaw('common_query_string'))) ?>">
             <img src="<?php echo $sf_request->getRelativeUrlRoot() ?>/theme/<?php echo sfConfig::get('app_theme', 'musiqueapproximative') ?>/images/right4.svg">
           </a>
         <?php endif; ?>

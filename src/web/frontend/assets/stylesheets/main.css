@@ -239,6 +239,54 @@ article {
 
 /* ====== Composants ====== */
 
+/* Écoute en cours : visible seulement quand le morceau joué n'est pas celui de la page */
+#ecoute-en-cours {
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+  padding: 10px 20px;
+  font-family: "Rambla", sans-serif;
+  font-size: 1rem;
+  background-color: #fff;
+  color: #000;
+}
+
+#ecoute-en-cours[hidden] {
+  display: none;
+}
+
+#ecoute-en-cours a {
+  color: #000;
+}
+
+#ecoute-en-cours button {
+  margin-left: 10px;
+  padding: 5px 12px;
+  border: none;
+  font: inherit;
+  text-transform: uppercase;
+  background-color: #000;
+  color: #fff;
+  cursor: pointer;
+}
+
+#ecoute-en-cours a:hover {
+  background-color: #000;
+  color: #fff;
+}
+
+#ecoute-en-cours button:hover {
+  background-color: #aaa;
+  color: #000;
+}
+
+/* Glisser une barre du lecteur au doigt ne doit pas faire défiler la page */
+.jp-progress,
+.jp-volume-bar,
+.jp-pitch-bar {
+  touch-action: none;
+}
+
 /* Title */
 .formats {
   position: relative;
