@@ -110,6 +110,16 @@ license:
   spdx: AGPL-3.0-or-later
 ```
 
+### Code scanning (ontrack-engineering/ADR-0024-code-scanning)
+
+```yaml
+code_scanning:
+  tool: semgrep
+  fail_on: high
+```
+
+- Never turn a failing code scan green by silencing it: no dismissed alert, no excluded path, no removed query or rule, no lower `code_scanning.fail_on`. Fix the code, tests included. When the finding is a false positive, propose the exclusion with its reason, in a pull request of its own, and leave it to a person to dismiss or merge, whatever `review.by` says.
+
 ### Tools outside the package manager (ontrack-engineering/ADR-0025-tools)
 
 ```yaml
@@ -140,7 +150,6 @@ tasks:
 - Agent tooling (ontrack-engineering/ADR-0017-agent-tooling)
 - Build provenance (ontrack-engineering/ADR-0021-build-provenance)
 - Review and merge (ontrack-engineering/ADR-0022-review-and-merge)
-- Code scanning (ontrack-engineering/ADR-0024-code-scanning)
 - Agent identity (ontrack-engineering/ADR-0026-agent-identity)
 - Infrastructure (ontrack-engineering/ADR-0027-infrastructure)
 - Writing (ontrack-engineering/ADR-0028-writing)

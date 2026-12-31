@@ -5,25 +5,25 @@ title: Code scanning
 summary: >-
   Scan the code the repository writes for security flaws, on every pull
   request. Recommended: CodeQL, blocking on a high finding.
-status: proposed
+status: accepted
 revision: 3
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0024
 instructions:
   - "Never turn a failing code scan green by silencing it: no dismissed alert, no excluded path, no removed query or rule, no lower `code_scanning.fail_on`. Fix the code, tests included. When the finding is a false positive, propose the exclusion with its reason, in a pull request of its own, and leave it to a person to dismiss or merge, whatever `review.by` says."
 traits:
   code_scanning:
-    tool:
-    fail_on:
+    tool: semgrep
+    fail_on: high
 ---
 
 # Code scanning
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -59,136 +59,49 @@ outside.
 
 ## Decision
 
-**What ontrack-engineering recommends, and why.**
+**Ce que ce dépôt décide.**
 
-| Key | Recommended value | Reason |
+| Clé | Valeur | Constat |
 | --- | --- | --- |
-| `code_scanning.tool` | `codeql` | free on public repositories, supports both languages [ADR-0004](ADR-0004-languages.md) recommends, and its results carry the severity GitHub's merge protection reads. `semgrep` for a private repository without GitHub Code Security |
-| `code_scanning.fail_on` | `high` | the finding is in code this repository wrote, and the agent that wrote it can fix it in the same change. ADR-0019 stops at `critical` because a dependency's fix waits on someone else's release; this one waits on nobody |
+| `code_scanning.tool` | `semgrep` | arrive avec cette décision : `.github/workflows/analyse-code.yml` |
+| `code_scanning.fail_on` | `high` | le contrôle échoue sur le niveau `ERROR` de Semgrep ; il ne bloquera une fusion qu'une fois exigé par le ruleset `main` |
 
-`none` is a value for `tool`, for a repository with no code that handles
-outside input. Any tool that writes SARIF is a value too.
+**Écart avec la recommandation :** `codeql` est la valeur recommandée, pour Python et
+TypeScript. Il ne lit pas le PHP, langage principal de ce dépôt
+([ADR-0004](ADR-0004-languages.md)). Semgrep le lit. Le seuil est celui recommandé.
 
-**What ontrack-engineering fixes, whatever you rule:**
+CodeQL reste actif par les réglages du dépôt, pour le JavaScript et la CI, et le ruleset
+exige déjà ses résultats.
 
-1. **No blocking scan without `forge.gate: blocking`** (ADR-0011). With
-   `informative` or `none`, a required check does not exist.
-2. **The scan runs in a workflow, pinned, on every change.**
-   - It runs in a workflow (for CodeQL, the advanced setup), on every pull
-     request and every push to the default branch. Its actions are pinned by
-     SHA (ADR-0011 rule 3).
-   - For CodeQL, set `tools: linked`. A SHA pin alone does not freeze the
-     queries: on github.com the action uses the bundle GitHub recommends
-     at run time. With `linked`, the bundle and its queries change only
-     when Dependabot updates the action, in a pull request that is
-     scanned. A scheduled scan then adds nothing.
-   - The results go to GitHub code scanning as SARIF, where ADR-0019's
-     scanner already sends its own. Where the plan does not allow the
-     upload, the SARIF stays a job artifact.
-   - Default setup alone does not satisfy this ADR: it is a setting no file
-     records, and it runs the version GitHub picks.
-3. **How a finding blocks.** CodeQL blocks through the ruleset rule
-   "Require code scanning results", with its security-alerts threshold at
-   `fail_on` (`high_or_higher` for `high`). Any other tool blocks through
-   its own exit code at `fail_on`, for example
-   `semgrep scan --error --severity ERROR` for `high`. Its SARIF is not
-   documented to carry the `security-severity` that threshold reads.
-4. **All code is scanned, tests included.** ontrack-engineering cannot tell what
-   counts as test code in another repository, and a fixture that shells
-   out is still a command built from a string.
-5. **Narrowing the scan is a person's call.** Several acts silence a
-   finding. Dismissing an alert. Excluding a path (`paths-ignore`, `paths`,
-   a tool's ignore file). Removing a query or rule (`query-filters`, a
-   narrower suite). Lowering `fail_on`. Skipping the job
-   (`continue-on-error`, `|| true`, an `if:` that skips it). The agent fixes
-   the code, or proposes one of these with its reason, in a pull request of
-   its own. A person dismisses it, or approves and merges it, whatever
-   [ADR-0022](ADR-0022-review-and-merge.md)'s `review.by` says. ADR-0019
-   rule 4 has the same for an ignore rule.
+**Règles.**
 
-**What `codeql` looks like in practice:**
-
-```yaml
-# .github/workflows/codeql.yml
-on:
-  pull_request:
-  push:
-    branches: [main]
-permissions:
-  contents: read
-jobs:
-  analyze:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      security-events: write
-    strategy:
-      matrix:
-        language: [javascript-typescript]   # or python
-    steps:
-      - uses: actions/checkout@<sha> # vX.Y.Z
-        with:
-          persist-credentials: false
-      - uses: github/codeql-action/init@<sha> # vX.Y.Z
-        with:
-          languages: ${{ matrix.language }}
-          tools: linked
-      - uses: github/codeql-action/analyze@<sha> # vX.Y.Z
-```
-
-With `semgrep`, the job runs `semgrep scan --sarif --output semgrep.sarif`
-then `github/codeql-action/upload-sarif` (or `actions/upload-artifact`),
-and a separate `semgrep scan --error --severity ERROR` step that fails the
-job.
-
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root. It reads the keys you ruled and checks
-only that the files they imply are committed, not what those files say:
-
-- `code_scanning.tool`: with `codeql`, a workflow holds
-  `github/codeql-action/analyze`. With another tool, one workflow holds the
-  tool's name and either `github/codeql-action/upload-sarif` or
-  `actions/upload-artifact`, so ADR-0019's SARIF upload alone does not
-  count. `none` has nothing to check.
-- `code_scanning.fail_on` must be written. With `codeql`, **in GitHub
-  Actions only**, the check also reads the default branch's rules through
-  `gh api`, as ADR-0022's check does. It fails unless a ruleset requires
-  CodeQL's code scanning results, with a security-alerts threshold of
-  `fail_on`. That threshold is `critical`, `high_or_higher`,
-  `medium_or_higher`, or `all` for `low`. Give the step the job's token (`GH_TOKEN: ${{ github.token }}`).
-  Outside GitHub Actions, it says it did not read the ruleset. With another
-  tool, the threshold lives in the workflow's flags, which it does not
-  read. Neither does it read `tools: linked`, or default setup, which
-  needs admin rights.
-
-With ADR-0011's `forge.vendor: gitlab`, no tool is not measured: the check says
-so, and passes without reading anything.
+1. L'analyse tourne sur chaque pull request et chaque poussée sur `main`, avec l'image de
+   Semgrep épinglée par empreinte.
+2. Les résultats vont dans l'onglet Security de GitHub, avertissements compris.
+3. Tout le code versé dans le dépôt est analysé, tests et `src/plugins/` compris.
+4. Restreindre l'analyse revient à une personne : écarter une alerte, exclure un chemin
+   ou une règle, abaisser le seuil, sauter l'étape. Un agent corrige le code, ou propose
+   l'exclusion avec sa raison dans une pull request à part.
 
 ## Consequences
 
 ### Positive
 
-- An agent writing a route or a query knows a tool reads it, and what to
-  do when it objects.
-- Every alert, from this scan and from ADR-0019's, is in one place, and
-  every way to silence one goes through a person.
-- The scan's version moves only in a pull request.
+- Le PHP du site est analysé, ce qu'aucun outil ne faisait.
+- Le 2026-12-31, l'analyse de `src/` ne relevait aucune erreur grave et un avertissement,
+  dans `src/web/router.php`, qui ne sert qu'en développement.
 
 ### Negative
 
-- At `high`, a false positive blocks the merge until a person dismisses it.
-- The scan adds minutes to every pull request.
-- A private repository pays for GitHub Code Security, or blocks on a tool's
-  exit code and loses the common view.
+- Les règles `p/php` sont lues sur le serveur de Semgrep à chaque passage : elles peuvent
+  changer sans qu'une pull request le montre, et l'analyse échoue s'il ne répond pas.
+- Dependabot ne suit pas l'image : sa version se change à la main.
+- Zéro erreur ne veut pas dire zéro faille : Semgrep ne connaît ni Symfony 1 ni
+  Doctrine 1.
 
 ### Neutral
 
-- The ruleset that makes CodeQL's alerts block is a GitHub setting, outside
-  the repository: the check reads it in GitHub Actions only.
+- Deux outils d'analyse cohabitent, chacun pour ses langages.
 
 ## Alternatives Considered
 
