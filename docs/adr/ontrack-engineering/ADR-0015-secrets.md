@@ -6,10 +6,10 @@ summary: >-
   Keep secrets out of the repository and out of agents' reach.
   Recommended: a secret manager for storage, and gitleaks refusing a
   commit that holds a secret.
-status: proposed
+status: accepted
 revision: 3
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0015
 instructions:
@@ -17,15 +17,15 @@ instructions:
   - "When a secret has been pushed, do not rewrite history to remove it, no `git filter-repo`, no rebase, no force-push: say it must be revoked at its provider and a new one issued, and leave the history as it is."
 traits:
   secrets:
-    storage:
-    guard:
+    storage: keychain
+    guard: trufflehog
 ---
 
 # Secrets
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -75,97 +75,44 @@ provisioning tool holds secrets too:
 
 What is yours to decide is the **mechanism**.
 
-**What ontrack-engineering recommends, and why.**
+**Ce que ce dépôt décide.**
 
-| Key | Recommended value | Reason |
+| Clé | Valeur | Constat |
 | --- | --- | --- |
-| `secrets.storage` | *a secret manager, anything but `env-file`*: the one your organization already provides, or `keychain` for a solo macOS repository | the files on disk hold references, so an agent reads them without leaking; the keychain is already installed, free, and needs no account |
-| `secrets.guard` | `gitleaks` | it scans the staged changes before each commit, and refuses the commit when it finds a secret |
+| `secrets.storage` | `keychain` | absent jusqu'ici : les mots de passe des bases de production étaient écrits dans `etc/*/.env` et dans le `Makefile`, dépôt public |
+| `secrets.guard` | `trufflehog` | déjà en place : `.trunk/trunk.yaml` l'active, et le workflow `pr.yml` le lance sur chaque pull request |
 
-**What `keychain` looks like in practice**, with
-[direnv](https://direnv.net/) loading the environment:
+`secrets.storage` suit la recommandation. Les commandes qui ont besoin du mot de
+passe de production le lisent dans `PROD_DATABASE_PASSWORD` ; le `Makefile`
+montre comment le ranger dans le trousseau.
 
-```bash
-# once, to store the value (prompts for it, so it never enters your history)
-security add-generic-password -a "$USER" -s openai-api-key -w
-```
-
-```bash
-# .envrc: committable, it holds the reference, not the value
-export OPENAI_API_KEY="$(security find-generic-password -s openai-api-key -w)"
-```
-
-Any secret manager that resolves references gives the same property: when
-your organization provides one, use it. Without one, `1password`
-(`op run --env-file=.env`, with `op://vault/item/field` values) and `sops`
-(an encrypted file, decrypted with `sops exec-env`) work on other platforms
-or across machines.
-
-**`gitleaks` runs locally, and a local hook can be skipped.**
-`git commit --no-verify` bypasses it, and agents do reach for that flag when
-a hook blocks them. The refusal that cannot be skipped happens on the
-server, such as GitHub's push protection where your plan offers it. No
-ontrack-engineering ADR asks for it yet, so the hook is often the only thing standing
-between a secret and a push. Install it as a pre-commit hook running:
-
-```bash
-gitleaks git --pre-commit --staged --redact
-```
-
-`betterleaks`, the successor gitleaks' author develops since gitleaks
-stopped taking new rules, takes the same command.
-
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root, and it reads the keys you ruled:
-
-- with `gitleaks` or `betterleaks`, it runs that tool's `git` command, the
-  same for both. It scans the commits between `origin/HEAD` and `HEAD`,
-  redacts secrets from its report, and fails on any finding. This is what catches, in CI, a commit whose local hook was
-  skipped with `--no-verify`. The tool must be installed where the check
-  runs. It is not an npm package, so the check never takes it from
-  `node_modules/.bin`. It takes the one mise pins when
-  [ADR-0025](ADR-0025-tools.md) rules `tools.manager: mise`. Otherwise it
-  takes the one on the `PATH`. The check fails when its base is not a commit
-  it can read, since it would scan nothing. In a new repository with no
-  `origin` remote yet, it scans every commit. If your CI checkout
-  has no `origin/HEAD`, append the base, as in
-  `check: npx --no-install ontrack-engineering-check ADR-0015 --from origin/main`.
-  A checkout that holds only the branch under test, as GitLab CI's does, has
-  no `origin/main` either: fetch it first, with
-  `git fetch origin main:refs/remotes/origin/main`;
-- with `none` or another tool, it has nothing to check, and passes.
-
-It does not check `secrets.storage`.
+**Écart avec la recommandation :** `trufflehog` au lieu de `gitleaks`. Il tourne
+déjà et ne demande rien à installer sur chaque poste.
 
 ## Consequences
 
 ### Positive
 
-- An agent can read every file in the repository without a secret value
-  entering its context.
-- A commit carrying a secret is refused before it exists, on every machine
-  where the hook is installed.
-- A leak has one written answer, revocation, instead of a history rewrite
-  improvised under pressure.
+- Aucun mot de passe de production n'est plus lisible dans les fichiers du
+  dépôt, ni par un agent qui les parcourt.
+- Une fuite a une seule réponse écrite, la révocation. C'est celle appliquée le
+  2026-12-31 aux deux bases.
 
 ### Negative
 
-- Moving from a `.env` of clear values to references costs one pass per
-  repository, one secret at a time.
-- `keychain` works on macOS only, and does not follow you to another machine
-  or a container; a second platform means another storage.
-- The hook has to be installed on every clone, and `--no-verify` skips it.
-- References do not stop the active leak: a process that inherits the
-  environment sees the values.
+- `trufflehog` tourne sur la pull request, donc après l'envoi : un secret
+  détecté est déjà public et doit être révoqué.
+- Les mots de passe de base étaient dans le dépôt malgré lui. La relecture reste
+  nécessaire.
+- `ontrack check` ne vérifie rien pour cet outil.
+- Le trousseau ne fonctionne que sur macOS et ne suit pas d'une machine à l'autre.
 
 ### Neutral
 
-- CI secrets follow ADR-0011; a server-side refusal on push is outside this
-  ADR and outside any ontrack-engineering ADR so far.
+- Sur le serveur, la configuration du site garde ses valeurs en clair, hors du
+  dépôt. Les secrets de la CI relèvent de ADR-0011.
+- `etc/musiqueapproximative.localhost/.env` garde le mot de passe de la base
+  Docker locale, qui ne donne accès à rien d'autre.
 
 ## Alternatives Considered
 
