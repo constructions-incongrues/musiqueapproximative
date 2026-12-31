@@ -5,7 +5,7 @@ modifier, plutôt que de le réécrire.
 
 | Objectif        | Choix                                                                                | Pourquoi                                                 |
 | --------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------- |
-| Longévité       | Garder Symfony 1 et Doctrine 1, joués par les tests sous quatre versions de PHP      | Une réécriture coûterait plus que l'entretien            |
+| Longévité       | Garder Symfony 1 et Doctrine 1, joués par les tests sous la version de PHP servie    | Une réécriture coûterait plus que l'entretien            |
 | Écoute continue | Le serveur rend des pages complètes, un script remplace leur contenu                 | La musique continue, et la page se lit sans JavaScript   |
 | Ouverture       | Les mêmes actions servent HTML, JSON, XSPF et Max                                    | Un format de plus ne demande pas une application de plus |
 | Discrétion      | Les bibliothèques JavaScript et les polices sont servies par le site                 | Aucun CDN ne voit passer les visiteurs                   |
