@@ -144,7 +144,8 @@ class sfDesastreRuleEngine
     }
 
     // Egalite: context.date.day == '14'
-    if (preg_match('/(.+?)\s*(==|!=|>|<|>=|<=)\s*[\'"]?(.+?)[\'"]?$/', $condition, $matches)) {
+    // « >= » et « <= » avant « > » et « < », sinon le « = » part dans la valeur.
+    if (preg_match('/(.+?)\s*(==|!=|>=|<=|>|<)\s*[\'"]?(.+?)[\'"]?$/', $condition, $matches)) {
       $variable = trim($matches[1]);
       $operator = $matches[2];
       $expectedValue = trim($matches[3], '\'"');

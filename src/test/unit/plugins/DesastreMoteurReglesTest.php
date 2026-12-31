@@ -7,7 +7,7 @@
 require_once dirname(__FILE__).'/../../bootstrap/unit.php';
 require_once sfConfig::get('sf_plugins_dir').'/sfDesastrePlugin/lib/sfDesastreRuleEngine.class.php';
 
-$t = new lime_test(31);
+$t = new lime_test(37);
 
 $engine = new sfDesastreRuleEngine(
   array('title' => 'Rock Around', 'n' => 5),
@@ -30,6 +30,12 @@ $cases = array(
     array('query.n > 5', false, '« > » refuse la valeur elle-même'),
     array('query.n < 6', true, '« < » accepte une valeur plus petite'),
     array('query.n < 5', false, '« < » refuse la valeur elle-même'),
+    array('query.n >= 4', true, '« >= » accepte une valeur plus grande'),
+    array('query.n >= 5', true, '« >= » accepte la valeur elle-même'),
+    array('query.n >= 6', false, '« >= » refuse une valeur plus petite'),
+    array('query.n <= 6', true, '« <= » accepte une valeur plus petite'),
+    array("query.n <= '5'", true, '« <= » accepte la valeur elle-même'),
+    array('query.n <= 4', false, '« <= » refuse une valeur plus grande'),
     array('query.absent != 1', false, 'une variable absente ne se compare pas'),
   ),
   'Opérateurs logiques' => array(

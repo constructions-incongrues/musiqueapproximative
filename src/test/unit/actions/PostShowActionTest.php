@@ -99,10 +99,10 @@ $t->is($data['title'], 'Sigur Rós - Rock & Roll', 'le titre nomme l\'artiste et
 $t->is(array($data['width'], $data['height']), array(510, 220), 'les dimensions sont celles du lecteur');
 $t->like($data['html'], '#src="[^"]+/post/sigur-ros-rock-roll\?embed"#', 'le cadre pointe le lecteur embarqué');
 
-list($view, $action) = run_action('post', 'oembed', array('url' => 'http://localhost/post/acdc-a-b', 'format' => 'xml'));
+list($view, $action) = run_action('post', 'oembed', array('url' => 'http://localhost/post/sigur-ros-rock-roll', 'format' => 'xml'));
 $xml = simplexml_load_string($action->data);
 $t->is(strtok($action->getResponse()->getContentType(), ';'), 'text/xml+oembed', 'le format XML est servi sur demande');
-$t->is((string) $xml->type, 'rich', 'le XML porte les mêmes champs');
+$t->is($xml ? array((string) $xml->type, (string) $xml->title, (string) $xml->html) : null, array('rich', $data['title'], $data['html']), 'le XML porte les mêmes champs, accents et esperluette compris');
 
 list($view, $action) = run_action('post', 'oembed', array('url' => 'http://localhost/post/sigur-ros-rock-roll', 'format' => 'yaml'));
 $t->is(array($view, $action->getResponse()->getStatusCode()), array(sfView::NONE, 501), 'un format inconnu répond 501');
