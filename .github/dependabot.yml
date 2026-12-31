@@ -13,8 +13,7 @@ updates:
       #
       # Cette règle écarte une montée impossible. Elle n'écarte pas le problème
       # qu'elle signalait : PHP 7.4 est en fin de vie depuis novembre 2022 et ne
-      # reçoit plus de correctif de sécurité, alors que l'image est publiée sur
-      # ghcr.io. Le rappel automatique disparaît ici ; le socle reste à reprendre.
+      # reçoit plus de correctif de sécurité. Le rappel automatique disparaît ici ; le socle reste à reprendre.
       - dependency-name: php
         update-types: [version-update:semver-major]
 
@@ -22,8 +21,20 @@ updates:
     directory: /src
     schedule:
       interval: weekly
+    groups:
+      composer-mineures:
+        update-types: [minor, patch]
+    ignore:
+      # La production tourne en PHP 7.4. `symfony/process` 6 exige PHP 8.1, et 8.x
+      # PHP 8.4 : ces montées échouent à l'installation (#259). La branche 5.4 est la
+      # dernière installable. À retirer quand la production quittera 7.4.
+      - dependency-name: symfony/process
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    groups:
+      actions-mineures:
+        update-types: [minor, patch]

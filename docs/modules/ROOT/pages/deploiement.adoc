@@ -162,36 +162,6 @@ morceau n'a de durée et les clients Subsonic n'affichent ni barre de
 progression ni seek. Commencer par `--limit=200` pour mesurer avant de lancer
 les ~7 000 fichiers.
 
-== Déploiement avec Docker
-
-=== Prérequis
-
-* Docker et Docker Compose installés
-* Accès au serveur de production
-* Variables d'environnement configurées
-
-=== Utilisation de l'image GHCR
-
-[source,bash]
-----
-# Pull de l'image depuis GHCR
-docker pull ghcr.io/constructions-incongrues/musiqueapproximative:latest
-
-# Démarrage avec docker-compose
-docker-compose up -d
-----
-
-=== Configuration de production
-
-Créer un fichier `.env` avec les variables nécessaires :
-
-[source,env]
-----
-DATABASE_URL=mysql://user:password@host:3306/database
-APP_ENV=prod
-APP_DEBUG=false
-----
-
 == Déploiement manuel
 
 === Publication d'une nouvelle version
@@ -213,6 +183,11 @@ ant configure build deploy -Dprofile=pastishosting
 ----
 
 == Vérifications post-déploiement
+
+`.github/workflows/site-en-ligne.yml` interroge la production après chaque poussée sur
+`main`, puis chaque matin : la page d'accueil, le flux RSS, l'API Subsonic et la connexion
+à la base. Il passe au rouge si l'une d'elles ne répond pas. Il ne sait pas dire *quelle*
+version est servie : un déploiement que Plesk n'aurait pas tiré le laisse vert.
 
 Après le déploiement, vérifier :
 
@@ -239,12 +214,6 @@ En cas de problème, revenir à la version précédente :
 
 [source,bash]
 ----
-# Avec Docker
-docker-compose down
-docker pull ghcr.io/constructions-incongrues/musiqueapproximative:previous-tag
-docker-compose up -d
-
-# Avec Git
 git checkout <previous-version>
 ant configure build deploy -Dprofile=pastishosting
 ----
