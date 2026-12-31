@@ -6,7 +6,7 @@ Chaque scénario précise un objectif de [la section 1](01-introduction-et-objec
 | --------------- | ------------------------------------------------------------------------- | ---------------------------------------------- |
 | Écoute continue | Un morceau joue, le visiteur ouvre une liste : la musique continue        | Essai à la main                                |
 | Écoute continue | Le JavaScript échoue : les liens et la lecture d'une page marchent encore | Essai à la main                                |
-| Longévité       | Une modification passe sous PHP 8.3                                       | Workflow des tests                             |
+| Longévité       | Une modification passe sous PHP 8.3, la version servie                    | Workflow des tests                             |
 | Longévité       | Une dépendance a une faille critique : la pull request est bloquée        | Workflow des failles connues                   |
 | Longévité       | Une mise en ligne casse le site : un contrôle passe au rouge              | Workflow « Site en ligne », aussi chaque matin |
 | Ouverture       | Une réponse s'écarte du contrat OpenAPI : les tests échouent              | Test du contrat                                |

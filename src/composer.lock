@@ -4,8 +4,72 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "df83add20a203dc8fb658da834166aed",
+    "content-hash": "8a05db22728852fe0f3ef0d714d2b486",
     "packages": [
+        {
+            "name": "friendsofsymfony1/doctrine1",
+            "version": "v1.4.7",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/FriendsOfSymfony1/doctrine1.git",
+                "reference": "4c4c471f52c3962f36de56b4a9ef7071904ffba5"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/FriendsOfSymfony1/doctrine1/zipball/4c4c471f52c3962f36de56b4a9ef7071904ffba5",
+                "reference": "4c4c471f52c3962f36de56b4a9ef7071904ffba5",
+                "shasum": ""
+            },
+            "require": {
+                "ext-iconv": "*",
+                "ext-mbstring": "*",
+                "ext-pdo": "*",
+                "ext-zlib": "*",
+                "php": "^7.4 || ^8.0"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "1.4-dev"
+                }
+            },
+            "autoload": {
+                "psr-0": {
+                    "Doctrine_": "lib/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "LGPL-2.1-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Konsta Vesterinen",
+                    "email": "kvesteri@cc.hut.fi"
+                },
+                {
+                    "name": "Jonathan Wage",
+                    "email": "jonwage@gmail.com"
+                },
+                {
+                    "name": "Doctrine1 Contributors",
+                    "homepage": "https://github.com/FriendsOfSymfony1/doctrine1/graphs/contributors"
+                }
+            ],
+            "description": "PHP Database ORM for Symfony1. Do NOT use for new projects: please move to a newest Symfony release and Doctrine2",
+            "homepage": "http://www.doctrine-project.org",
+            "keywords": [
+                "database",
+                "doctrine1",
+                "orm",
+                "symfony1"
+            ],
+            "support": {
+                "issues": "https://github.com/FriendsOfSymfony1/doctrine1/issues",
+                "source": "https://github.com/FriendsOfSymfony1/doctrine1"
+            },
+            "time": "2026-12-17T15:11:43+00:00"
+        },
         {
             "name": "friendsofsymfony1/swiftmailer",
             "version": "v5.4.16",
@@ -65,6 +129,67 @@
                 "source": "https://github.com/FriendsOfSymfony1/swiftmailer/tree/v5.4.16"
             },
             "time": "2025-01-13T08:13:17+00:00"
+        },
+        {
+            "name": "friendsofsymfony1/symfony1",
+            "version": "v1.5.27",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/FriendsOfSymfony1/symfony1.git",
+                "reference": "f7bb51c6902b1b3d59f561d62bc471a7c13c6412"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/FriendsOfSymfony1/symfony1/zipball/f7bb51c6902b1b3d59f561d62bc471a7c13c6412",
+                "reference": "f7bb51c6902b1b3d59f561d62bc471a7c13c6412",
+                "shasum": ""
+            },
+            "require": {
+                "ext-mbstring": "*",
+                "friendsofsymfony1/swiftmailer": "^5.4.16 || ^6.2.5",
+                "php": "^7.4 || ^8.1"
+            },
+            "replace": {
+                "lexpress/symfony1": "^1.5"
+            },
+            "require-dev": {
+                "psr/log": "*"
+            },
+            "suggest": {
+                "friendsofsymfony1/doctrine1": "Doctrine plugin",
+                "propel/sf-propel-o-r-m-plugin": "Propel plugin",
+                "psr/log": "Psr logger"
+            },
+            "bin": [
+                "data/bin/symfony"
+            ],
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "1.5-dev"
+                }
+            },
+            "autoload": {
+                "files": [
+                    "autoload.php"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Fork of symfony 1.4 with dic, form enhancements, latest swiftmailer and better performance",
+            "support": {
+                "issues": "https://github.com/FriendsOfSymfony1/symfony1/issues",
+                "source": "https://github.com/FriendsOfSymfony1/symfony1/tree/v1.5.27"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/thePanz",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-12-16T13:21:41+00:00"
         },
         {
             "name": "james-heinrich/getid3",
@@ -132,130 +257,6 @@
                 "source": "https://github.com/JamesHeinrich/getID3/tree/v1.9.29"
             },
             "time": "2026-12-05T22:11:53+00:00"
-        },
-        {
-            "name": "lexpress/doctrine1",
-            "version": "v1.4.7",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/FriendsOfSymfony1/doctrine1.git",
-                "reference": "4c4c471f52c3962f36de56b4a9ef7071904ffba5"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/FriendsOfSymfony1/doctrine1/zipball/4c4c471f52c3962f36de56b4a9ef7071904ffba5",
-                "reference": "4c4c471f52c3962f36de56b4a9ef7071904ffba5",
-                "shasum": ""
-            },
-            "require": {
-                "ext-iconv": "*",
-                "ext-mbstring": "*",
-                "ext-pdo": "*",
-                "ext-zlib": "*",
-                "php": "^7.4 || ^8.0"
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "1.4-dev"
-                }
-            },
-            "autoload": {
-                "psr-0": {
-                    "Doctrine_": "lib/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "LGPL-2.1-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "Konsta Vesterinen",
-                    "email": "kvesteri@cc.hut.fi"
-                },
-                {
-                    "name": "Jonathan Wage",
-                    "email": "jonwage@gmail.com"
-                },
-                {
-                    "name": "Doctrine1 Contributors",
-                    "homepage": "https://github.com/FriendsOfSymfony1/doctrine1/graphs/contributors"
-                }
-            ],
-            "description": "PHP Database ORM for Symfony1. Do NOT use for new projects: please move to a newest Symfony release and Doctrine2",
-            "homepage": "http://www.doctrine-project.org",
-            "keywords": [
-                "database",
-                "doctrine1",
-                "orm",
-                "symfony1"
-            ],
-            "support": {
-                "issues": "https://github.com/FriendsOfSymfony1/doctrine1/issues",
-                "source": "https://github.com/FriendsOfSymfony1/doctrine1"
-            },
-            "abandoned": "friendsofsymfony1/doctrine1",
-            "time": "2026-12-17T15:11:43+00:00"
-        },
-        {
-            "name": "lexpress/symfony1",
-            "version": "v1.5.27",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/FriendsOfSymfony1/symfony1.git",
-                "reference": "f7bb51c6902b1b3d59f561d62bc471a7c13c6412"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/FriendsOfSymfony1/symfony1/zipball/f7bb51c6902b1b3d59f561d62bc471a7c13c6412",
-                "reference": "f7bb51c6902b1b3d59f561d62bc471a7c13c6412",
-                "shasum": ""
-            },
-            "require": {
-                "ext-mbstring": "*",
-                "friendsofsymfony1/swiftmailer": "^5.4.16 || ^6.2.5",
-                "php": "^7.4 || ^8.1"
-            },
-            "require-dev": {
-                "psr/log": "*"
-            },
-            "suggest": {
-                "friendsofsymfony1/doctrine1": "Doctrine plugin",
-                "propel/sf-propel-o-r-m-plugin": "Propel plugin",
-                "psr/log": "Psr logger"
-            },
-            "bin": [
-                "data/bin/symfony"
-            ],
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "1.5-dev"
-                }
-            },
-            "autoload": {
-                "files": [
-                    "autoload.php"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "description": "Fork of symfony 1.4 with dic, form enhancements, latest swiftmailer and better performance",
-            "support": {
-                "issues": "https://github.com/FriendsOfSymfony1/symfony1/issues",
-                "source": "https://github.com/FriendsOfSymfony1/symfony1/tree/v1.5.27"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/thePanz",
-                    "type": "github"
-                }
-            ],
-            "abandoned": "friendsofsymfony1/symfony1",
-            "time": "2026-12-16T13:21:41+00:00"
         },
         {
             "name": "nyholm/psr7",

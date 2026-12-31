@@ -48,9 +48,12 @@ jobs:
       - name: ontrack check
         # Tout échec bloque, sauf celui d'une décision listée dans ATTENDUS, une par ligne :
         # elle attend son travail, et son échec est affiché sans bloquer. La retirer avec lui.
+        #
+        # Dans la file de fusion, GitHub nomme lui-même la branche : la règle de nommage de
+        # l'ADR-0009, déjà contrôlée sur la pull request, y échoue toujours.
         env:
           GH_TOKEN: ${{ github.token }}
-          ATTENDUS: ""
+          ATTENDUS: ${{ github.event_name == 'merge_group' && 'ontrack-engineering/ADR-0009-branching' || '' }}
         run: |
           rapport="$RUNNER_TEMP/ontrack.json"
           mise run --quiet ontrack --json > "$rapport" || true

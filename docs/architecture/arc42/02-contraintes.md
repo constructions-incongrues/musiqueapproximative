@@ -5,7 +5,7 @@
 | Contrainte                               | Conséquence                                                                                                           |
 | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | Symfony 1.5 et Doctrine 1.4              | Ces outils ne sont plus maintenus par leurs auteurs d'origine : les pratiques modernes de Symfony ne s'appliquent pas |
-| PHP 7.4, 8.2 ou 8.3                      | Ce sont les seules versions que propose l'hébergement ; la production tourne en 8.3                                   |
+| PHP 8.3                                  | La production la sert et le projet n'accepte qu'elle ; l'hébergement propose aussi 7.4 et 8.2                         |
 | MariaDB 10.11                            | Le développement et les tests emploient la même version                                                               |
 | Hébergement Plesk partagé                | Pas de conteneur en production, et des réglages qui vivent dans un panneau                                            |
 | Plus de 7 000 fichiers audio hors de git | Le dépôt seul ne suffit pas à reconstruire le site                                                                    |

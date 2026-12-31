@@ -66,7 +66,7 @@ Deux choses ne suivent pas le code :
 
 | Environnement | Différences avec la production                         |
 | ------------- | ------------------------------------------------------ |
-| Développement | Docker, PHP 7.4 avec son serveur intégré, Nginx devant |
-| Tests         | GitHub Actions, PHP 7.4, 8.1, 8.2 et 8.3               |
+| Développement | Docker, PHP 8.3 avec son serveur intégré, Nginx devant |
+| Tests         | GitHub Actions, PHP 8.3                                |
 
 Il n'y a pas de préproduction. L'image Docker sert au développement seulement.

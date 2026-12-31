@@ -43,4 +43,4 @@ le site toutes seules.
 
 ## Socle
 
-L'image part de `php:8.3.33`, la version que la production sert, sur Debian 12.
+L'image part de PHP 8.3, la version que la production sert, sur Debian 12.
