@@ -1,5 +1,9 @@
 schema: spec-driven-with-adr
 
+# Les compétences OpenSpec restent dans le dépôt, jamais dans une installation globale
+# (ADR-0017). `mise run openspec` les régénère.
+skillsScope: project
+
 context: |
   Musique Approximative — playlist quotidienne collaborative du collectif
   Constructions Incongrues. Site en production : https://www.musiqueapproximative.net
