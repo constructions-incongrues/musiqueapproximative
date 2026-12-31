@@ -30,8 +30,9 @@ test:
 
 all:
   .settings:
-    # Form security secret (CSRF protection)
-    csrf_secret: 2b68e0fa24d7eeedc55b2b7f3712074a3f967edd
+    # Clé des formulaires (protection CSRF) : propre à chaque machine, hors du dépôt.
+    # Voir ProjectConfiguration::cleFormulaires().
+    csrf_secret: '<?php echo ProjectConfiguration::cleFormulaires() ?>'
 
     # Output escaping settings
     escaping_strategy: true
