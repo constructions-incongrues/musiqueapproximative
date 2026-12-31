@@ -181,7 +181,10 @@
 
     volume.value = audio.volume;
     volume.style.setProperty("--rempli", audio.volume * 100 + "%");
-    volume.setAttribute("aria-valuetext", Math.round(audio.volume * 100) + " %");
+    volume.setAttribute(
+      "aria-valuetext",
+      Math.round(audio.volume * 100) + " %",
+    );
     pitch.value = audio.playbackRate;
     pitch.setAttribute("aria-valuetext", "x" + audio.playbackRate.toFixed(2));
 

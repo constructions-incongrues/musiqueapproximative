@@ -482,17 +482,8 @@ input.submit {
   justify-content: space-between;
   flex-wrap: wrap;
   align-items: flex-start;
-}
-
-.contributors_ul h1 {
-  width: 100%;
-}
-
-.contributors_ul {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  align-items: flex-start;
+  /* sinon une liste plus courte que « À propos » s'écarte de son titre */
+  align-content: flex-start;
 }
 
 .contributors_ul h1 {

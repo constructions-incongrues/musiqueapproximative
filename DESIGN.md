@@ -35,11 +35,11 @@ le mécanisme décrit plus bas.
 L'inversion noir/blanc est la seule figure de style du système, et elle opère à
 trois échelles :
 
-| échelle     | ce qui s'inverse                                                                                                                                                                            |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Structure   | Bandeau noir → dalle blanche de contenu → pied noir. La page morceau est une carte blanche posée sur du noir ; la page liste, elle, reste blanche sur noir, donc en négatif de la première. |
+| échelle     | ce qui s'inverse                                                                                                                                                                                            |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Structure   | Bandeau noir → dalle blanche de contenu → pied noir. La page morceau est une carte blanche posée sur du noir ; la page liste, elle, reste blanche sur noir, donc en négatif de la première.                 |
 | Interaction | Tout survol de lien inverse le fond et le texte (`#fff`/`#000`). Au clavier, la même inversion, cernée de trois filets blanc, noir, blanc. Exception : « random » garde sa couleur, qui dit s'il est actif. |
-| Sélection   | `::selection` s'inverse par zone : blanc sur noir dans l'en-tête et les listes, noir sur blanc dans le corps de texte.                                                                      |
+| Sélection   | `::selection` s'inverse par zone : blanc sur noir dans l'en-tête et les listes, noir sur blanc dans le corps de texte.                                                                                      |
 
 ## Typographie
 
@@ -231,4 +231,4 @@ lignes servies à un navigateur que plus personne n'utilise.
 | 2026-08-18 | Document créé par déduction de l'existant, non par proposition                     | Le site a un design depuis quinze ans mais aucune source de vérité : le CSS vit dans `main.css`, dans 206 lignes en ligne de `showSuccess.php`, et dans un fichier de thème vide. On ne redessine pas ce qu'on n'a pas décrit. |
 | 2026-08-18 | La couche désastre est traitée comme une partie du système, pas comme une anomalie | Une revue visuelle qui la signalerait comme incohérence se tromperait : l'arbitraire est le propos déclaré du site.                                                                                                            |
 | 2026-08-18 | Les écarts sont constatés, pas corrigés                                            | Le premier d'entre eux change la taille de tous les textes du site. C'est une décision de produit, pas une tâche de ménage.                                                                                                    |
-| 2026-12-31 | Dix corrections issues d'une critique du design, à la demande de Tristan | Recherche sans issue, focus clavier invisible, volume et vitesse sans nom, enchaînement difficile au pouce. Le monochrome, l'inversion et les désastres sont inchangés. |
+| 2026-12-31 | Dix corrections issues d'une critique du design, à la demande de Tristan           | Recherche sans issue, focus clavier invisible, volume et vitesse sans nom, enchaînement difficile au pouce. Le monochrome, l'inversion et les désastres sont inchangés.                                                        |
