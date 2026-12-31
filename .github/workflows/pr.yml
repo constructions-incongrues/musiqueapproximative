@@ -27,12 +27,12 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Cache Trunk
-        uses: trunk-io/trunk-action@e1234e67a86010d61ddac8d8ebf4b783e2ffd2fa # v2.0.0
-
       - name: Trunk Check
         uses: trunk-io/trunk-action@e1234e67a86010d61ddac8d8ebf4b783e2ffd2fa # v2.0.0
         with:
+          # ADR-0030 : ce job peut écrire (`checks`), il n'utilise donc pas de cache.
+          # L'action en pose un par défaut.
+          cache: false
           # Désactivé : l'étape interne « Download annotations artifact » de
           # trunk-action construit un appel github-script avec un run_id vide
           # lorsque l'upload d'annotations est sauté, et le job échoue sur un
