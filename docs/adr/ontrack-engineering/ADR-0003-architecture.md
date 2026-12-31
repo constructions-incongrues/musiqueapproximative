@@ -62,7 +62,7 @@ déjà construit ainsi, et Symfony 1 impose cette structure.
 
 ### Neutral
 
-- `CLAUDE.md` décrit la répartition des dossiers.
+- `AGENTS.md` décrit la répartition des dossiers.
 
 ## Alternatives Considered
 

@@ -49,7 +49,7 @@ the rules this repository accepted; opencode does not read `CLAUDE.md`.
 
 | Clé | Valeur | Constat |
 | --- | --- | --- |
-| `agent.hosts` | `[claude-code]` | observé : `CLAUDE.md`, les commandes `opsx` et les compétences OpenSpec visent Claude Code ; `.claude/settings.json` arrive avec cette décision |
+| `agent.hosts` | `[claude-code]` | observé : les commandes `opsx` et les compétences OpenSpec visent Claude Code ; `.claude/settings.json` arrive avec cette décision |
 
 La recommandation est adoptée telle quelle.
 
@@ -76,7 +76,9 @@ La recommandation est adoptée telle quelle.
 
 ### Neutral
 
-- `CLAUDE.md` cite des compétences (`/qa`, `/ship`…) que le dépôt ne fournit pas : elles
+- `AGENTS.md` remplace `CLAUDE.md` depuis le 2026-12-31, à la demande du mainteneur. Claude
+  Code le lit seul si aucun `CLAUDE.md` n'existe dans le dépôt ou au-dessus.
+- `AGENTS.md` cite des compétences (`/qa`, `/ship`…) que le dépôt ne fournit pas : elles
   viennent du poste de chacun.
 - `skills-lock.json` liste des compétences tierces installées sur le poste, avec leur
   empreinte mais sans commit. Il précède cette décision : les compétences encore utiles

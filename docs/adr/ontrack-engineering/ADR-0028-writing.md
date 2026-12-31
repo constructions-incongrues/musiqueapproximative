@@ -130,7 +130,7 @@ est retiré des formes à éviter, car le dépôt l'emploie partout, et « désa
 
 ### Neutral
 
-- `CLAUDE.md` et `AGENTS.md`, en anglais, ne sont pas relus.
+- `AGENTS.md`, en anglais, n'est pas relu.
 
 ## Alternatives Considered
 

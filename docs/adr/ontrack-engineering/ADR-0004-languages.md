@@ -59,7 +59,7 @@ site repose sur Symfony 1 et Doctrine 1, qui n'existent qu'en PHP.
 
 ### Neutral
 
-- La version servie en production est décrite dans `CLAUDE.md` et testée par
+- La version servie en production est décrite dans `AGENTS.md` et testée par
   `.github/workflows/tests.yml`.
 
 ## Alternatives Considered
