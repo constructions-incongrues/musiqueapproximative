@@ -111,6 +111,7 @@ External service `https://gliche.constructions-incongrues.net/` is hit with `see
 
 ## Gotchas
 
+- **No frontend framework** (ADR-0013, ruled 2026-12-31): Symfony templates, hand-written CSS, native JavaScript, no new UI library.
 - **Symfony 1 is EOL.** Don't suggest modern Symfony idioms (attributes, DI container, Flex, bundles). Use `sfConfig`, `sfContext`, `loadHelpers()`, `Doctrine_Core::getTable()` patterns.
 - **Doctrine 1, not Doctrine 2+.** `Doctrine_Query`, `Doctrine_Core::getTable('Post')->...`, YAML schema, act-as behaviours in schema.yml.
 - After editing `schema.yml`, run `doctrine:build-model` — don't edit files under `lib/model/doctrine/base/` directly.

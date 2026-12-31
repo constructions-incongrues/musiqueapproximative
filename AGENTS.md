@@ -230,7 +230,6 @@ tasks:
 
 ### Not yet decided
 
-- Frontend (ontrack-engineering/ADR-0013-frontend)
 - Build provenance (ontrack-engineering/ADR-0021-build-provenance)
 - Agent identity (ontrack-engineering/ADR-0026-agent-identity)
 - Infrastructure (ontrack-engineering/ADR-0027-infrastructure)
