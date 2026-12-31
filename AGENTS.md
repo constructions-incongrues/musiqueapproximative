@@ -70,6 +70,13 @@ changes:
   schema: spec-driven-with-adr
 ```
 
+### License (ontrack-engineering/ADR-0023-license)
+
+```yaml
+license:
+  spdx: AGPL-3.0-or-later
+```
+
 ### Not yet decided
 
 - Localization (ontrack-engineering/ADR-0002-localization)
@@ -86,7 +93,6 @@ changes:
 - Adding a dependency (ontrack-engineering/ADR-0020-adding-dependencies)
 - Build provenance (ontrack-engineering/ADR-0021-build-provenance)
 - Review and merge (ontrack-engineering/ADR-0022-review-and-merge)
-- License (ontrack-engineering/ADR-0023-license)
 - Code scanning (ontrack-engineering/ADR-0024-code-scanning)
 - Tools outside the package manager (ontrack-engineering/ADR-0025-tools)
 - Agent identity (ontrack-engineering/ADR-0026-agent-identity)

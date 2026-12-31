@@ -5,22 +5,22 @@ title: License
 summary: >-
   Declare a licence, in a LICENSE file and the package manifest.
   Recommended: MIT, the most common licence on npm.
-status: proposed
+status: accepted
 revision: 1
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0023
 traits:
   license:
-    spdx:
+    spdx: AGPL-3.0-or-later
 ---
 
 # License
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -49,69 +49,41 @@ in source files.
 
 ## Decision
 
-**What ontrack-engineering recommends, and why.**
+**Ce que ce dépôt décide.**
 
-| Key | Recommended value | Reason |
+| Clé | Valeur | Constat |
 | --- | --- | --- |
-| `license.spdx` | `MIT` | short, read the same way everywhere, and the most common licence on npm: whoever installs the package knows what it allows. `Apache-2.0` when an explicit patent grant matters to those who use the code |
+| `license.spdx` | `AGPL-3.0-or-later` | déjà déclarée dans `src/composer.json` ; le fichier `LICENSE` manquait à la racine et arrive avec cette décision |
 
-Any SPDX expression is a value. Use `UNLICENSED` for a private
-repository that nobody outside may reuse.
+**Écart avec la recommandation :** `MIT` est la valeur recommandée. Le code est déjà
+annoncé sous AGPL, et plusieurs personnes y ont contribué : passer à MIT demanderait
+leur accord.
 
-**Why ontrack-engineering itself is under MIT-0, not MIT.** ontrack-engineering's ADRs are
-copied into other repositories and rewritten there. MIT requires keeping its
-copyright notice in every copy, which would mean a notice in each imported
-ADR. MIT-0 drops that condition. A package someone installs has no such
-problem: the notice stays in its `LICENSE`, and MIT costs nothing.
+**Trois règles.**
 
-**What ontrack-engineering fixes, whatever you rule:**
-
-1. **The root manifest declares the value**: `"license"` in
-   `package.json`, `license` under `[project]` in `pyproject.toml`, as the
-   same SPDX expression.
-2. **A licence file is committed at the root**, named `LICENSE`,
-   `LICENSE.md`, `LICENSE.txt` or `COPYING`, with the licence's full text.
-   `UNLICENSED` needs none.
-3. **The copyright holder is the organisation that owns the repository**,
-   or else the people named in this ADR's `authors:`. The agent writes it in
-   the licence file's copyright line and nowhere else. It is not a key: it
-   is needed once, to write the file, and read from it afterwards.
-
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root:
-
-- each committed root manifest (`package.json`, `pyproject.toml`) has a
-  licence field equal to `license.spdx`;
-- unless the value is `UNLICENSED`, a licence file is committed at the root.
-
-It reads neither the licence file's text nor the manifests in subfolders. A
-`LICENSE` holding another licence than the one declared passes it, and
-review catches it.
+1. Le manifeste racine (`package.json`) déclare la même expression SPDX, comme
+   `src/composer.json`.
+2. Le texte complet de la licence est dans `LICENSE`, à la racine.
+3. Le titulaire des droits est Constructions Incongrues, avec les contributeurs. Le
+   texte de l'AGPL ne se modifie pas et n'a pas de ligne pour le projet : la mention
+   est dans `README.adoc`.
 
 ## Consequences
 
 ### Positive
 
-- Whoever finds the repository knows what they may do with it.
-- An agent creating a manifest writes the licence that was ruled, not the
-  one it is used to.
-- The manifest and the licence file cannot drift apart unnoticed.
+- Qui trouve le dépôt sait ce qu'il peut en faire.
+- Qui met en ligne une version modifiée doit en proposer le code à ses visiteurs.
 
 ### Negative
 
-- MIT lets anyone use the code in closed software, without giving anything
-  back.
-- The check does not see a licence file whose text contradicts the
-  manifest.
+- Certaines organisations refusent l'AGPL dans leurs projets.
+- Le contrôle ne lit ni le texte de `LICENSE`, ni `src/composer.json`.
 
 ### Neutral
 
-- Changing the licence later binds only new versions. Copies already taken
-  keep the licence they came with.
+- Les composants tiers versés dans le dépôt gardent leur propre licence.
+- Changer de licence plus tard n'engage que les nouvelles versions.
 
 ## Alternatives Considered
 
