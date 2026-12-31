@@ -48,8 +48,8 @@ L'autre choix possible était celui d'ADR-0022 : le mainteneur clique lui-même,
 
 ### Positive
 
-- Rien ne part en ligne sans une décision du mainteneur, correctifs de dépendances mis à
-  part.
+- Rien ne part en ligne sans une décision du mainteneur : fusionner la pull request de
+  version ([ADR-0012](../ontrack-engineering/ADR-0012-delivery.md)).
 - Le mainteneur peut déléguer le geste d'un mot.
 
 ### Negative

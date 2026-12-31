@@ -70,8 +70,7 @@ décision en vigueur est donc portée par
 
 ### Positive
 
-- Rien ne part en ligne sans une décision du mainteneur, correctifs de dépendances mis à
-  part.
+- Rien ne part en ligne sans une décision du mainteneur.
 - Le mainteneur peut déléguer le geste d'un mot.
 
 ### Negative
