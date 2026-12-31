@@ -209,9 +209,9 @@
 .jp-reglage {
   color: #000;
   font-family: "Rambla", sans-serif;
-  font-size: 1rem;
+  font-size: 0.8rem;
   line-height: 1;
-  text-align: left;
+  text-align: center;
 }
 
 /* Le curseur fait toute la hauteur touchable ; la barre visible n'en occupe que 12px. */
@@ -221,7 +221,6 @@
   display: block;
   width: 140px;
   height: 32px;
-  margin-top: 6px;
   background: linear-gradient(#aaa, #aaa) center / 100% 12px no-repeat;
   cursor: pointer;
 }
@@ -338,7 +337,7 @@
   display: flex;
   justify-content: center;
   width: 100%;
-  padding-top: 20px;
+  padding-top: 15px;
   gap: 20px;
 }
 

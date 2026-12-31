@@ -38,8 +38,8 @@ $t->like($morceau, '#<p id="ecoute-en-cours" hidden>#', 'le bandeau est cache au
 $t->unlike($morceau, '#jquery|jplayer\.min#i', 'ni jQuery ni jPlayer');
 $t->ok(strpos($morceau, 'shared/desastres.js') < strpos($morceau, 'javascripts/lecteur.js'), 'les desastres sont charges avant le lecteur');
 
-$t->like($morceau, '#<label[^>]*>Volume\s*<input type="range" class="jp-volume-bar"#', 'le volume est un curseur nomme');
-$t->like($morceau, '#<label[^>]*>Vitesse.*<input type="range" class="jp-pitch-bar"#s', 'la vitesse aussi');
+$t->like($morceau, '#<input type="range" class="jp-volume-bar" aria-label="Volume"#', 'le volume est un curseur, nomme sans libelle visible');
+$t->like($morceau, '#<input type="range" class="jp-pitch-bar" aria-label="Vitesse"#', 'la vitesse aussi');
 $t->like($morceau, '#aria-pressed="false" id="random"#', 'le mode aleatoire annonce son etat');
 $t->like($morceau, '#lecteur\.js\?v=[^"]*-\d+"#', 'l adresse du lecteur change avec le fichier');
 

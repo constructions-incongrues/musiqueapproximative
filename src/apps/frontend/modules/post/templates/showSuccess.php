@@ -315,12 +315,14 @@
               <?php endif; ?>
             </p>
             <div class="jp-controls-wrapper">
-              <label class="jp-reglage">Volume
-                <input type="range" class="jp-volume-bar" min="0" max="1" step="0.01" value="0.8">
-              </label>
-              <label class="jp-reglage">Vitesse <span class="jp-pitch-value">x1.00</span>
-                <input type="range" class="jp-pitch-bar" min="0.5" max="1.5" step="0.01" value="1">
-              </label>
+              <?php // Pas de libellé visible, par choix : le nom n'existe que pour les lecteurs d'écran. ?>
+              <div class="jp-reglage">
+                <input type="range" class="jp-volume-bar" aria-label="Volume" min="0" max="1" step="0.01" value="0.8">
+              </div>
+              <div class="jp-reglage">
+                <input type="range" class="jp-pitch-bar" aria-label="Vitesse" min="0.5" max="1.5" step="0.01" value="1">
+                <div class="jp-pitch-value">x1.00</div>
+              </div>
               <div class="jp-time-holder">
                 <div class="jp-duration"></div>
                 <div class="jp-current-time"></div>
