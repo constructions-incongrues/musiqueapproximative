@@ -6,10 +6,10 @@ summary: >-
   An agent speeds up CI by skipping jobs, never the pipeline a merge waits
   for, and caches only in untrusted jobs. Every job has a timeout, and a
   new push cancels the superseded run.
-status: proposed
+status: accepted
 revision: 1
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0030
 instructions:
@@ -18,15 +18,15 @@ instructions:
   - "Give every job a timeout within `pipeline.timeout`. Let a new push cancel the superseded run of a change, never a run on the default branch or a release."
 traits:
   pipeline:
-    timeout:
-    cache:
+    timeout: 30
+    cache: untrusted-only
 ---
 
 # Pipeline optimization
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -66,41 +66,36 @@ can break the repository:
 How to write each, with examples:
 [optimize a pipeline](https://github.com/trivoallan/ontrack-engineering/blob/main/docs/how-to/optimize-a-pipeline.md).
 
-**What ontrack-engineering recommends, and why.**
+**Ce que ce dépôt décide.**
 
-| Key | Recommended value | Reason |
+| Clé | Valeur | Constat |
 | --- | --- | --- |
-| `pipeline.timeout` | `30` | runs take minutes; thirty stops a hang long before the forge does |
-| `pipeline.cache` | `untrusted-only` | a cache saves minutes where nothing trusted runs |
+| `pipeline.timeout` | `30` minutes | déjà respecté : aucun job ne dépasse 20 minutes |
+| `pipeline.cache` | `untrusted-only` | adopté ; un écart reste, celui de Trunk |
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001, ADRs](ADR-0001-record-architecture-decisions.md).
+La recommandation est adoptée telle quelle.
 
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-reads the committed pipeline against your forge's column. In GitHub
-Actions, it also reads the ruleset's required checks.
-Outside it, a workflow filtered on paths leaves rule 1 unread: the check
-exits 78, "not checked". On GitLab, it reads the root `.gitlab-ci.yml`.
+**Règles.**
+
+1. Un job qui met en ligne, publie, lit un secret ou peut écrire n'utilise jamais de cache.
+2. Un nouvel envoi annule le contrôle en cours sur la même pull request, jamais sur `main`.
+3. Un contrôle exigé pour fusionner ne se filtre pas par chemins : c'est le job qui se saute.
 
 ## Consequences
 
 ### Positive
 
-- An agent's optimization cannot leave a pull request waiting forever on
-  a check, nor put a poisoned cache in a release.
-- A hung run stops, and a superseded one frees its runner.
+- Un contrôle bloqué s'arrête seul, et un envoi rapproché ne paie pas deux fois.
 
 ### Negative
 
-- The pipeline a merge waits for runs on every change, even one that
-  touches only documentation. Skipped jobs keep that run short.
-- A trusted job rebuilds without a cache, so a release takes longer.
+- Un job avec un secret ou un droit d'écriture retélécharge tout à chaque passage.
+- Écart restant : `pr.yml` et `cache_trunk.yaml` gardent le cache de Trunk avec un droit
+  d'écriture (`checks`, `actions`). Le retirer allonge le contrôle, d'une durée à mesurer.
 
 ### Neutral
 
-- A forge other than GitHub and GitLab is ruled by the four rules, and
-  not checked.
+- Rien ne change pour les mises en ligne, qui ne s'annulent jamais.
 
 ## Alternatives Considered
 
