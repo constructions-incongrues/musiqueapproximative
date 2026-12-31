@@ -75,8 +75,8 @@ rules:
     - Nommer les capacités en kebab-case et en français, par exemple
       `flux-syndication` ou `catalogue-morceaux`.
     - Dire explicitement si le contrat public est concerné.
-    - "Lorsqu'une contrainte du socle legacy oriente la solution retenue, la
-      documenter plutôt que de la laisser implicite, dans l'artefact `design`."
+    - Lorsqu'une contrainte du socle legacy oriente la solution retenue, la
+      documenter plutôt que de la laisser implicite, dans l'artefact `design`.
   specs:
     - "Rédiger en français. Restent en anglais les seuls repères que l'outil
       analyse : `## ADDED|MODIFIED|REMOVED|RENAMED Requirements`,
