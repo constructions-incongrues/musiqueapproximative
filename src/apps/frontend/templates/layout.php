@@ -95,7 +95,6 @@
     data-random="<?php echo (int) $sf_request->getParameter('random', 0) ?>"
     data-contributor="<?php echo $attribut($sf_request->getParameter('c')) ?>">
     <header>
-      <p class="site"><a href="<?php echo url_for('@homepage') ?>"><?php echo sfConfig::get('app_title') ?></a></p>
       <?php include_slot('browse') ?>
       <div class="search-container">
         <form id="search" method="get" action="<?php echo url_for('post_list') ?>">

@@ -13,7 +13,7 @@
 include dirname(__FILE__).'/../../bootstrap/functional.php';
 require_once dirname(__FILE__).'/../../bootstrap/database.php';
 
-$browser = new sfTestFunctional(new sfBrowser(), new lime_test(24));
+$browser = new sfTestFunctional(new sfBrowser(), new lime_test(23));
 $t = $browser->test();
 
 subsonic_load_fixtures();
@@ -49,9 +49,7 @@ $liste = $corps('/posts');
 $t->like($liste, '#<div id="page".*<audio id="lecteur-audio"#s', 'la liste porte les memes accroches');
 $t->unlike($liste, '#data-track-url#', 'et n annonce aucune piste');
 
-$accueil = '#<p class="site"><a href="/[^"]*">#';
-$t->like($morceau, $accueil, 'le nom du site ramene a l accueil depuis un morceau');
-$t->like($liste, $accueil, 'et depuis la liste');
+$t->like($liste, '#<header>\s*<p>\s*Parcourir :#', 'le bandeau de la liste commence par « Parcourir », sans le nom du site');
 
 $t->diag('Recherche sans resultat');
 $vide = $corps('/posts?q='.rawurlencode('zzqqxx<b>'));

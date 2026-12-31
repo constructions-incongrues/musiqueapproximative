@@ -311,11 +311,6 @@ article {
   touch-action: none;
 }
 
-/* Bandeau : le nom du site ramène à l'accueil */
-header .site {
-  margin-right: 20px;
-}
-
 header .search-container {
   margin-left: auto;
 }
