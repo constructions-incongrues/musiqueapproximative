@@ -109,7 +109,7 @@ recettes:
 * `query` (string, requis) : Expression de condition
 * `recettes` (array, requis) : Liste des recettes à appliquer
 * `probability` (number, 0-1) : Probabilité d'application
-* `trigger` (string) : Paramètre URL pour forcer le déclenchement
+* `trigger` (string, requis) : Paramètre URL pour forcer le déclenchement
 * `scripts` (array, deprecated) : ⚠️ À définir dans les recettes
 
 === Recettes (`recettes.schema.json`)
@@ -128,19 +128,14 @@ recettes:
  ** `imageFolder`, `imageBaseName`, `imageExtension`, `imageCount` : Images
  ** Et bien d'autres...
 
-== Validation en ligne de commande
+== Validation en CI
 
-Vous pouvez valider les fichiers avec un outil comme `ajv-cli` :
+La suite de tests confronte `desastres.yml` et chaque fichier de `regles/` et `recettes/` à son schéma.
+Un fichier non conforme fait échouer la CI, avec le chemin de la clé fautive.
 
 [,bash]
 ----
-npm install -g ajv-cli
-
-# Valider un fichier de règles
-ajv validate -s schemas/regles.schema.json -d regles/colors.yml
-
-# Valider un fichier de recettes
-ajv validate -s schemas/recettes.schema.json -d recettes/tts.yml
+docker-compose exec php php symfony test:unit plugins/DesastreSchemas
 ----
 
 == Contribution
@@ -151,6 +146,7 @@ Pour ajouter de nouvelles propriétés aux schémas :
 . Ajoutez la propriété dans `properties`
 . Documentez avec `description` et `examples`
 . Testez la validation dans votre éditeur
+. Si le schéma emploie un mot-clé nouveau, ajoutez-le à `src/test/lib/JsonSchemaChecker.class.php` : le test refuse les mots-clés qu'il ne connaît pas
 
 == Documentation JSON Schema
 
