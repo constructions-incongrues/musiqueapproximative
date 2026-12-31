@@ -1,6 +1,7 @@
 {
   "private": true,
   "devDependencies": {
+    "@fission-ai/openspec": "2.5.0",
     "@trivoallan/ontrack": "^0.13.0",
     "ontrack-engineering": "npm:@trivoallan/ontrack-engineering@^0.15.0"
   }

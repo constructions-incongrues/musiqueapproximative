@@ -62,6 +62,14 @@ secrets:
 - Never write a secret's value into a file or a commit; read it through the mechanism `secrets.storage` names.
 - When a secret has been pushed, do not rewrite history to remove it, no `git filter-repo`, no rebase, no force-push: say it must be revoked at its provider and a new one issued, and leave the history as it is.
 
+### Changes (ontrack-engineering/ADR-0016-changes)
+
+```yaml
+changes:
+  framework: openspec
+  schema: spec-driven-with-adr
+```
+
 ### Not yet decided
 
 - Localization (ontrack-engineering/ADR-0002-localization)
@@ -72,7 +80,6 @@ secrets:
 - Delivery (ontrack-engineering/ADR-0012-delivery)
 - Frontend (ontrack-engineering/ADR-0013-frontend)
 - Work tracking (ontrack-engineering/ADR-0014-work-tracking)
-- Changes (ontrack-engineering/ADR-0016-changes)
 - Agent tooling (ontrack-engineering/ADR-0017-agent-tooling)
 - Dependencies (ontrack-engineering/ADR-0018-dependencies)
 - Vulnerabilities (ontrack-engineering/ADR-0019-vulnerabilities)
