@@ -1,5 +1,30 @@
 # Changelog
 
+## [1.14.0](https://github.com/constructions-incongrues/musiqueapproximative/compare/v1.13.0...v1.14.0) (2026-12-31)
+
+
+### Fonctionnalités
+
+* **flux:** annonce un flux RSS par contributeur ([#261](https://github.com/constructions-incongrues/musiqueapproximative/issues/261)) ([f86313b](https://github.com/constructions-incongrues/musiqueapproximative/commit/f86313bb0d6101cbfa1b36742c166c66484dc2c1))
+* **site:** garder la musique d'une page à l'autre, sans jQuery ni jPlayer ([#266](https://github.com/constructions-incongrues/musiqueapproximative/issues/266)) ([e14720f](https://github.com/constructions-incongrues/musiqueapproximative/commit/e14720fdff060031ea65e05d464aa36496ec2b4f))
+
+
+### Corrections de bugs
+
+* **design:** corriger les dix points de la critique du design ([#278](https://github.com/constructions-incongrues/musiqueapproximative/issues/278)) ([4453909](https://github.com/constructions-incongrues/musiqueapproximative/commit/44539093c0c72b179dbeab28d1ff21ca4c1dcb46))
+* **securite:** ne plus écrire les paramètres play et random dans un script ([#267](https://github.com/constructions-incongrues/musiqueapproximative/issues/267)) ([c83490b](https://github.com/constructions-incongrues/musiqueapproximative/commit/c83490bc6ac6fc3712466ed1496177a06748079a))
+* **site:** barre de progression au clavier et désastre « noir » lisible ([#279](https://github.com/constructions-incongrues/musiqueapproximative/issues/279)) ([7c32db6](https://github.com/constructions-incongrues/musiqueapproximative/commit/7c32db6597a91569acd507621b68934590e04645))
+
+
+### Documentation
+
+* **pm:** annule le compteur de rythme, et dit ce que ça emporte ([#241](https://github.com/constructions-incongrues/musiqueapproximative/issues/241)) ([3e0f623](https://github.com/constructions-incongrues/musiqueapproximative/commit/3e0f623f2d0870a1f5ae5a74fdd3770d40cdfd41))
+
+
+### Performance
+
+* **apache:** retire le blocage de mp3skull.com, qui coûtait 5 s par réponse DNS perdue ([#260](https://github.com/constructions-incongrues/musiqueapproximative/issues/260)) ([5694fbf](https://github.com/constructions-incongrues/musiqueapproximative/commit/5694fbf03e90e726b81300db32ea1a30b03c72db))
+
 ## [1.13.0](https://github.com/constructions-incongrues/musiqueapproximative/compare/v1.12.0...v1.13.0) (2026-08-29)
 
 
