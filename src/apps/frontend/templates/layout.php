@@ -52,6 +52,9 @@
   <?php include_slot('formats_head') ?>
 
   <!-- RSS -->
+  <?php if ($sf_request->getParameter('c') && !$sf_request->getParameter('q')): ?>
+  <link type="application/rss+xml" title="<?php echo htmlspecialchars(sprintf('La playlist de %s | %s', $sf_request->getParameter('c'), sfConfig::get('app_title')), ENT_QUOTES, 'UTF-8') ?>" rel="alternate" href="<?php echo url_for('@post_feed?contributor='.urlencode($sf_request->getParameter('c'))) ?>" />
+  <?php endif ?>
   <!--
     <link type="application/rss+xml" title="<?php echo sfConfig::get('app_title') ?>" rel="alternate" href="<?php echo url_for('@post_feed') ?>"/>
     -->

@@ -39,8 +39,8 @@ du CSS écrit à la main et du JavaScript natif.
 **Motif.** Une refonte avec Astro a été étudiée le 2026-12-31, puis écartée par le
 mainteneur : le site est modernisé sans elle.
 
-**Constat.** Le site public charge encore jQuery et jPlayer. Leur remplacement fait l'objet
-d'une pull request séparée. Arvo et Rambla viennent de Google Fonts, qui voit donc chaque
+**Constat.** Le site public ne charge plus jQuery ni jPlayer depuis la PR #266 (musique
+gardée d'une page à l'autre). Arvo et Rambla viennent de Google Fonts, qui voit donc chaque
 visite : les servir depuis le site reste à décider.
 
 **Règles.**
