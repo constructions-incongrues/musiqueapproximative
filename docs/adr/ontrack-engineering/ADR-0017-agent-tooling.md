@@ -78,6 +78,9 @@ La recommandation est adoptée telle quelle.
 
 - `CLAUDE.md` cite des compétences (`/qa`, `/ship`…) que le dépôt ne fournit pas : elles
   viennent du poste de chacun.
+- `skills-lock.json` liste des compétences tierces installées sur le poste, avec leur
+  empreinte mais sans commit. Il précède cette décision : les compétences encore utiles
+  passeront par le catalogue, les autres en sortiront.
 - `.gitignore` écarte `.claude/skills/`, sauf les compétences OpenSpec déjà suivies par git.
 
 ## Alternatives Considered
