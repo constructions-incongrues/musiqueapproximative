@@ -243,6 +243,24 @@ writing:
 - Write the glossary's term at `writing.glossary`, never a form from the `avoid <language>` column of the language you write. For a term it lacks, follow `writing.loanwords`, and propose an entry in a pull request.
 - Put one idea in each sentence, within `writing.sentence_length` words for its language. List three or more parallel items or steps. Keep the reasoning in prose.
 
+### Reading load (ontrack-engineering/ADR-0029-reading-load)
+
+```yaml
+reading:
+  budget:
+    adr: 2
+    change: 2
+    docs: 2
+    pull_request: 1
+    track:
+    issue: 2
+    comment: 1
+  code_spans: 5
+```
+
+- Keep each text within its `reading.budget`, at 200 words a minute. In a file, move what does not fit to its layer. In an issue, pull request or comment, fold it in a `<details>` block whose summary says what it holds.
+- Name what you refer to: an ADR, an issue or a pull request gets its subject next to its number. Above `reading.code_spans` per 100 words, put keys and paths in a table or a code block.
+
 ### Task runner (ontrack-engineering/ADR-0031-task-runner)
 
 ```yaml
@@ -255,7 +273,6 @@ tasks:
 
 ### Not yet decided
 
-- Reading load (ontrack-engineering/ADR-0029-reading-load)
 - Pipeline optimization (ontrack-engineering/ADR-0030-pipeline-optimization)
 
 <!-- ontrack:end -->

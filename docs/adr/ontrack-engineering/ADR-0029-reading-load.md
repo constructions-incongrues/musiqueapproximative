@@ -6,10 +6,10 @@ summary: >-
   Every text an agent writes has a reading budget, met by moving text to
   its layer. References name their subject, and inline code stays sparse.
   Vale warns on files.
-status: proposed
+status: accepted
 revision: 1
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0029
 instructions:
@@ -18,21 +18,21 @@ instructions:
 traits:
   reading:
     budget:
-      adr:
-      change:
-      docs:
-      pull_request:
+      adr: 2
+      change: 2
+      docs: 2
+      pull_request: 1
       track:
-      issue:
-      comment:
-    code_spans:
+      issue: 2
+      comment: 1
+    code_spans: 5
 ---
 
 # Reading load
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -76,85 +76,43 @@ A minute is 200 words, a rate for a reader of English as a second language.
 Fenced code does not count; tables do. In this revision the rules warn.
 Blocking is left to a later one, once the track's own ADRs comply.
 
-**What ontrack-engineering recommends, and why.**
+**Ce que ce dépôt décide.**
 
-| Key | Recommended value | Reason |
+| Clé | Valeur, en minutes | Constat |
 | --- | --- | --- |
-| `reading.budget.adr` | `2` | each of your own ADRs (`docs/adr/local/`). The imported ones are left out: you cannot edit them |
-| `reading.budget.change` | `2` | each `proposal.md`, `design.md` and `tasks.md` of a change in progress (`openspec/changes/`). The archive is frozen |
-| `reading.budget.docs` | `2` | each page under the documentation root, except the ADRs under `docs/adr/`. A page past two minutes holds two pages |
-| `reading.budget.pull_request` | `1` | a pull request body, read once to review |
-| `reading.budget.track` | empty: the value of `adr` | in a repository that publishes a track, each of its ADRs, counting only Context and Decision: the part read to rule |
-| `reading.budget.issue` | `2` | an issue is read once, to decide whether to act |
-| `reading.budget.comment` | `1` | a comment answers one point |
-| `reading.code_spans` | `5` | inline code spans per 100 words of prose, tables and code blocks left out. It is the track's median, so half the track rewrites |
+| `reading.budget.adr` | `2` | nouveau |
+| `reading.budget.change` | `2` | nouveau ; l'archive OpenSpec n'est pas concernée |
+| `reading.budget.docs` | `2` | nouveau ; plusieurs pages actuelles dépassent largement |
+| `reading.budget.pull_request` | `1` | nouveau |
+| `reading.budget.track` | vide | ce dépôt ne publie pas de conventions |
+| `reading.budget.issue` | `2` | nouveau |
+| `reading.budget.comment` | `1` | nouveau |
+| `reading.code_spans` | `5` pour 100 mots | nouveau |
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001, ADRs](ADR-0001-record-architecture-decisions.md).
+La recommandation est adoptée telle quelle.
 
-**Wire Vale**, in the same pull request. If you ruled ADR-0028 before its
-revision 7, give `reading.budget` the values of `writing.reading_time`.
-Your rules and sections stay as they are.
+**Règles.**
 
-1. Commit the rules `ontrack check` prints, for each budget ruled as a
-   number: `.vale/styles/ReadingTime/Adr.yml`, `Change.yml`, `Docs.yml` and
-   `Track.yml`. Commit `.vale/styles/ReadingLoad/References.yml`, and
-   `CodeSpans.yml` unless `code_spans` is `none`.
-2. Enable them in `.vale.ini`, at `MinAlertLevel = warning`:
-
-   ```ini
-   [docs/adr/local/*.md]
-   ReadingTime.Adr = YES
-   ReadingLoad.References = YES
-   ReadingLoad.CodeSpans = YES
-
-   # Vale's * crosses folders: name the files, then keep the archive out.
-   [openspec/changes/*/{proposal,design,tasks}.md]
-   ReadingTime.Change = YES
-
-   [openspec/changes/archive/**/*.md]
-   ReadingTime.Change = NO
-
-   # With docs.root: docs. The ADRs stay out: adr covers your own.
-   [docs/**/*.{md,mdx}]
-   ReadingTime.Docs = YES
-
-   [docs/adr/*/*.md]
-   ReadingTime.Docs = NO
-
-   # In a repository that publishes a track, its ADR folder (ontrack.adr).
-   [adr/*.md]
-   ReadingTime.Track = YES
-   ```
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it. For each budget ruled as a number, it fails when the rule is
-missing or does not match, or when no section enables it. The same holds
-for the two density rules. It prints what to write. `change` needs
-ADR-0016's `changes.framework: openspec`, `docs` needs ADR-0008's
-`docs.root`, and `track` needs `ontrack.adr` in `package.json`. Issues,
-pull requests and comments are not files: only the instructions carry
-their budgets. It does not run Vale; CI does.
+1. Un texte trop long se découpe ou renvoie ailleurs, il ne se compresse pas.
+2. Une pull request, un ticket ou un commentaire trop long se replie dans un `<details>`.
+3. Une référence nomme son sujet : « ADR-0012, livraison », pas « ADR-0012 ».
+4. Vale avertit, sans bloquer, et sur le Markdown seulement.
 
 ## Consequences
 
 ### Positive
 
-- A text over its budget, or too dense, is reported in the pull request
-  that makes it.
-- Issues and comments get a budget, and a way to meet it.
+- Un texte se lit d'une traite, ou dit où trouver la suite.
 
 ### Negative
 
-- A budget counts words, not clarity: a short text can still be
-  unreadable.
-- Folding can be gamed: everything goes in `<details>`. Review catches it.
+- Les pages AsciiDoc trop longues ne sont pas signalées avant leur conversion
+  ([ADR-0008, documentation](ADR-0008-documentation.md)), qui devra les découper.
 
 ### Neutral
 
-- Parentheses and nested asides are left to the reviewer: too noisy for a
-  check.
+- Rien ne mesure les pull requests, les tickets ni les commentaires : c'est à l'auteur d'y
+  veiller.
 
 ## Alternatives Considered
 
