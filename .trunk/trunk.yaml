@@ -105,6 +105,7 @@ lint:
         - src/web/frontend/assets/javascripts/redoc/**
         - src/web/frontend/assets/javascripts/gsap/**
         - src/web/frontend/assets/javascripts/animejs/**
+        - src/web/frontend/assets/font/google-fonts/*.LICENSE.txt
     # `version: "1.11.0" # x-release-please-version` : les guillemets sont
     # redondants pour YAML mais la ligne est reecrite par release-please. On ne
     # touche pas a la forme d'une ligne qu'un automate edite.
