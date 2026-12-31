@@ -931,7 +931,7 @@ Chaque story est une tranche verticale : elle se démontre seule.
   - **Conséquence technique à ne pas oublier** : `last-release-sha` dans
     `release-please-config.json` était annoncé comme un contournement « à retirer quand les
     étiquettes passeront ». Les étiquettes ne passeront pas. **La clé est donc permanente**,
-    et la retirer casserait la génération du changelog. C'est écrit dans `CLAUDE.md`.
+    et la retirer casserait la génération du changelog. C'est écrit dans `AGENTS.md`.
 
 - [x] 20. `inventorier-les-morceaux-detruits` — on sait ce qu'on a perdu, et on le dit
   - **Persona servi** : le mélomane fêlé, le mainteneur

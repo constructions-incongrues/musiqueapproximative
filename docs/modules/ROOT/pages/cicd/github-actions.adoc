@@ -35,8 +35,15 @@ le résultat sous un seul nom, à exiger dans les règles de `main`.
 
 **Fichier** : `.github/workflows/site-en-ligne.yml`
 
-Vérifie que la production répond, après chaque poussée sur `main` et chaque matin. Voir
+Vérifie que la production répond, après chaque mise en ligne et chaque matin. Voir
 xref:deploiement.adoc[Déploiement].
+
+=== Mise en ligne
+
+**Fichier** : `.github/workflows/mise-en-ligne.yml`
+
+Après chaque version, déplace la branche `production`, que Plesk tire. Se lance aussi à la
+main pour revenir à une version antérieure. Voir xref:deploiement.adoc[Déploiement].
 
 === Release Please
 
@@ -50,7 +57,7 @@ xref:deploiement.adoc[Déploiement].
 
 1. Analyse les commits depuis la dernière release
 2. Crée une PR de release avec le CHANGELOG mis à jour
-3. Quand la PR est mergée, crée un tag et une release GitHub
+3. Quand la PR est mergée, crée un tag et une release GitHub, puis lance la mise en ligne
 
 Voir xref:cicd/release-please.adoc[Release Please] pour plus de détails.
 

@@ -3,7 +3,7 @@
 
 Marche à suivre pour convertir la base de production de `latin1` vers `utf8mb4`.
 
-IMPORTANT: Cette migration ne s'exécute pas au déploiement. Plesk tire `main` et
+IMPORTANT: Cette migration ne s'exécute pas au déploiement. Plesk tire le code et
 ne lance aucune migration. Elle doit être lancée à la main, par le détenteur des
 accès à la base.
 

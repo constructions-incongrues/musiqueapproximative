@@ -1,0 +1,46 @@
+name: Fusion des correctifs Dependabot
+
+# ADR-0018 : une montée de correctif (patch) dont les tests passent se fusionne seule.
+# Elle part en ligne avec la version suivante (ADR-0012). Ce workflow ne fait rien tant que `Verdict des tests` n'est pas exigé par le ruleset. Sans cette
+# exigence, `--auto` n'attendrait que `Validation du code`, qui ne lance aucun test.
+#
+# Les montées d'actions GitHub, mineures et majeures restent à fusionner à la main.
+on: pull_request
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  fusion:
+    name: Fusion automatique des correctifs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !startsWith(github.head_ref, 'dependabot/github_actions/')
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Lire le type de montée
+        id: montee
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+
+      - name: Demander la fusion
+        if: steps.montee.outputs.update-type == 'version-update:semver-patch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.html_url }}
+        run: |
+          exiges=$(gh api "repos/$GITHUB_REPOSITORY/rules/branches/main" \
+            --jq '.[] | select(.type == "required_status_checks") | .parameters.required_status_checks[].context')
+          if ! grep -qxF 'Verdict des tests' <<<"$exiges"; then
+            echo "::warning::« Verdict des tests » n'est pas exigé sur main : fusion laissée au mainteneur."
+            exit 0
+          fi
+          gh pr merge --auto --squash "$PR"

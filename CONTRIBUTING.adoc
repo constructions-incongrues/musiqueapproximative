@@ -25,7 +25,14 @@ Ce projet utilise https://www.conventionalcommits.org/[Conventional Commits] pou
 * *refactor*: Refactoring du code
 * *perf*: Amélioration de performance
 * *test*: Ajout ou modification de tests
+* *build*: Dépendances et construction
+* *ci*: Intégration continue
 * *chore*: Maintenance et tâches diverses
+* *revert*: Annulation d'un commit
+
+La portée, facultative, se choisit dans la liste de
+`docs/adr/ontrack-engineering/ADR-0006-commits.md`. commitlint vérifie les commits et le
+titre de chaque pull request.
 
 === Exemples
 
@@ -70,6 +77,8 @@ Suivez les instructions dans le xref:README.adoc[README.adoc] pour configurer Do
 git checkout -b feat/ma-nouvelle-fonctionnalite
 ----
 
+Le nom commence par `feat/`, `fix/`, `docs/` ou `chore/`.
+
 === 4. Développer et tester
 
 * Faites vos modifications
@@ -100,7 +109,7 @@ Les releases sont gérées automatiquement par https://github.com/googleapis/rel
 . *Commits* : Utilisez Conventional Commits pour tous vos commits
 . *PR automatique* : Release Please crée automatiquement une PR de release
 . *Changelog* : Le CHANGELOG.adoc est généré automatiquement
-. *Merge* : Quand la PR de release est mergée, une nouvelle version est créée avec un tag Git
+. *Merge* : Quand la PR de release est mergée, une nouvelle version est créée avec un tag Git, puis mise en ligne
 
 === Versioning
 
@@ -137,9 +146,9 @@ Avant de soumettre une PR :
 . Testez l'application localement
 . Vérifiez que Docker build fonctionne : `docker-compose build`
 
-== Questions ?
+== Questions, idées, travaux à faire
 
-N'hésitez pas à ouvrir une issue pour poser vos questions !
+Tout se suit dans les https://github.com/constructions-incongrues/musiqueapproximative/issues[tickets du dépôt]. Une faille de sécurité passe par `SECURITY.md`, jamais par un ticket.
 
 '''
 

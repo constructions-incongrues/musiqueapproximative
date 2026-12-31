@@ -1,0 +1,50 @@
+name: Messages de commit
+
+# ADR-0006 : release-please tire les versions de ces messages. Le titre est contrôlé aussi,
+# parce que c'est lui qui devient le message sur `main` à la fusion.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  # Ignoré dans la file de fusion, pour ne pas la bloquer si ce contrôle devient exigé.
+  merge_group:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  commitlint:
+    name: Messages de commit
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Installer commitlint
+        run: npm ci
+
+      - name: Titre de la pull request
+        env:
+          TITRE: ${{ github.event.pull_request.title }}
+        run: npx --no-install commitlint <<<"$TITRE"
+
+      - name: Commits de la branche
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          TETE: ${{ github.event.pull_request.head.sha }}
+        run: npx --no-install commitlint --from "$BASE" --to "$TETE"

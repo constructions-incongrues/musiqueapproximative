@@ -1,0 +1,52 @@
+# Les tâches du projet (ADR-0031). `mise tasks` les liste, `mise run <tâche>` en lance
+# une. Chacune délègue au Makefile ou à l'outil : aucune commande n'est recopiée ici.
+# Le Makefile garde les tâches propres au site (attach, deploy, database-import…).
+
+min_version = "2026.12.0"
+
+# Les outils hors npm (ADR-0025). Leurs empreintes sont dans mise.lock.
+# trufflehog : garder la version que `.trunk/trunk.yaml` épingle.
+[settings]
+lockfile = true
+
+[tools]
+"npm:@trunkio/launcher" = "1.3.4"
+trufflehog = "3.92.4"
+vale = "3.33.2"
+zizmor = "1.33.1"
+
+[tasks.setup]
+description = "Prépare un poste neuf : outils, dépendances npm, puis environnement Docker (Docker doit être installé)"
+run = ["mise install --locked", "npm ci", "./start-dev.sh"]
+
+[tasks.test-init]
+description = "Prépare la base de test, une fois l'environnement démarré"
+run = "make test-init PROFILE=musiqueapproximative.localhost"
+
+[tasks.test]
+description = "Lance toute la suite Lime dans le conteneur php (base de test requise : mise run test-init)"
+run = "docker-compose exec -T php php symfony test:all"
+
+[tasks.lint]
+description = "Vérifie la syntaxe PHP dans le conteneur, puis les fichiers modifiés avec Trunk"
+run = [
+  "docker-compose exec -T php sh -c 'find . -name \"*.php\" -not -path \"*/vendor/*\" -not -path \"*/skeleton/*\" -print0 | xargs -0 -n1 php -l > /dev/null'",
+  "trunk check",
+]
+
+[tasks.glossaire]
+description = "Régénère les règles de Vale après une modification de docs/glossary.md"
+run = "npx --no-install ontrack-engineering-glossary docs/glossary.md"
+
+[tasks.prose]
+description = "Relit avec Vale les textes Markdown que .vale.ini désigne"
+run = "vale --no-wrap docs openspec/changes openspec/specs"
+
+[tasks.build]
+description = "Construit l'image Docker de développement ; la production n'a rien à construire"
+run = "make build PROFILE=musiqueapproximative.localhost"
+
+[tasks.check]
+description = "À lancer avant de pousser : lint, test, puis ontrack check"
+depends = ["lint", "test"]
+run = "npx --no-install ontrack check"

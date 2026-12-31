@@ -8,3 +8,8 @@ image:https://github.com/constructions-incongrues/musiqueapproximative/actions/w
 
 * https://constructions-incongrues.github.io/musiqueapproximative[Documentation]
 
+== Licence
+
+Copyright (C) Constructions Incongrues et les contributeurs du projet.
+
+Le code est publié sous link:LICENSE[AGPL-3.0-or-later]. Les composants tiers versés dans le dépôt gardent leur propre licence.

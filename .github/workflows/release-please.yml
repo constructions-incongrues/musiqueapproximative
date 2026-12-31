@@ -6,16 +6,67 @@ on:
       - main
       - master
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 jobs:
   release-please:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      publiee: ${{ steps.release.outputs.release_created }}
+      tag: ${{ steps.release.outputs.tag_name }}
     steps:
       - name: Release Please
-        uses: googleapis/release-please-action@v5
+        id: release
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         with:
           manifest-file: .release-please-manifest.json
+
+  # ADR-0019 : la liste des composants de chaque version est jointe à sa release.
+  composants:
+    name: Liste des composants
+    needs: release-please
+    if: needs.release-please.outputs.publiee == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release-please.outputs.tag }}
+          persist-credentials: false
+
+      - name: Inventaire des dépendances (syft)
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: src
+          format: cyclonedx-json
+          output-file: sbom.cdx.json
+          upload-artifact: false
+          upload-release-assets: false
+
+      - name: Joindre à la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release-please.outputs.tag }}
+        run: gh release upload "$TAG" sbom.cdx.json --clobber
+
+  # ADR-0012 : une version publiée part en ligne.
+  mise-en-ligne:
+    name: Mise en ligne
+    needs: release-please
+    if: needs.release-please.outputs.publiee == 'true'
+    permissions:
+      contents: write
+    # `$/`, que zizmor préfère, est encore refusé par actionlint.
+    uses: ./.github/workflows/mise-en-ligne.yml # zizmor: ignore[self-repository]
+    with:
+      version: ${{ needs.release-please.outputs.tag }}
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}

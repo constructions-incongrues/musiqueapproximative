@@ -1,4 +1,4 @@
-schema: behaviour-driven
+schema: spec-driven-with-adr
 
 context: |
   Musique Approximative — playlist quotidienne collaborative du collectif
@@ -59,13 +59,13 @@ context: |
 
 # Les règles de rédaction du projet — français, section « Hors périmètre »,
 # comportement observable plutôt qu'implémentation, vérification manuelle —
-# étaient portées par le schéma `musique-approximative`. Depuis le passage à
-# `behaviour-driven`, elles sont déclarées ici : le schéma actif est rédigé en
-# anglais et ne les couvre pas. Ne subsistent ci-dessous que les consignes que
-# le schéma ne porte pas lui-même.
+# étaient portées par le schéma `musique-approximative`. Elles sont déclarées ici
+# depuis le passage à `behaviour-driven`, remplacé par `spec-driven-with-adr` le
+# 2026-12-31 (ADR-0016) : le schéma actif est rédigé en anglais et ne les couvre
+# pas. Ne subsistent ci-dessous que les consignes qu'il ne porte pas lui-même.
 #
-# `musique-approximative` reste sous `openspec/schemas/` : le retour en arrière
-# tient à la valeur de `schema:` en tête de ce fichier.
+# Les deux anciens schémas restent sous `openspec/schemas/` : le retour en arrière
+# tient à la valeur de `schema:` en tête de ce fichier et à une nouvelle décision.
 
 rules:
   proposal:
@@ -76,10 +76,14 @@ rules:
       tentation de corriger « tant qu'on y est » est le premier facteur de dérive."
     - Nommer les capacités en kebab-case et en français, par exemple
       `flux-syndication` ou `catalogue-morceaux`.
+    - Ouvrir le fichier sur un `summary` en frontmatter, qui dit ce qui change en 40
+      mots au plus (ADR-0028).
     - Dire explicitement si le contrat public est concerné.
-    - "Lorsqu'une contrainte du socle legacy oriente la solution retenue, la
-      documenter plutôt que de la laisser implicite : dans l'artefact `design`
-      s'il est produit, sinon dans la proposition."
+    - Écrire une seule ligne `Issue served:` sous le titre `## Why`, avec la référence
+      `constructions-incongrues/musiqueapproximative#123`, `none` ou `pending`
+      (ADR-0014). Ne jamais inventer un numéro de ticket.
+    - Lorsqu'une contrainte du socle legacy oriente la solution retenue, la
+      documenter plutôt que de la laisser implicite, dans l'artefact `design`.
   specs:
     - "Rédiger en français. Restent en anglais les seuls repères que l'outil
       analyse : `## ADDED|MODIFIED|REMOVED|RENAMED Requirements`,
@@ -93,9 +97,12 @@ rules:
       observable bouge, cela n'a pas sa place dans une spec."
   design:
     - Rédiger en français.
-    - "Ne produire cet artefact que si le changement est structurant : plusieurs
-      modules, schéma de données, dépendance nouvelle, migration. La plupart des
-      changes de ce dépôt n'en ont pas besoin."
+    - "Le schéma attend ce fichier avant `adr.md` et `tasks.md`. Ne le développer
+      que si le changement est structurant : plusieurs modules, schéma de données,
+      dépendance nouvelle, migration. Sinon, quelques lignes suffisent, qui disent
+      que rien de structurant n'est décidé."
+  adr:
+    - Rédiger en français le manifeste `adr.md` et les ADR de `docs/adr/local/`.
   tasks:
     - Rédiger en français.
     - "Terminer par une section de vérification manuelle. La suite Lime sous

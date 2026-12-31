@@ -1,0 +1,90 @@
+name: Mise en ligne
+
+# ADR-0012 : le site est mis à jour à chaque version, pas à chaque fusion. Plesk suit la
+# branche `production`, et ce workflow est le seul à la déplacer : après chaque version
+# (appelé par `release-please.yml`), ou à la main pour revenir à une version antérieure.
+#
+# Les contrôles qui suivent sont appelés d'ici : une branche déplacée avec GITHUB_TOKEN ne
+# déclenche aucun workflow.
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: Tag de la version à mettre en ligne
+        type: string
+        required: true
+    secrets:
+      CLOUDFLARE_API_TOKEN:
+        required: true
+      CLOUDFLARE_ZONE_ID:
+        required: true
+  # Sans champ à remplir : la version est le tag choisi dans « Use workflow from ».
+  workflow_dispatch: {}
+
+permissions: {}
+
+concurrency:
+  group: mise-en-ligne
+  cancel-in-progress: false
+
+jobs:
+  production:
+    name: Déplacer la branche production
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      avant: ${{ steps.deplacer.outputs.avant }}
+      apres: ${{ steps.deplacer.outputs.apres }}
+    steps:
+      - name: Déplacer la branche
+        id: deplacer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version || github.ref_name }}
+        run: |
+          apres=$(gh api "repos/$GITHUB_REPOSITORY/commits/tags/$VERSION" --jq .sha) || {
+            echo "::error::Aucune version ne porte le tag « $VERSION »."
+            exit 1
+          }
+
+          avant=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/heads/production" \
+            --jq '.[] | select(.ref == "refs/heads/production") | .object.sha')
+
+          if [ -z "$avant" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" \
+              -f ref=refs/heads/production -f sha="$apres" --silent
+          else
+            # `force` : revenir à une version antérieure recule la branche.
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/production" \
+              -f sha="$apres" -F force=true --silent
+          fi
+
+          echo "production : ${avant:-(nouvelle)} -> $apres ($VERSION)"
+          echo "avant=$avant" >> "$GITHUB_OUTPUT"
+          echo "apres=$apres" >> "$GITHUB_OUTPUT"
+
+  purge:
+    name: Purge
+    needs: production
+    permissions:
+      contents: read
+    # `$/`, que zizmor préfère, est encore refusé par actionlint.
+    uses: ./.github/workflows/purge-cloudflare.yml # zizmor: ignore[self-repository]
+    with:
+      avant: ${{ needs.production.outputs.avant }}
+      apres: ${{ needs.production.outputs.apres }}
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+
+  site:
+    name: Site
+    needs: production
+    permissions:
+      contents: read
+    # `$/`, que zizmor préfère, est encore refusé par actionlint.
+    uses: ./.github/workflows/site-en-ligne.yml # zizmor: ignore[self-repository]
+    with:
+      attendre_plesk: true

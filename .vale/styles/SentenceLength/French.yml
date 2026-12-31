@@ -1,0 +1,6 @@
+extends: occurrence
+message: "Sentence of more than 25 words: put one idea in each sentence, or make a list."
+level: warning
+scope: sentence
+max: 25
+token: '[\p{L}\p{N}][\p{L}\p{N}''’-]*'
