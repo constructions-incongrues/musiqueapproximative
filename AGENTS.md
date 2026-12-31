@@ -127,6 +127,14 @@ deployment:
   manifests: none
 ```
 
+### Work tracking (ontrack-engineering/ADR-0014-work-tracking)
+
+```yaml
+tracking:
+  tool: github-issues
+  project: constructions-incongrues/musiqueapproximative
+```
+
 ### Secrets (ontrack-engineering/ADR-0015-secrets)
 
 ```yaml
@@ -216,7 +224,6 @@ tasks:
 ### Not yet decided
 
 - Frontend (ontrack-engineering/ADR-0013-frontend)
-- Work tracking (ontrack-engineering/ADR-0014-work-tracking)
 - Agent tooling (ontrack-engineering/ADR-0017-agent-tooling)
 - Build provenance (ontrack-engineering/ADR-0021-build-provenance)
 - Agent identity (ontrack-engineering/ADR-0026-agent-identity)

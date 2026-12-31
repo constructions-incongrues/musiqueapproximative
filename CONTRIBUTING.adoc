@@ -146,9 +146,9 @@ Avant de soumettre une PR :
 . Testez l'application localement
 . Vérifiez que Docker build fonctionne : `docker-compose build`
 
-== Questions ?
+== Questions, idées, travaux à faire
 
-N'hésitez pas à ouvrir une issue pour poser vos questions !
+Tout se suit dans les https://github.com/constructions-incongrues/musiqueapproximative/issues[tickets du dépôt]. Une faille de sécurité passe par `SECURITY.md`, jamais par un ticket.
 
 '''
 

@@ -75,6 +75,9 @@ rules:
     - Nommer les capacités en kebab-case et en français, par exemple
       `flux-syndication` ou `catalogue-morceaux`.
     - Dire explicitement si le contrat public est concerné.
+    - Écrire une seule ligne `Issue served:` sous le titre `## Why`, avec la référence
+      `constructions-incongrues/musiqueapproximative#123`, `none` ou `pending`
+      (ADR-0014). Ne jamais inventer un numéro de ticket.
     - Lorsqu'une contrainte du socle legacy oriente la solution retenue, la
       documenter plutôt que de la laisser implicite, dans l'artefact `design`.
   specs:
