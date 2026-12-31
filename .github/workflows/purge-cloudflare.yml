@@ -57,10 +57,11 @@ jobs:
 
     steps:
       - name: Recuperer les sources
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # `git diff` entre l'avant et l'apres de la poussee : il faut l'historique.
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Verifier que les identifiants sont la
         run: |

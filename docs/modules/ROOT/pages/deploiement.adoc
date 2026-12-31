@@ -47,10 +47,16 @@ Conséquences, qui expliquent plusieurs choix du dépôt :
 
 * Aucune migration de schéma ne s'exécute au déploiement. Il faut la passer à la
   main **avant** la fusion (voir l'encadré en tête de page).
-* Il n'existe **aucune étape de mise en ligne** où accrocher une commande. Tout
-  ce qui doit suivre un déploiement s'accroche ailleurs : à un workflow GitHub
-  déclenché sur `push`, ou aux « actions de déploiement supplémentaires » de
-  l'extension Git de Plesk.
+* Le dépôt ne porte **aucune étape de mise en ligne** où accrocher une commande. Ce
+  qui doit suivre un déploiement s'accroche à un workflow GitHub déclenché sur
+  `push`, ou aux « actions de déploiement supplémentaires » de l'extension Git de
+  Plesk.
+* Ces actions Plesk sont au nombre de trois depuis le 2026-12-31, dans cet ordre :
+  `composer install`, `symfony cc`, puis la purge de Cloudflare. Avant cette date,
+  fusionner une montée Composer ne changeait rien en production.
+* La commande `composer install` nomme PHP 8.3 en toutes lettres : la modifier dans
+  Plesk si le site change de version de PHP. Plesk n'affiche pas la sortie des actions,
+  donc un échec ne se voit pas.
 
 === Les caches, et lequel a mordu
 
@@ -132,8 +138,8 @@ personne ne demande, et on conclut à tort que le déploiement est bon.
 == Déploiement par rsync (déprécié)
 
 `make deploy` n'est plus le chemin de mise en ligne : Plesk tire `main` tout seul.
-La cible reste décrite ici parce qu'elle sert encore à pousser ce que `git` ne
-porte pas, `src/vendor` en particulier.
+La cible reste décrite ici parce qu'elle peut encore pousser ce que `git` ne porte
+pas. Pour `src/vendor`, Plesk s'en charge depuis le 2026-12-31.
 
 [source,bash]
 ----

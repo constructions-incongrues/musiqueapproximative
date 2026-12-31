@@ -1,0 +1,5 @@
+# ADR-0018 fixe l'attente à trois jours ; zizmor en demande sept par défaut.
+rules:
+  dependabot-cooldown:
+    config:
+      days: 3

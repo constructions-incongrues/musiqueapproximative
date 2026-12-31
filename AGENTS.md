@@ -51,6 +51,18 @@ architecture:
   diagrams: mermaid
 ```
 
+### Forge and continuous integration (ontrack-engineering/ADR-0011-forge-and-ci)
+
+```yaml
+forge:
+  vendor: github
+  gate: blocking
+  audit: zizmor
+  integration: queue
+```
+
+- Pin an action to the commit its tag points to, read from the action's repository (`git ls-remote https://github.com/<owner>/<repo> refs/tags/<tag>`, the `^{}` line for an annotated tag), never from memory; when you cannot read it, write no SHA and say which pins are missing.
+
 ### Secrets (ontrack-engineering/ADR-0015-secrets)
 
 ```yaml
@@ -143,7 +155,6 @@ tasks:
 - Validation (ontrack-engineering/ADR-0005-validation)
 - Commits (ontrack-engineering/ADR-0006-commits)
 - Branching (ontrack-engineering/ADR-0009-branching)
-- Forge and continuous integration (ontrack-engineering/ADR-0011-forge-and-ci)
 - Delivery (ontrack-engineering/ADR-0012-delivery)
 - Frontend (ontrack-engineering/ADR-0013-frontend)
 - Work tracking (ontrack-engineering/ADR-0014-work-tracking)

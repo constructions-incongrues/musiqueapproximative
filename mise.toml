@@ -12,6 +12,7 @@ lockfile = true
 [tools]
 "npm:@trunkio/launcher" = "1.3.4"
 trufflehog = "3.92.4"
+zizmor = "1.33.1"
 
 [tasks.setup]
 description = "Prépare un poste neuf : outils, dépendances npm, puis environnement Docker (Docker doit être installé)"

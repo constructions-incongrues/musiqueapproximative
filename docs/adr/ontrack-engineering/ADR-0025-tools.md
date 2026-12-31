@@ -66,6 +66,7 @@ plusieurs outils.
 | Outil | Rôle |
 | --- | --- |
 | `trufflehog` | la recherche de secrets ([ADR-0015](ADR-0015-secrets.md)) |
+| `zizmor` | la sûreté des workflows ([ADR-0011](ADR-0011-forge-and-ci.md)) |
 | `@trunkio/launcher` | la commande `trunk` ; il installe la version de Trunk qu'épingle `.trunk/trunk.yaml` |
 
 **Règles.**
