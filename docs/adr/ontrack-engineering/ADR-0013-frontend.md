@@ -40,13 +40,14 @@ du CSS écrit à la main et du JavaScript natif.
 mainteneur : le site est modernisé sans elle.
 
 **Constat.** Le site public charge encore jQuery et jPlayer. Leur remplacement fait l'objet
-d'une pull request séparée.
+d'une pull request séparée. Arvo et Rambla viennent de Google Fonts, qui voit donc chaque
+visite : les servir depuis le site reste à décider.
 
 **Règles.**
 
 1. Aucun framework ni aucune bibliothèque d'interface nouvelle.
 2. Une page se lit sans JavaScript : il ajoute, il ne porte pas le contenu.
-3. L'apparence suit `DESIGN.md`. Les polices sont servies par le site.
+3. L'apparence suit `DESIGN.md`.
 
 ## Consequences
 

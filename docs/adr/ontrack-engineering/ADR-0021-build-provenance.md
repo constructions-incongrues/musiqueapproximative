@@ -5,22 +5,19 @@ title: Build provenance
 summary: >-
   Attest how each release was built, from which source. Recommended: SLSA
   build level 2, signed on GitHub-hosted runners.
-status: proposed
+status: rejected
 revision: 1
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0021
-traits:
-  supply_chain:
-    build_level:
 ---
 
 # Build provenance
 
 ## Status
 
-Proposed
+Rejected
 
 ## Context
 
@@ -76,79 +73,29 @@ reproducible builds.
 
 What is yours to decide is the level.
 
-**What ontrack-engineering recommends, and why.**
+**Ce que ce dépôt décide.** Refusée, car sans objet. La convention le prévoit pour un dépôt
+qui ne publie rien : `delivery.target` vaut `platform`
+([ADR-0012](ADR-0012-delivery.md)), et le site tourne sur le code tiré par Plesk.
 
-| Key | Recommended value | Reason |
-| --- | --- | --- |
-| `supply_chain.build_level` | `2` | on GitHub-hosted runners the platform signs with a short-lived certificate bound to the workflow's identity, with no key to manage. It has a precondition: npm provenance needs a public source repository. GitHub artifact attestations on a private or internal repository need GitHub Enterprise Cloud. On Free, Pro and Team, they need a public repository. A private repository on those plans cannot reach `2` through them |
+**Constat.** Rien ne sort du dépôt sous forme de paquet ou d'image. La liste des composants
+jointe à chaque version ([ADR-0019](ADR-0019-vulnerabilities.md)) est une information, pas
+un artefact installé par quelqu'un.
 
-**What `2` looks like in practice.** The mechanism follows from where you
-publish:
-
-| Where you publish | How | Permissions it needs |
-| --- | --- | --- |
-| a GitHub release, a binary, a container image | `actions/attest-build-provenance` after the build step | `id-token: write`, `attestations: write` |
-| npm | `npm publish --provenance`, or trusted publishing, which adds it | `id-token: write` |
-| PyPI | Trusted Publishing with `pypa/gh-action-pypi-publish`, which uploads PEP 740 attestations by default | `id-token: write` |
-
-For an artifact attested on GitHub:
-
-```yaml
-# in the publishing job of .github/workflows/release.yml
-permissions:
-  contents: read
-  id-token: write
-  attestations: write
-steps:
-  # ... checkout and build, pinned by SHA ...
-  - uses: actions/attest-build-provenance@<sha> # vX.Y.Z
-    with:
-      subject-path: dist/*
-```
-
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-Write the value as a bare number (`2`, not `"2"`).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root. It reads the keys you ruled and checks
-only that the files they imply are committed, not what those files say:
-
-- `supply_chain.build_level`: with `1`, `2` or `3`, a workflow holds
-  `actions/attest-build-provenance`, `--provenance` or
-  `pypa/gh-action-pypi-publish`. It does not tell the levels apart.
-
-Any other value has nothing to check, and passes.
-
-With ADR-0011's `forge.vendor: gitlab`, no level is not measured: the check says
-so, and passes without reading anything.
+**Règle.** À rouvrir le jour où ce dépôt publie un paquet ou une image.
 
 ## Consequences
 
 ### Positive
 
-- A consumer can tell which commit and which workflow produced what they
-  install, and refuse what no workflow explains.
-- A token leaked from a workstation can no longer publish a package that
-  passes for a release.
-- An agent setting up a release knows what to add to the workflow.
+- Aucun workflow ne reçoit le droit de signer.
 
 ### Negative
 
-- The publishing workflow gains `id-token: write`, a permission to keep
-  confined to that job.
-- Level 2 does not protect against a step that tampers with the build
-  from inside the workflow.
-- The protection exists only where someone verifies.
-- A private repository on GitHub Free, Pro or Team cannot use npm provenance
-  or GitHub artifact attestations. Level `2` there takes a public repository
-  or GitHub Enterprise Cloud.
+- Rien ne prouve par signature que le site sert le code d'une version donnée.
 
 ### Neutral
 
-- Attestations live on GitHub or in the registry, outside the repository.
+- Le commit en ligne se lit sur la branche `production`.
 
 ## Alternatives Considered
 
