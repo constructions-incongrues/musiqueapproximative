@@ -71,7 +71,7 @@ How to write each, with examples:
 | Clé | Valeur | Constat |
 | --- | --- | --- |
 | `pipeline.timeout` | `30` minutes | déjà respecté : aucun job ne dépasse 20 minutes |
-| `pipeline.cache` | `untrusted-only` | adopté ; un écart reste, celui de Trunk |
+| `pipeline.cache` | `untrusted-only` | adopté ; aucun écart depuis le retrait du cache de Trunk, le 2026-12-31 |
 
 La recommandation est adoptée telle quelle.
 
@@ -86,12 +86,12 @@ La recommandation est adoptée telle quelle.
 ### Positive
 
 - Un contrôle bloqué s'arrête seul, et un envoi rapproché ne paie pas deux fois.
+- Le contrôle Trunk tourne sans cache depuis le 2026-12-31, sans perte de temps : 40 secondes
+  à la première mesure, contre 40 à 53 avant. L'étape de cache lançait un second contrôle.
 
 ### Negative
 
 - Un job avec un secret ou un droit d'écriture retélécharge tout à chaque passage.
-- Écart restant : `pr.yml` et `cache_trunk.yaml` gardent le cache de Trunk avec un droit
-  d'écriture (`checks`, `actions`). Le retirer allonge le contrôle, d'une durée à mesurer.
 
 ### Neutral
 
