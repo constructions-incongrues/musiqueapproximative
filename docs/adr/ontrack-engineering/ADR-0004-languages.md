@@ -6,22 +6,22 @@ summary: >-
   Rule the repository's main language, whose tooling is the reference.
   Recommended: TypeScript or Python, both mature and well handled by
   coding agents.
-status: proposed
+status: accepted
 revision: 1
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 traits:
   languages:
     main:
-      name:
+      name: PHP
 ---
 
 # Languages
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -36,50 +36,31 @@ A repository can hold others without changing the ruling.
 
 ## Decision
 
-**ontrack-engineering does not choose for you, but it narrows the field.** It
-recommends two languages:
+**Ce que ce dépôt décide.**
 
-| Key | Recommended value | Reason |
+| Clé | Valeur | Constat |
 | --- | --- | --- |
-| `languages.main.name` | `Python` or `TypeScript` | both have mature test, typing and coverage tooling. Both have a schema-first validation library that ADR-0005 can recommend (`pydantic`, `zod`). Coding agents write and review both reliably |
+| `languages.main.name` | `PHP` | en place : 164 fichiers `.php` et 36 `.js` sous `src/`, hors plugins et code tiers (`git ls-files`, 2026-12-31) |
 
-Between the two, pick **TypeScript** when the repository runs in a browser
-or shares code between browser and server. Pick **Python** for scripts, data
-work and services that do neither. Neither is better in the abstract.
-
-**Another language remains possible, and is justified here**, not
-elsewhere. Write what the two recommended languages did not give you: a
-single static binary, a runtime constraint, an ecosystem the repository
-depends on. That justification is the only thing ontrack-engineering asks in return.
-
-**None of this is checked by a tool.** The schema checks that a value is
-written, never that it is in the list. Refusing a language mechanically
-would forbid the very case this section allows. Review reads your
-justification, not a command.
-
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
+**Écart avec la recommandation :** `PHP` au lieu de `Python` ou `TypeScript`. Le
+site repose sur Symfony 1 et Doctrine 1, qui n'existent qu'en PHP.
 
 ## Consequences
 
 ### Positive
 
-- An agent writes new code in the right language without inferring it.
-- Validation (ADR-0005) and coverage (ADR-0007) recommendations apply
-  directly to both recommended languages.
+- Un agent écrit le nouveau code en PHP sans avoir à le deviner.
 
 ### Negative
 
-- A repository with a good reason to use Go, Rust or another language has to
-  write that reason down instead of just using it.
-- Two recommended languages still leave a choice to make, and the reasons
-  above only partly settle it.
+- Les outils que la track recommande pour la validation (ADR-0005) ne
+  s'appliquent pas ici.
+- CodeQL, qu'exige le ruleset de `main`, n'analyse pas le PHP.
 
 ### Neutral
 
-- Secondary languages (shell scripts, SQL, configuration) are not declared
-  here and do not change the ruling.
+- La version servie en production est décrite dans `CLAUDE.md` et testée par
+  `.github/workflows/tests.yml`.
 
 ## Alternatives Considered
 

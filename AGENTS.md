@@ -17,6 +17,14 @@ architecture:
   pattern: layered
 ```
 
+### Languages (ontrack-engineering/ADR-0004-languages)
+
+```yaml
+languages:
+  main:
+    name: PHP
+```
+
 ### Secrets (ontrack-engineering/ADR-0015-secrets)
 
 ```yaml
@@ -31,7 +39,6 @@ secrets:
 ### Not yet decided
 
 - Localization (ontrack-engineering/ADR-0002-localization)
-- Languages (ontrack-engineering/ADR-0004-languages)
 - Validation (ontrack-engineering/ADR-0005-validation)
 - Commits (ontrack-engineering/ADR-0006-commits)
 - Tests (ontrack-engineering/ADR-0007-tests)
