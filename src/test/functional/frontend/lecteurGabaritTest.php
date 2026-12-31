@@ -61,7 +61,7 @@ $t->unlike($liste, '#class="suggestion"#', 'une liste garnie ne propose rien');
 
 $t->diag('Les parametres de l adresse ne deviennent pas du script');
 $hostile = $corps('/post/sigur-ros-rock-roll?random=1;alert(1)&play=1;alert(2)&c=%22%3E%3Cb%3E');
-$t->like($hostile, '#data-autoplay="1"\s+data-random="1"\s+data-contributor="&quot;&gt;&lt;b&gt;"#', 'nombres convertis, texte echappe');
+$t->like($hostile, '#data-autoplay="0"\s+data-random="0"\s+data-contributor="&quot;&gt;&lt;b&gt;"#', 'nombres mal formes ignores, texte echappe');
 $scripts = implode('', preg_match_all('#<script[^>]*>(.*?)</script>#s', $hostile, $m) ? $m[1] : array());
 $t->unlike($scripts, '#alert\(#', 'aucun parametre dans un script');
 $t->unlike($hostile, '#window\.random#', 'les variables globales ont disparu');

@@ -21,6 +21,47 @@ class postActions extends sfActions
   const EMBED_WIDTH = 510;
   const EMBED_HEIGHT = 220;
 
+  /** Noms des paramètres que le contrôle a refusés, donc retirés de la requête. */
+  protected $rejectedParameters = array();
+
+  /**
+   * Paramètres lus par ce module, gabarits et désastres compris, et leur validateur.
+   *
+   * Un paramètre nouveau s'ajoute ici avant d'être lu. `parametresPublicsTest` échoue
+   * si une action ou un gabarit en lit un qui n'y figure pas.
+   */
+  protected function getParameterValidators()
+  {
+    return array(
+      'slug'        => maRequestParameters::text(),
+      'md5sum'      => maRequestParameters::pattern('/\A[0-9a-f]{32}\z/i'),
+      'c'           => maRequestParameters::text(),
+      'q'           => maRequestParameters::text(),
+      'contributor' => maRequestParameters::text(),
+      'count'       => maRequestParameters::integer(array('min' => 1)),
+      'current'     => maRequestParameters::integer(),
+      // oEmbed répond 501 à un format qu'il ne sert pas : il doit donc le recevoir.
+      'format'      => 'oembed' === $this->getActionName()
+        ? maRequestParameters::text()
+        : maRequestParameters::choice(array('json', 'xspf', 'max')),
+      'url'         => maRequestParameters::text(),
+      // Nom de fonction JavaScript, éventuellement pointé.
+      'callback'    => maRequestParameters::pattern('/\A[a-z_$][\w$]*(\.[a-z_$][\w$]*)*\z/i'),
+      'random'      => maRequestParameters::choice(array('0', '1')),
+      'play'        => maRequestParameters::choice(array('0', '1')),
+      // `?embed` n'a pas de valeur : aucune variante du gabarit n'existe.
+      'embed'       => maRequestParameters::pattern('/\A\z/'),
+      // Lus par les règles des désastres.
+      'artist'      => maRequestParameters::text(),
+      'title'       => maRequestParameters::text(),
+    );
+  }
+
+  public function preExecute()
+  {
+    $this->rejectedParameters = maRequestParameters::clean($this->getContext(), $this->getParameterValidators());
+  }
+
   private function getDisaster(sfWebRequest $request, sfWebResponse $response, array $query = [])
   {
     $this->getContext()->getConfiguration()->loadHelpers('Desastre');
@@ -313,7 +354,9 @@ class postActions extends sfActions
 
     if (!$post) {
       $this->renderApiError($request, 404, 'Morceau introuvable',
-        sprintf('Aucun morceau publiable ne porte l\'empreinte « %s ».', $request->getParameter('md5sum')),
+        in_array('md5sum', $this->rejectedParameters)
+          ? 'L\'adresse ne porte pas une empreinte MD5.'
+          : sprintf('Aucun morceau publiable ne porte l\'empreinte « %s ».', $request->getParameter('md5sum')),
         true);
 
       return sfView::NONE;
@@ -498,6 +541,13 @@ class postActions extends sfActions
   {
     $courant = $request->getParameter('current');
 
+    if (in_array('current', $this->rejectedParameters)) {
+      $this->renderApiError($request, 404, 'Morceau courant introuvable',
+        'Le parametre « current » ne porte pas un identifiant de morceau.', true);
+
+      return sfView::NONE;
+    }
+
     if (null === $courant || '' === $courant) {
       // Parametre declare obligatoire au contrat : son absence est une demande
       // mal formee, non une ressource absente.
@@ -533,6 +583,13 @@ class postActions extends sfActions
   public function executePrev(sfWebRequest $request)
   {
     $courant = $request->getParameter('current');
+
+    if (in_array('current', $this->rejectedParameters)) {
+      $this->renderApiError($request, 404, 'Morceau courant introuvable',
+        'Le parametre « current » ne porte pas un identifiant de morceau.', true);
+
+      return sfView::NONE;
+    }
 
     if (null === $courant || '' === $courant) {
       // Parametre declare obligatoire au contrat : son absence est une demande
@@ -580,7 +637,8 @@ class postActions extends sfActions
   public function executeOembed(sfWebRequest $request)
   {
     // Retrieve appropriate post from database
-    $post = Doctrine_Core::getTable('Post')->getOnlinePostBySlug(basename($request->getParameter('url')));
+    $slug = basename((string) $request->getParameter('url'));
+    $post = '' === $slug ? null : Doctrine_Core::getTable('Post')->getOnlinePostBySlug($slug);
 
     if (!$post) {
       // Dans un format machine, l'erreur revient dans ce format ; sinon on laisse
