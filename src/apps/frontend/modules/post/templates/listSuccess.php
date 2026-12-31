@@ -14,6 +14,9 @@
   <a href="<?php echo url_for(sprintf('@post_list?c=%s&q=%s&format=%s', $sf_request->getParameter('c'), $sf_request->getParameter('q'), $name)) ?>" title="<?php echo $format['contentType'] ?> <?php if ($format['about']): ?> (<?php echo $format['about'] ?>) <?php endif ?>"><?php echo $name ?></a> 
   <?php endif ?>
 <?php endforeach; ?>
+  <?php if ($sf_request->getParameter('c') && !$sf_request->getParameter('q')): ?>
+  <a href="<?php echo url_for('@post_feed?contributor='.urlencode($sf_request->getParameter('c'))) ?>" title="S'abonner aux morceaux de ce contributeur (application/rss+xml)">rss</a>
+  <?php endif ?>
 </p>
 <br />
 <br />
@@ -28,6 +31,9 @@
           <a href="<?php echo url_for(sprintf('@post_list?c=%s&q=%s&format=%s', $sf_request->getParameter('c'), $sf_request->getParameter('q'), $name)) ?>" title="<?php echo $format['contentType'] ?> <?php if ($format['about']): ?> (<?php echo $format['about'] ?>) <?php endif ?>"><?php echo $name ?></a> 
   <?php endif ?>
 <?php endforeach; ?>
+  <?php if ($sf_request->getParameter('c') && !$sf_request->getParameter('q')): ?>
+          <a href="<?php echo url_for('@post_feed?contributor='.urlencode($sf_request->getParameter('c'))) ?>" title="S'abonner aux morceaux de ce contributeur (application/rss+xml)">rss</a>
+  <?php endif ?>
         </p>
         <div class="grid-50">
             <ul>

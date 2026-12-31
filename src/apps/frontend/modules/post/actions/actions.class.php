@@ -409,7 +409,26 @@ class postActions extends sfActions
     $feedImage->setLink($feedLink);
     $feed->setImage($feedImage);
 
-    $posts = Doctrine_Core::getTable('Post')->getOnlinePosts($request->getParameter('contributor'), $request->getParameter('count', 50));
+    $contributor = $request->getParameter('contributor');
+    $posts = Doctrine_Core::getTable('Post')->getOnlinePosts($contributor, $request->getParameter('count', 50));
+
+    // Le flux d'un contributeur s'annonce comme tel : sous le titre du site, deux
+    // abonnements seraient impossibles à distinguer dans un lecteur.
+    if (is_string($contributor) && '' !== $contributor)
+    {
+      // Nom d'affichage si on a un morceau pour le lire, sinon le nom demandé
+      // (même repli que listSuccess.xspf.php).
+      $contributorName = count($posts) ? $posts[0]->getContributorDisplayName() : $contributor;
+
+      // sfFeed2Plugin écrit le titre et la description tels quels dans le XML, et le
+      // nom peut venir de la requête.
+      $contributorName = htmlspecialchars($contributorName, ENT_QUOTES | ENT_XML1 | ENT_SUBSTITUTE | ENT_DISALLOWED, 'UTF-8');
+
+      $feed->setTitle(sprintf('La playlist de %s | %s', $contributorName, sfConfig::get('app_title')));
+      $feed->setDescription(sprintf('Les morceaux postés par %s sur %s.', $contributorName, sfConfig::get('app_title')));
+      $feed->setLink('@post_list?c='.urlencode($contributor));
+    }
+
     foreach ($posts as $post)
     {
       $strf = strptime($post->publish_on, '%Y-%m-%d %H:%M:%S');
