@@ -6,7 +6,7 @@
 
 require_once dirname(__FILE__).'/../../bootstrap/action.php';
 
-$t = new lime_test(43);
+$t = new lime_test(45);
 
 sfConfig::set('app_title', 'Musique Approximative');
 sfConfig::set('app_theme', 'musiqueapproximative');
@@ -145,6 +145,16 @@ foreach (array(
 $t->diag('postComponents::executeContributors()');
 
 require_once sfConfig::get('sf_app_module_dir').'/post/actions/components.class.php';
+
+// dave n'a jamais posté ; erin n'a qu'un morceau hors ligne.
+$connection = Doctrine_Manager::getInstance()->getCurrentConnection();
+$connection->exec("INSERT INTO sf_guard_user (id, username, algorithm, salt, password, is_active, is_super_admin, created_at, updated_at) VALUES
+  (4, 'dave', 'sha1', 'sel', 'motdepasse', 1, 0, '2024-01-01 00:00:00', '2024-01-01 00:00:00'),
+  (5, 'erin', 'sha1', 'sel', 'motdepasse', 1, 0, '2024-01-01 00:00:00', '2024-01-01 00:00:00')");
+$connection->exec("INSERT INTO user_profile (id, user_id, display_name, email) VALUES (4, 4, 'Dave', 'dave@example.net'), (5, 5, 'Erin', 'erin@example.net')");
+$connection->exec("INSERT INTO post (id, track_title, track_author, track_filename, track_md5, publish_on, is_online, contributor_id, slug, created_at, updated_at) VALUES
+  (50, 'Brouillon', 'Erin', 'brouillon.mp3', 'iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii', '2024-06-01 12:00:00', 0, 5, 'erin-brouillon', '2024-06-01 12:00:00', '2024-06-01 12:00:00')");
+
 $component = new postComponents(sfContext::getInstance(), 'post', 'contributors');
 $component->executeContributors(prepare_request());
 
@@ -153,4 +163,14 @@ foreach ($component->contributors as $contributor)
 {
   $names[] = $contributor->username;
 }
-$t->is($names, array('alice', 'bob'), 'les contributeurs actifs qui ont un profil sont rendus par ordre alphabétique');
+$t->is($names, array('alice', 'bob'), 'seuls les contributeurs actifs qui ont un profil et un morceau en ligne sont rendus, par ordre alphabétique');
+
+$connection->exec('UPDATE post SET is_online = 0 WHERE contributor_id = 2');
+sfContext::getInstance()->getConfiguration()->loadHelpers(array('Tag', 'Url'));
+$component->executeContributors(prepare_request());
+$contributors = $component->contributors;
+ob_start();
+include sfConfig::get('sf_app_module_dir').'/post/templates/_contributors.php';
+$html = ob_get_clean();
+$t->like($html, '#Les 1 mélomanes#', 'le titre compte les seuls contributeurs rendus');
+$t->is(substr_count($html, '<li>'), 1, 'une liste d\'un seul nom s\'affiche sans erreur');

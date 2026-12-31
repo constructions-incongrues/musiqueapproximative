@@ -7,7 +7,7 @@
     	<?php echo link_to($contributor->getDisplayName(), '@homepage?c='.$contributor->username, array('title' => 'Écouter la playlist de ' . $contributor->getDisplayName())) ?>
     </li>
 <?php $i++; ?>
-<?php if ($i % round(count($contributors) / 4) == 0): ?>
+<?php if ($i % max(1, round(count($contributors) / 4)) == 0): ?>
 	</ul>
 	<ul>
 <?php endif; ?>

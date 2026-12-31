@@ -8,9 +8,11 @@ class postComponents extends sfComponents
     // TODO : this is crappy performance-wise
     $contributors = Doctrine_Core::getTable('sfGuardUser')
     	->createQuery('u')
-    	->innerJoin('u.UserProfile p')
+    	->innerJoin('u.UserProfile up')
     	->where('u.is_active = 1')
-    	->orderBy('p.display_name')
+    	// Sans morceau visible, le lien vers la playlist mènerait à une page 404.
+    	->andWhere('u.id IN (SELECT p.contributor_id FROM Post p WHERE '.PostTable::WHERE_ONLINE.')')
+    	->orderBy('up.display_name')
     	->execute();
 
     // Pass data to view
