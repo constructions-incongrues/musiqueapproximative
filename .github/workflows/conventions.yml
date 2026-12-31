@@ -46,14 +46,17 @@ jobs:
           outils: npm:@trunkio/launcher trufflehog vale zizmor
 
       - name: ontrack check
-        # Deux décisions attendent leur travail : Starlight (#269) et la documentation
-        # d'architecture (#270). Leur échec est affiché sans bloquer ; tout autre bloque.
+        # Une décision attend son travail : Starlight (#269).
+        # Son échec est affiché sans bloquer ; tout autre bloque.
         # Retirer chaque ligne d'ATTENDUS avec le travail qui la concerne.
+        #
+        # Dans la file de fusion, GitHub nomme lui-même la branche : la règle de nommage de
+        # l'ADR-0009, déjà contrôlée sur la pull request, y échoue toujours.
         env:
           GH_TOKEN: ${{ github.token }}
           ATTENDUS: |
             ontrack-engineering/ADR-0008-documentation
-            ontrack-engineering/ADR-0010-architecture-documentation
+            ${{ github.event_name == 'merge_group' && 'ontrack-engineering/ADR-0009-branching' || '' }}
         run: |
           rapport="$RUNNER_TEMP/ontrack.json"
           mise run --quiet ontrack --json > "$rapport" || true
