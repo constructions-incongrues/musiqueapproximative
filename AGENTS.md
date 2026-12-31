@@ -134,6 +134,9 @@ branch but does not serve them (the web root is `src/web/`).
 
 - An ADR listed under "Not yet decided" is a proposal, **not a rule**: what this file
   and `CONTRIBUTING.adoc` say prevails until the maintainer rules on it.
+- The repository versions no third-party skill. The OpenSpec skills (`.agents/skills/`,
+  linked from `.claude/skills/`) are generated: never hand-edit them, run
+  `mise run openspec` after a bump of `@fission-ai/openspec`.
 - Never hand-edit the ontrack block at the end of this file: run
   `npx -p @trivoallan/ontrack ontrack apply` (Node 22.18 or later, after `npm ci`).
 

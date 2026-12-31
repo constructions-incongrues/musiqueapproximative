@@ -56,6 +56,10 @@ run = "npx --no-install ontrack-engineering-glossary docs/glossary.md"
 description = "Relit avec Vale les textes Markdown que .vale.ini désigne"
 run = "vale --no-wrap docs openspec/changes openspec/specs"
 
+[tasks.openspec]
+description = "Régénère les compétences OpenSpec, après une nouvelle version dans package.json"
+run = "npx --no-install openspec update --force"
+
 [tasks.build]
 description = "Construit l'image Docker de développement ; la production n'a rien à construire"
 run = "make build PROFILE=musiqueapproximative.localhost"
