@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.14.1](https://github.com/constructions-incongrues/musiqueapproximative/compare/v1.14.0...v1.14.1) (2026-12-31)
+
+
+### Corrections de bugs
+
+* **release:** joint la liste des composants avant de publier la version ([#282](https://github.com/constructions-incongrues/musiqueapproximative/issues/282)) ([f2693b8](https://github.com/constructions-incongrues/musiqueapproximative/commit/f2693b89acecdbec1c33e2e1acedc1c7958aa8fa))
+
 ## [1.14.0](https://github.com/constructions-incongrues/musiqueapproximative/compare/v1.13.0...v1.14.0) (2026-12-31)
 
 
