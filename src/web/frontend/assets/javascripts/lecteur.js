@@ -176,6 +176,15 @@
     $(".jp-seek-bar", player).style.width = "100%";
     $(".jp-play-bar", player).style.width = played * 100 + "%";
 
+    const progress = $(".jp-progress", player);
+
+    progress.setAttribute("aria-valuemax", Math.floor(audio.duration) || 0);
+    progress.setAttribute("aria-valuenow", Math.floor(audio.currentTime));
+    progress.setAttribute(
+      "aria-valuetext",
+      `${clock(audio.currentTime)} sur ${clock(audio.duration)}`,
+    );
+
     const volume = $(".jp-volume-bar", player);
     const pitch = $(".jp-pitch-bar", player);
 
@@ -572,6 +581,42 @@
     document.addEventListener("pointerup", stop);
     document.addEventListener("pointercancel", stop);
     move(event);
+  });
+
+  /** La même barre au clavier : cinq secondes, trente secondes, début, fin. */
+  const seekKeys = {
+    ArrowRight: (time) => time + 5,
+    ArrowUp: (time) => time + 5,
+    ArrowLeft: (time) => time - 5,
+    ArrowDown: (time) => time - 5,
+    PageUp: (time) => time + 30,
+    PageDown: (time) => time - 30,
+    Home: () => 0,
+    End: () => audio.duration,
+  };
+
+  document.addEventListener("keydown", (event) => {
+    const seek = seekKeys[event.key];
+
+    if (
+      !seek ||
+      !event.target.closest(".jp-progress") ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+
+    if (audio.duration) {
+      audio.currentTime = Math.min(
+        audio.duration,
+        Math.max(0, seek(audio.currentTime)),
+      );
+      render();
+    }
   });
 
   /** Volume et vitesse : le navigateur gère la souris, le doigt et le clavier. */

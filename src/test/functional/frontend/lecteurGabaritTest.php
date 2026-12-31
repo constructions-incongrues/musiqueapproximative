@@ -13,7 +13,7 @@
 include dirname(__FILE__).'/../../bootstrap/functional.php';
 require_once dirname(__FILE__).'/../../bootstrap/database.php';
 
-$browser = new sfTestFunctional(new sfBrowser(), new lime_test(23));
+$browser = new sfTestFunctional(new sfBrowser(), new lime_test(24));
 $t = $browser->test();
 
 subsonic_load_fixtures();
@@ -40,6 +40,7 @@ $t->ok(strpos($morceau, 'shared/desastres.js') < strpos($morceau, 'javascripts/l
 
 $t->like($morceau, '#<input type="range" class="jp-volume-bar" aria-label="Volume"#', 'le volume est un curseur, nomme sans libelle visible');
 $t->like($morceau, '#<input type="range" class="jp-pitch-bar" aria-label="Vitesse"#', 'la vitesse aussi');
+$t->like($morceau, '#class="jp-progress" role="slider" tabindex="0" aria-label="#', 'la barre de progression s atteint au clavier');
 $t->like($morceau, '#aria-pressed="false" id="random"#', 'le mode aleatoire annonce son etat');
 $t->like($morceau, '#lecteur\.js\?v=[^"]*-\d+"#', 'l adresse du lecteur change avec le fichier');
 
