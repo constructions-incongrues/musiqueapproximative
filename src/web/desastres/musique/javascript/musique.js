@@ -189,7 +189,6 @@ console.log("[desastres/musique] Loaded");
         var l, d, p = n, h = e, g = e + 0.1, m = b, v = M, y = 0;
         0 < (l = k((d = h + (g - h) / 2), m, v) - p) ? (g = d) : (h = d),
           1e-7 < Math.abs(l) && ++y < 10;
-
       );
       return d;
     }
@@ -471,7 +470,6 @@ console.log("[desastres/musique] Loaded");
           r = /(\w+)\(([^)]*)\)/g,
           a = new Map();
         (e = r.exec(t));
-
       )
         a.set(e[1], e[2]);
       return a;
@@ -1194,9 +1192,11 @@ console.log("[desastres/musique] Loaded");
   );
 });
 
-document.addEventListener("DOMContentLoaded", () => {
-  console.log("[desastres/musique] DOMContentLoaded");
+Desastres.register("musique", function (scene) {
   const contentDiv = document.querySelector(".content");
+  if (!contentDiv) {
+    return;
+  }
 
   if (contentDiv) {
     console.log("[desastres/musique] Creating musical staff lines");
@@ -1220,7 +1220,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       rangee.appendChild(tempo);
-      contentDiv.appendChild(rangee);
+      scene.append(contentDiv, rangee);
     }
   }
 
@@ -1301,7 +1301,7 @@ document.addEventListener("DOMContentLoaded", () => {
     stage.style.pointerEvents = "none";
     stage.style.margin = "0 auto";
     stage.style.pointerEvents = "none";
-    contentDiv.appendChild(stage);
+    scene.append(contentDiv, stage);
   } else {
     stage.innerHTML = "";
   }
@@ -1380,6 +1380,10 @@ document.addEventListener("DOMContentLoaded", () => {
       loop: true,
     });
   });
+
+  scene.onStop(() =>
+    window.musiqueAnimeInstances.forEach((animation) => animation.pause()),
+  );
 
   console.log("[desastres/musique] Animations started");
 });

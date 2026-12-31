@@ -8,9 +8,8 @@
  * Dépendances :
  * - GSAP 3.x (/frontend/assets/javascripts/gsap/gsap-3.13.0.min.js)
  * - SplitText plugin (/frontend/assets/javascripts/gsap/SplitText-3.13.0.min.js)
- * - DesastreAudio helper (/desastres/shared/desastre-audio.js)
  *
- * Configuration via window.DesastreOptions.splitouine :
+ * Configuration via les options de la recette (`scene.options`) :
  * {
  *   split: {
  *     selector: string,           // Sélecteur CSS des éléments à animer
@@ -23,13 +22,13 @@
  * }
  */
 
-document.addEventListener("DOMContentLoaded", (event) => {
+Desastres.register("splitouine", function (scene) {
   // Attendre que l'élément audio soit prêt pour synchroniser l'animation
-  window.DesastreAudio.onReady(function (audio) {
+  scene.whenDurationKnown(function (audioDuration) {
     console.log("[desastres/splitouine] Loaded");
 
     // Vérifier que les options sont présentes
-    if (!window.DesastreOptions || !window.DesastreOptions.splitouine) {
+    if (!scene.options.split) {
       console.error(
         "[desastres/splitouine] ERROR: Options not found in window.DesastreOptions.splitouine",
       );
@@ -46,9 +45,10 @@ document.addEventListener("DOMContentLoaded", (event) => {
     // Découper le texte selon la configuration
     // Crée des éléments <div> pour chaque caractère/mot/ligne
     let split = SplitText.create(
-      window.DesastreOptions.splitouine.split.selector,
-      window.DesastreOptions.splitouine.split.configuration,
+      scene.options.split.selector,
+      scene.options.split.configuration,
     );
+    scene.onStop(() => split.revert());
     console.log("[desastres/splitouine] Text split complete:", {
       chars: split.chars?.length || 0,
       words: split.words?.length || 0,
@@ -56,24 +56,24 @@ document.addEventListener("DOMContentLoaded", (event) => {
     });
 
     // Si aucune durée n'est spécifiée, synchroniser avec la durée de l'audio
-    if (!window.DesastreOptions.splitouine.tween.configuration.duration) {
-      window.DesastreOptions.splitouine.tween.configuration.duration =
-        audio.duration;
+    if (!scene.options.tween.configuration.duration) {
+      scene.options.tween.configuration.duration = audioDuration;
       console.log(
         "[desastres/splitouine] Auto-matched duration to audio:",
-        audio.duration + "s",
+        audioDuration + "s",
       );
     }
 
     // Créer l'animation GSAP depuis l'état initial vers l'état final
     // Le type (chars/words/lines) détermine quels éléments sont animés
     let tween = gsap.from(
-      split[window.DesastreOptions.splitouine.tween.type],
-      window.DesastreOptions.splitouine.tween.configuration,
+      split[scene.options.tween.type],
+      scene.options.tween.configuration,
     );
+    scene.onStop(() => tween.kill());
     console.log(
       "[desastres/splitouine] Animation started on:",
-      window.DesastreOptions.splitouine.tween.type,
+      scene.options.tween.type,
     );
   });
 });

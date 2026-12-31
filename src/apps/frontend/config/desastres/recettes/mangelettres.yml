@@ -7,7 +7,6 @@ recettes:
     enabled: true
     desastre: mangelettres
     scripts:
-      - /desastres/shared/desastre-audio.js
       - /frontend/assets/javascripts/gsap/gsap-3.13.0.min.js
       - /frontend/assets/javascripts/gsap/SplitText-3.13.0.min.js
     options:
@@ -21,7 +20,6 @@ recettes:
     enabled: true
     desastre: mangelettres
     scripts:
-      - /desastres/shared/desastre-audio.js
       - /frontend/assets/javascripts/gsap/gsap-3.13.0.min.js
       - /frontend/assets/javascripts/gsap/SplitText-3.13.0.min.js
     options:

@@ -46,7 +46,7 @@
             "examples": [
               "/frontend/assets/javascripts/animejs/anime-3.2.2.min.js",
               "/frontend/assets/javascripts/gsap/gsap-3.13.0.min.js",
-              "/desastres/shared/desastre-audio.js"
+              "/frontend/assets/javascripts/gsap/gsap-3.13.0.min.js"
             ]
           }
         },

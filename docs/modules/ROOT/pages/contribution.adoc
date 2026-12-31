@@ -148,7 +148,7 @@ Le projet suit https://semver.org/[Semantic Versioning] :
 
 === JavaScript
 
-* jQuery pour la compatibilité
+* JavaScript du navigateur, sans bibliothèque : lecteur et navigation dans `src/web/frontend/assets/javascripts/lecteur.js`
 * Code commenté et lisible
 
 == Tests

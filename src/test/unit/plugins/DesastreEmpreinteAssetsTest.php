@@ -66,12 +66,12 @@ $t->is($js, array('/desastres/bidon/javascript/bidon.js?v='.($horodatage + 86400
 
 $reponse = rendre_reponse(array(
   'desastre' => 'bidon',
-  'scripts'  => array('/frontend/assets/javascripts/jquery.js'),
+  'scripts'  => array('/frontend/assets/javascripts/gsap/gsap-3.13.0.min.js'),
 ), $racine);
 $js = array_keys($reponse->getJavascripts());
 
-$attendu = '/frontend/assets/javascripts/jquery.js?v='
-  .filemtime(sfConfig::get('sf_web_dir').'/frontend/assets/javascripts/jquery.js');
+$attendu = '/frontend/assets/javascripts/gsap/gsap-3.13.0.min.js?v='
+  .filemtime(sfConfig::get('sf_web_dir').'/frontend/assets/javascripts/gsap/gsap-3.13.0.min.js');
 $t->ok(in_array($attendu, $js), 'un script: de recette porte la date de son fichier');
 
 // ------------------------------------------------------------------- cas degrades

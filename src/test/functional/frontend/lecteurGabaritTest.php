@@ -1,0 +1,51 @@
+<?php
+
+/**
+ * Ce que le lecteur attend du gabarit.
+ *
+ * `lecteur.js` remplace `#page` et garde l'element audio, qui doit donc vivre dehors. Rien
+ * en PHP ne l'execute : ce fichier verifie les points d'accroche, dont l'absence couperait
+ * la musique sans qu'aucune page ne tombe en erreur.
+ *
+ * @see openspec/specs/ecoute-continue/spec.md
+ */
+
+include dirname(__FILE__).'/../../bootstrap/functional.php';
+require_once dirname(__FILE__).'/../../bootstrap/database.php';
+
+$browser = new sfTestFunctional(new sfBrowser(), new lime_test(14));
+$t = $browser->test();
+
+subsonic_load_fixtures();
+
+$corps = function ($adresse) use ($browser) {
+  $browser->get($adresse);
+
+  return $browser->getResponse()->getContent();
+};
+
+$t->diag('Page de morceau');
+$morceau = $corps('/post/sigur-ros-rock-roll');
+
+$t->like($morceau, '#<div id="page"[^>]*>.*<section class="content".*<audio id="lecteur-audio"#s', 'l element audio suit la zone remplacee');
+$zone = substr($morceau, strpos($morceau, '<div id="page"'), strpos($morceau, '<section class="contributors"') - strpos($morceau, '<div id="page"'));
+$t->unlike($zone, '#<audio#', 'et ne s y trouve pas');
+$t->like($morceau, '#data-track-url="[^"]*/tracks/un%20titre\.mp3"#', 'la piste est annoncee');
+$t->like($morceau, '#data-track-label="[^"]*Rock &amp; Roll"#', 'le libelle est echappe une seule fois');
+$t->like($morceau, '#data-nav="prev"#', 'le lien precedent est nomme');
+$t->like($morceau, '#<div id="formats">#', 'les liens de format sont remplacables');
+$t->like($morceau, '#<p id="ecoute-en-cours" hidden>#', 'le bandeau est cache au depart');
+$t->unlike($morceau, '#jquery|jplayer\.min#i', 'ni jQuery ni jPlayer');
+$t->ok(strpos($morceau, 'shared/desastres.js') < strpos($morceau, 'javascripts/lecteur.js'), 'les desastres sont charges avant le lecteur');
+
+$t->diag('Liste');
+$liste = $corps('/posts');
+$t->like($liste, '#<div id="page".*<audio id="lecteur-audio"#s', 'la liste porte les memes accroches');
+$t->unlike($liste, '#data-track-url#', 'et n annonce aucune piste');
+
+$t->diag('Les parametres de l adresse ne deviennent pas du script');
+$hostile = $corps('/post/sigur-ros-rock-roll?random=1;alert(1)&play=1;alert(2)&c=%22%3E%3Cb%3E');
+$t->like($hostile, '#data-autoplay="1"\s+data-random="1"\s+data-contributor="&quot;&gt;&lt;b&gt;"#', 'nombres convertis, texte echappe');
+$scripts = implode('', preg_match_all('#<script[^>]*>(.*?)</script>#s', $hostile, $m) ? $m[1] : array());
+$t->unlike($scripts, '#alert\(#', 'aucun parametre dans un script');
+$t->unlike($hostile, '#window\.random#', 'les variables globales ont disparu');

@@ -133,21 +133,11 @@ processeur y serait évalué sur le fil principal, où `AudioWorkletProcessor` n
 il échouerait. Il vit donc sous `worklet/`, que le gestionnaire ne scanne pas, et le script
 principal le charge lui-même par `audioWorklet.addModule()`.
 
-== Ce désastre ne dépend d'aucun autre script
+== Le branchement survit à la page
 
-Il cherche lui-même l'élément audio de jPlayer, et n'utilise pas `desastre-audio.js`.
+L'élément audio est le même sur toutes les pages, et `createMediaElementSource()` ne s'appelle qu'une fois par élément, sans retour possible. Le contexte audio et la source sont donc gardés sur l'élément (`audio.bandeUsee`). Quand le visiteur quitte la page, seul le nœud d'usure est retiré, et la source rejoint la sortie en direct : sans cela, le morceau suivant serait muet.
 
-C'est une correction. La première livraison passait par le `onReady` de ce partagé, qui
-n'appelle qu'après le chargement des *métadonnées* du morceau — or
-`createMediaElementSource()` n'a besoin que de l'élément. Attendre le média rendait le
-désastre dépendant du réseau : fichier lent, absent ou en erreur, il ne s'appliquait jamais.
-
-Cette dépendance était en outre *non déclarée*. En développement, `mangelettres` se
-déclenchait sur la même page et chargeait le partagé, si bien que ce désastre en profitait
-sans l'avoir demandé. Forcé seul en production, il rendait « DesastreAudio absent » et ne
-faisait rien.
-
-Chercher l'élément soi-même supprime les deux problèmes d'un coup.
+Le désastre se branche dès l'arrivée sur la page, sans attendre les *métadonnées* du morceau. Attendre le média le rendrait dépendant du réseau : fichier lent, absent ou en erreur, il ne s'appliquerait jamais.
 
 == Diagnostiquer
 

@@ -1,188 +1,63 @@
-= Shared Resources for Desastres
+= Ressources partagées des désastres
 
-Ce dossier contient des ressources partagées utilisables par tous les désastres.
+== desastres.js
 
-== desastre-audio.js
+Le cycle de vie des désastres. Le gabarit du site le charge sur toutes les pages : une recette n'a pas à le déclarer dans ses `scripts:`.
 
-Script qui expose les informations audio globalement via `window.DesastreAudio`.
+On passe d'un morceau à l'autre sans recharger le document, pour que la musique ne se coupe pas. Un désastre ne reçoit donc plus de `DOMContentLoaded` à chaque page, et rien ne l'arrête à sa place. Il se déclare une fois, puis il est joué sur chaque page qui le porte, et défait quand le visiteur la quitte.
 
-=== Utilisation
+=== Déclarer une recette
 
-==== 1. Inclure le script dans votre recette
-
-Ajoutez le script dans la section `scripts` de votre recette YAML *avant* votre script de désastre :
-
-[,yaml]
-----
-recettes:
-  mon_desastre:
-    enabled: true
-    desastre: mon_desastre
-    scripts:
-      - /desastres/shared/desastre-audio.js  # Charger en premier
-      - /frontend/assets/javascripts/gsap/gsap-3.13.0.min.js
-      # ... autres scripts
-----
-
-==== 2. Accéder à la durée audio
-
-===== Méthode 1 : Callback (recommandé)
-
-Utilisez `window.DesastreAudio.onReady()` pour être notifié quand les métadonnées audio sont chargées :
+Le nom est celui du dossier sous `src/web/desastres/`.
 
 [,javascript]
 ----
-document.addEventListener("DOMContentLoaded", () => {
-    console.log('[mon-desastre] Loaded');
+Desastres.register("fade-out", function (scene) {
+  scene.whenDurationKnown(function (duration) {
+    const fondu = gsap.to(".content", { opacity: 0, duration: duration });
 
-    // Attendre que l'audio soit prêt
-    window.DesastreAudio.onReady(function(audio) {
-        console.log('[mon-desastre] Audio duration:', audio.duration + 's');
-
-        // Utiliser la durée pour une animation
-        gsap.to('.element', {
-            opacity: 0,
-            duration: audio.duration, // Durée = durée du morceau
-            ease: 'power2.inOut'
-        });
-    });
+    scene.onStop(() => fondu.kill());
+  });
 });
 ----
 
-===== Méthode 2 : Accès direct (pour les cas simples)
+=== La scène
 
-Si votre code s'exécute après le chargement de l'audio :
-
-[,javascript]
-----
-document.addEventListener("DOMContentLoaded", () => {
-    // Vérifier si l'audio est prêt
-    if (window.DesastreAudio && window.DesastreAudio.isReady) {
-        var duration = window.DesastreAudio.duration;
-        console.log('Duration:', duration);
-    }
-});
-----
-
-=== API
-
-==== `window.DesastreAudio`
-
-Objet global contenant les informations audio.
-
-*Propriétés* :
-
+[cols="1,2"]
 |===
-| Propriété | Type | Description
+|Membre |Rôle
 
-| `duration`
-| `number` ou `null`
-| Durée du morceau en secondes
+|`scene.options`
+|Les options de la recette, copiées : les modifier ne touche pas la page suivante
 
-| `element`
-| `HTMLAudioElement` ou `null`
-| Élément audio HTML5
+|`scene.audio`
+|L'élément `<audio>` du site, le même sur toutes les pages
 
-| `isReady`
-| `boolean`
-| `true` si les métadonnées audio sont chargées
+|`scene.stopped`
+|`true` quand le visiteur a quitté la page. À vérifier après une attente (`await`, promesse)
+
+|`scene.onStop(fn)`
+|Exécute `fn` à la fin de la page
+
+|`scene.on(cible, type, fn, options)`
+|`addEventListener`, retiré à la fin de la page
+
+|`scene.after(ms, fn)`
+|`setTimeout`, annulé à la fin de la page
+
+|`scene.append(parent, element)`
+|Ajoute un élément, retiré à la fin de la page
+
+|`scene.whenDurationKnown(fn)`
+|Appelle `fn(duree)` dès que la durée du morceau, en secondes, est connue
 |===
 
-*Méthodes* :
+=== Ce qu'il faut défaire soi-même
 
-===== `onReady(callback)`
+Une animation GSAP ou anime.js sans fin, un son lancé par la recette, une propriété posée sur `document.documentElement` : tout ce qui ne passe pas par `scene` demande un `scene.onStop()`.
 
-Enregistre une fonction de rappel qui sera appelée quand l'audio est prêt.
+Une erreur dans une recette est écrite dans la console et n'arrête ni le morceau ni les autres désastres.
 
-* *callback* `Function(DesastreAudio)` : Fonction appelée avec l'objet `DesastreAudio` en paramètre
-* Si l'audio est déjà prêt, le callback est appelé immédiatement
-* Sinon, il est mis en file d'attente et appelé dès que les métadonnées sont chargées
+=== Diagnostiquer
 
-*Exemple* :
-
-[,javascript]
-----
-window.DesastreAudio.onReady(function(audio) {
-    console.log('Audio ready!');
-    console.log('Duration:', audio.duration + 's');
-    console.log('Element:', audio.element);
-});
-----
-
-=== Fonctionnement
-
-. Le script recherche automatiquement un élément audio dans la page :
- ** D'abord dans `.jp-jplayer` (jPlayer)
- ** Puis dans n'importe quel `<audio>` si jPlayer n'est pas trouvé
-. Il écoute les événements `loadedmetadata` et `durationchange` pour détecter quand la durée est disponible
-. Dès que la durée est connue :
- ** `window.DesastreAudio.duration` est défini
- ** `window.DesastreAudio.isReady` passe à `true`
- ** Tous les callbacks enregistrés avec `onReady()` sont appelés
-. Si l'audio n'est pas trouvé immédiatement, le script réessaye après 500ms (utile si l'élément est créé dynamiquement par jPlayer)
-
-=== Logs de débogage
-
-Le script affiche des logs dans la console :
-
-----
-[desastres/shared/audio] Initializing audio helper
-[desastres/shared/audio] Found jPlayer audio element
-[desastres/shared/audio] Audio ready, duration: 234.5s
-----
-
-=== Exemple complet
-
-Voici un exemple de désastre qui synchronise son animation avec la durée du morceau :
-
-*desastres.yml* :
-
-[,yaml]
-----
-recettes:
-  fade_out_sync:
-    enabled: true
-    desastre: fade_out
-    scripts:
-      - /desastres/shared/desastre-audio.js
-      - /frontend/assets/javascripts/gsap/gsap-3.13.0.min.js
-----
-
-*fade_out.js* :
-
-[,javascript]
-----
-console.log('[desastres/fade_out] Loaded');
-
-document.addEventListener("DOMContentLoaded", () => {
-    window.DesastreAudio.onReady(function(audio) {
-        console.log('[desastres/fade_out] Syncing with audio duration:', audio.duration + 's');
-
-        // Faire disparaître la page progressivement pendant toute la durée du morceau
-        gsap.to('body', {
-            opacity: 0,
-            duration: audio.duration,
-            ease: 'linear'
-        });
-
-        // Écouter la fin de la lecture
-        audio.element.addEventListener('ended', function() {
-            console.log('[desastres/fade_out] Track ended');
-        });
-    });
-});
-----
-
-=== Compatibilité
-
-* Fonctionne avec jPlayer et les éléments HTML5 `<audio>` natifs
-* Compatible tous navigateurs modernes
-* Gère les cas où l'audio est créé dynamiquement
-* Supporte plusieurs callbacks simultanés
-
-=== Notes
-
-* Le script est autonome, pas de dépendances
-* Peut être utilisé par plusieurs désastres en même temps
-* Les callbacks sont exécutés dans l'ordre d'enregistrement
-* En cas d'erreur dans un callback, les autres callbacks continuent de s'exécuter
+`Desastres.active()` rend, dans la console, les noms des désastres en cours.
