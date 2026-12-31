@@ -11,6 +11,8 @@ section .content {
   height: 200px;
   background: black;
   z-index: 2000;
+  /* le disque passe sur le lecteur : il cache, mais ne bloque pas */
+  pointer-events: none;
   right: 10%;
   border-radius: 100%;
   filter: blur(20px);
@@ -45,6 +47,9 @@ section .content {
 .grid-90,
 .grid-100,
 .content,
+.content > .wrapper,
+.content-text h1,
+.content-text h2,
 article p,
 article p a:hover,
 .author a {
@@ -53,6 +58,7 @@ article p a:hover,
 
 .content-text h1,
 .descriptif p,
+.jp-reglage,
 .jp-duration,
 .jp-current-time {
   color: white !important;
@@ -60,6 +66,10 @@ article p a:hover,
 
 .content-text h2 {
   color: rgb(157, 157, 157) !important;
+}
+
+.jp-reglage input {
+  filter: invert(1);
 }
 
 .jp-controls li:first-child a {

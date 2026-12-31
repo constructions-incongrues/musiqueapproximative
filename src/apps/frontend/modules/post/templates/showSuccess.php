@@ -286,7 +286,7 @@
       <div id="skin-wrapper">
         <div id="jp_container_1" class="jp-audio">
           <div class="jp-gui jp-interface">
-            <div class="jp-progress">
+            <div class="jp-progress" role="slider" tabindex="0" aria-label="Position dans le morceau" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="00:00">
               <div class="jp-seek-bar">
                 <div class="jp-play-bar"></div>
               </div>
