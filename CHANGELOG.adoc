@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.14.3](https://github.com/constructions-incongrues/musiqueapproximative/compare/v1.14.2...v1.14.3) (2026-12-31)
+
+
+### Corrections de bugs
+
+* **site:** retirer de la liste les mélomanes sans morceau ([#307](https://github.com/constructions-incongrues/musiqueapproximative/issues/307)) ([ea7f5e0](https://github.com/constructions-incongrues/musiqueapproximative/commit/ea7f5e0018994b636bdf29ce040f4c1dd098e53d))
+* **site:** retirer le nom du site du bandeau ([#305](https://github.com/constructions-incongrues/musiqueapproximative/issues/305)) ([92b600f](https://github.com/constructions-incongrues/musiqueapproximative/commit/92b600fe1910343db0551f3db89fab14073488b2))
+
 ## [1.14.2](https://github.com/constructions-incongrues/musiqueapproximative/compare/v1.14.1...v1.14.2) (2026-12-31)
 
 
