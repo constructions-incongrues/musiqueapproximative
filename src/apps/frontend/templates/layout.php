@@ -66,8 +66,8 @@
 <body>
   <script type="text/javascript">
     window.script_name = '<?php echo $sf_request->getScriptName() ?>';
-    window.autoplay = <?php echo $sf_request->getParameter('play', sfConfig::get('app_autoplay', 0)) ?>;
-    window.random = <?php echo $sf_request->getParameter('random', 0) ?>;
+    window.autoplay = <?php echo (int) $sf_request->getParameter('play', sfConfig::get('app_autoplay', 0)) ?>;
+    window.random = <?php echo (int) $sf_request->getParameter('random', 0) ?>;
     <?php if ($sf_request->getParameter('c')): ?>
       window.c = '<?php echo $sf_request->getParameter('c') ?>';
     <?php endif; ?>
