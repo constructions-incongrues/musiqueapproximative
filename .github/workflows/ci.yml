@@ -5,19 +5,25 @@ on:
     tags: [v*]
   pull_request:
     branches: [main]
-  # `Validation du code` et `Build et Push Docker` sont deux des trois contextes
-  # exigés par le ruleset `main`. La file de fusion les attend sur la branche
-  # `gh-readonly-queue/…` ; sans ce déclencheur elle patiente en vain.
+  # `Validation du code` est exigé par le ruleset `main` (seul contexte exigé au
+  # 2026-12-31). La file de fusion l'attend sur la branche `gh-readonly-queue/…` ;
+  # sans ce déclencheur elle patiente en vain.
   merge_group:
 
 permissions:
   contents: read
-  packages: write
+
+# Une nouvelle poussée sur une pull request rend l'exécution précédente sans objet.
+# Hors pull request, rien n'est interrompu.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   validate:
     name: Validation du code
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     permissions:
       contents: read
@@ -159,6 +165,7 @@ jobs:
   docker-build:
     name: Build et Push Docker
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       packages: write
@@ -210,6 +217,7 @@ jobs:
   create-alias-tags:
     name: Créer alias de version
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     needs: docker-build
     if: startsWith(github.ref, 'refs/tags/')
     permissions:

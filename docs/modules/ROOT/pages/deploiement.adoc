@@ -214,6 +214,11 @@ ant configure build deploy -Dprofile=pastishosting
 
 == Vérifications post-déploiement
 
+`.github/workflows/site-en-ligne.yml` interroge la production après chaque poussée sur
+`main`, puis chaque matin : la page d'accueil, le flux RSS, l'API Subsonic et la connexion
+à la base. Il passe au rouge si l'une d'elles ne répond pas. Il ne sait pas dire *quelle*
+version est servie : un déploiement que Plesk n'aurait pas tiré le laisse vert.
+
 Après le déploiement, vérifier :
 
 1. **Application accessible** : Tester l'URL de production

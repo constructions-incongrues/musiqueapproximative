@@ -1,10 +1,10 @@
 name: Pull Request
 
-# `merge_group` est requis : `Trunk Check` est un contexte exigé par le ruleset
-# `main`, et la file de fusion l'attend sur la branche `gh-readonly-queue/…`.
-# Sans ce déclencheur, rien n'y tourne, la file patiente soixante minutes puis
-# éjecte la pull request — ce qui a fait passer la fusion automatique pour
-# inopérante pendant des mois.
+# `merge_group` : `Trunk Check` a été exigé par le ruleset `main`, et ne l'est plus
+# au 2026-12-31. Le déclencheur reste, pour qu'on puisse l'exiger à nouveau : sans
+# lui, rien ne tourne sur la branche `gh-readonly-queue/…`, la file patiente soixante
+# minutes puis éjecte la pull request — ce qui a fait passer la fusion automatique
+# pour inopérante pendant des mois.
 on: [pull_request, workflow_dispatch, merge_group]
 
 concurrency:
@@ -17,6 +17,7 @@ jobs:
   trunk_check:
     name: Trunk Check Runner
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       checks: write # For trunk to post annotations
 
