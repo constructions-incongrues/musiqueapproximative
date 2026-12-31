@@ -32,7 +32,7 @@ all:
   .settings:
     # Clé des formulaires (protection CSRF) : propre à chaque machine, hors du dépôt.
     # Voir ProjectConfiguration::cleFormulaires().
-    csrf_secret: '<?php echo ProjectConfiguration::cleFormulaires() ?>'
+    csrf_secret: <?php echo ProjectConfiguration::cleFormulaires()."\n" ?>
 
     # Output escaping settings
     escaping_strategy: true

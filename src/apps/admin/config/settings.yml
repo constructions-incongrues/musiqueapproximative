@@ -3,48 +3,54 @@
 
 prod:
   .settings:
-    no_script_name:         false
-    logging_enabled:        false
+    no_script_name: false
+    logging_enabled: false
 
 dev:
   .settings:
-    error_reporting:        <?php echo (E_ALL | E_STRICT)."\n" ?>
-    web_debug:              true
-    cache:                  false
-    no_script_name:         false
-    etag:                   false
+    error_reporting: <?php echo (E_ALL | E_STRICT)."\n" ?>
+    web_debug: true
+    cache: false
+    no_script_name: false
+    etag: false
 
 test:
   .settings:
-    error_reporting:        <?php echo ((E_ALL | E_STRICT) ^ E_NOTICE)."\n" ?>
-    cache:                  false
-    web_debug:              false
-    no_script_name:         false
-    etag:                   false
+    error_reporting: <?php echo ((E_ALL | E_STRICT) ^ E_NOTICE)."\n" ?>
+    cache: false
+    web_debug: false
+    no_script_name: false
+    etag: false
 
 all:
   .settings:
     # Clé des formulaires (protection CSRF) : propre à chaque machine, hors du dépôt.
     # Voir ProjectConfiguration::cleFormulaires().
-    csrf_secret:            '<?php echo ProjectConfiguration::cleFormulaires() ?>'
+    csrf_secret: <?php echo ProjectConfiguration::cleFormulaires()."\n" ?>
 
     # Output escaping settings
-    escaping_strategy:      true
-    escaping_method:        ESC_SPECIALCHARS
+    escaping_strategy: true
+    escaping_method: ESC_SPECIALCHARS
 
     # Enable the database manager
-    use_database:           true
+    use_database: true
 
     # Enable modules
-    enabled_modules:      [default, sfGuardUser, sfGuardGroup, sfGuardPermission, sfGuardAuth, sfAdminDash]
+    enabled_modules:
+      - default
+      - sfGuardUser
+      - sfGuardGroup
+      - sfGuardPermission
+      - sfGuardAuth
+      - sfAdminDash
 
     # Use sfGuard for authentication
-    login_module:           sfGuardAuth
-    login_action:           signin
+    login_module: sfGuardAuth
+    login_action: signin
 
-    secure_module:          sfGuardAuth
-    secure_action:          secure
-    
+    secure_module: sfGuardAuth
+    secure_action: secure
+
     # Vendors paths
     swiftmailer_dir: <?php echo __DIR__."/../../../../vendor/swiftmailer/swiftmailer/lib\n" ?>
     doctrine_dir: <?php echo __DIR__."/../../../../vendor/lexpress/doctrine1/lib\n" ?>
