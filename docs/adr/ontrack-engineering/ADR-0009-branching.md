@@ -5,24 +5,24 @@ title: Branching
 summary: >-
   Rule how branches are named and how they merge. Recommended: GitHub
   flow, squash merges, and the prefixes feat, fix and docs.
-status: proposed
+status: accepted
 revision: 2
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0009
 traits:
   branching:
-    model:
-    merge:
-    prefixes:
+    model: github-flow
+    merge: squash
+    prefixes: [feat, fix, docs, chore]
 ---
 
 # Branching
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -38,87 +38,42 @@ a branch is a separate convention, proposed by
 
 ## Decision
 
-**What ontrack-engineering recommends, and why.**
+**Ce que ce dépôt décide.**
 
-| Key | Recommended value | Reason |
+| Clé | Valeur | Constat |
 | --- | --- | --- |
-| `branching.model` | `github-flow` | it is what the rest of ontrack-engineering already assumes: **one change, one branch, one pull request, one review**. The other two models would mean rewriting that cycle |
-| `branching.merge` | `squash` | a change becomes **one** commit on the default branch, whose history then reads as the list of changes shipped |
-| `branching.prefixes` | `[feat, fix, docs]` | these are already commit types: nothing new to remember, and a branch name says what it carries |
+| `branching.model` | `github-flow` | en place : un changement, une branche, une pull request |
+| `branching.merge` | `squash` | en place : seule méthode que GitHub autorise ici |
+| `branching.prefixes` | `[feat, fix, docs, chore]` | 59 des 77 dernières branches de travail les suivent |
 
-**`squash` moves the message that matters, and it surprises once.** The
-commits of a squashed branch disappear from the history; what remains is
-the merge message. **That** message must carry the Conventional Commits
-type and any breaking-change marker, since it is the one versions are
-derived from. Tidy intermediate commits still help review, but they are not
-enough.
+**Écart avec la recommandation :** elle ne retient que `feat`, `fix` et `docs`. `chore`
+s'ajoute, parce que douze branches d'entretien le portaient déjà.
 
-**Branch prefixes are a subset, not a second list.** ontrack-engineering allows
-eleven commit types (see ADR-0006), listed here in full so you have nothing
-to look up: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`,
-`build`, `ci`, `chore`, `revert`. `branching.prefixes` keeps only those that
-usefully name a branch. If you add one, **take it from the eleven**:
-inventing a twelfth prefix here would create a standard that competes with
-the commit one.
+**Règles.**
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root, and it reads the keys you ruled:
-
-- it checks the name of the branch being worked on. It takes the first it
-  finds: `--branch <name>` appended to the line, `GITHUB_HEAD_REF`, GitLab
-  CI's `CI_MERGE_REQUEST_SOURCE_BRANCH_NAME`, `CI_COMMIT_BRANCH`, else the
-  current branch. `GITHUB_HEAD_REF` is set on a pull request in GitHub
-  Actions, whose checkout has no branch.
-  The name must be `<prefix>/<description-in-kebab-case>` with a prefix from
-  `branching.prefixes`;
-- on the default branch, or a checkout with no branch name, it has no
-  name to check;
-- it does not check the name either on a branch named by a tool. That is the
-  release tool ruled in ADR-0012 (`release-please--`, `releaser-pleaser--`),
-  or the updater ruled in ADR-0018 (`dependabot/`, `renovate/`). A branch that no ruling names
-  must follow the prefixes. Rule ADR-0012 and ADR-0018 with (or before) this
-  ADR, or your bots' pull requests fail this check;
-- in GitHub Actions, it also reads the repository's settings, which change
-  in the forge's interface with no pull request. The merge method that
-  `branching.merge` names is the only one allowed. With `github-flow`, a
-  merged branch is deleted. Give the step the job's token
-  (`GH_TOKEN: ${{ github.token }}`); read access is enough, on every plan.
-  Outside GitHub Actions, the settings are not read;
-- on GitLab (ADR-0011 `forge.vendor: gitlab`), it reads the project's
-  settings in GitLab CI, through the API with `curl`. `squash` wants
-  `squash_option: always`; `merge_method` is free, so a merge commit may
-  follow the squash. `merge-commit` wants `never` with `merge_method:
-  merge`. `rebase` wants `never` with `ff`. With `github-flow`, merged
-  branches are deleted. The job token cannot read these settings. Give the
-  job a `GITLAB_TOKEN` variable, masked and protected, holding a project
-  access token with `read_api`. If the check says the API did not return the
-  settings, raise the token's role. Without it, or outside GitLab CI, the
-  settings are not read.
+1. Une branche se nomme `<préfixe>/<description-en-kebab-case>`.
+2. Un nouveau préfixe se prend parmi les types de commit
+   ([ADR-0006](ADR-0006-commits.md)), jamais ailleurs.
+3. La fusion ne garde que le message final : c'est lui qui porte le type du commit et la
+   marque de rupture, et c'est de lui que release-please tire la version.
+4. Les branches des robots (`dependabot/`, `release-please--`) gardent leur nom.
 
 ## Consequences
 
 ### Positive
 
-- The default branch stays shippable, and its history is one commit per
-  change.
-- A branch name tells an agent and a reviewer what the branch carries
-  before anyone opens it.
+- L'historique de `main` se lit comme la liste des changements livrés.
+- Le nom d'une branche dit ce qu'elle porte.
 
 ### Negative
 
-- `squash` loses the detailed history of a branch on the default branch;
-  it survives only in the closed pull request.
-- The merge message has to be written with care, because it is the one that
-  counts.
+- Les branches `tritri/`, `test/`, `perf/` et `feature/` ne passent plus le contrôle.
+- Les commits intermédiaires disparaissent à la fusion.
 
 ### Neutral
 
-- Protecting the default branch against direct pushes is a forge setting,
-  not something this ADR enforces.
+- Le contrôle ne lit que le nom de la branche courante, et `ontrack check` ne tourne pas
+  encore en CI.
 
 ## Alternatives Considered
 

@@ -70,6 +70,8 @@ Suivez les instructions dans le xref:README.adoc[README.adoc] pour configurer Do
 git checkout -b feat/ma-nouvelle-fonctionnalite
 ----
 
+Le nom commence par `feat/`, `fix/`, `docs/` ou `chore/`.
+
 === 4. Développer et tester
 
 * Faites vos modifications

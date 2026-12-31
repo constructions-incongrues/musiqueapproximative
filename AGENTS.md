@@ -42,6 +42,15 @@ docs:
   channels: [main]
 ```
 
+### Branching (ontrack-engineering/ADR-0009-branching)
+
+```yaml
+branching:
+  model: github-flow
+  merge: squash
+  prefixes: [feat, fix, docs, chore]
+```
+
 ### Architecture documentation (ontrack-engineering/ADR-0010-architecture-documentation)
 
 ```yaml
@@ -154,7 +163,6 @@ tasks:
 - Localization (ontrack-engineering/ADR-0002-localization)
 - Validation (ontrack-engineering/ADR-0005-validation)
 - Commits (ontrack-engineering/ADR-0006-commits)
-- Branching (ontrack-engineering/ADR-0009-branching)
 - Delivery (ontrack-engineering/ADR-0012-delivery)
 - Frontend (ontrack-engineering/ADR-0013-frontend)
 - Work tracking (ontrack-engineering/ADR-0014-work-tracking)
