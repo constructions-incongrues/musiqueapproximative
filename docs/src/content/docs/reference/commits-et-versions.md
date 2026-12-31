@@ -61,7 +61,7 @@ Le projet suit [Semantic Versioning](https://semver.org/) :
 - **MINOR** (0.X.0) : Nouvelles fonctionnalités
 - **PATCH** (0.0.X) : Corrections de bugs
 
-**Exemples**
+Exemples :
 
 | Commit                       | Bump  | Exemple       |
 | ---------------------------- | ----- | ------------- |

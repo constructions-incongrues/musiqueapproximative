@@ -14,5 +14,11 @@
     "astro": "7.5.3",
     "ontrack-engineering": "npm:@trivoallan/ontrack-engineering@^0.15.0",
     "starlight-links-validator": "0.27.2"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
   }
 }

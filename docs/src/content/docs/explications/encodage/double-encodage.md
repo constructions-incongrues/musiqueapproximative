@@ -10,7 +10,7 @@ corpus portait de l'UTF-8 rangé dans des colonnes `latin1` — un double encoda
 conversion produirait du **mojibake définitif**.
 
 Le contrôle cherche les formes `latin1` des séquences UTF-8 les plus courantes en
-français : `Ã©` pour `é`, `Ã¨` pour `è`, `Ã ` pour `à`. S'il en trouve une, il s'arrête.
+français : `Ã©` pour `é`, `Ã¨` pour `è`, `Ã` suivi d’une espace pour `à`. S'il en trouve une, il s'arrête.
 
 Ne pas forcer. Un corpus doublement encodé demande un traitement différent, et le
 forcer détruit ce qui restait.

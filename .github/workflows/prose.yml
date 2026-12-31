@@ -29,12 +29,26 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Vale
+      # Deux passages : au-delà de dix signalements, reviewdog échoue quelle que soit leur
+      # gravité. Un avertissement bloquait donc, contre l'ADR-0028.
+      - name: Vale, erreurs bloquantes
         uses: vale-cli/vale-action@c8d0903ea2284a85b26b152d5527817dab41f796 # v3.0.1
         with:
           # La même version que dans mise.toml.
           version: 3.33.2
           files: docs,openspec/changes,openspec/specs
           separator: ","
+          vale_flags: --minAlertLevel=error
           sync: false
           fail_on_error: true
+
+      - name: Vale, avertissements
+        if: always()
+        continue-on-error: true
+        uses: vale-cli/vale-action@c8d0903ea2284a85b26b152d5527817dab41f796 # v3.0.1
+        with:
+          version: 3.33.2
+          files: docs,openspec/changes,openspec/specs
+          separator: ","
+          sync: false
+          fail_on_error: false

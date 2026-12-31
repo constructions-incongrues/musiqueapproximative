@@ -21,5 +21,5 @@ Antora s'installait sans verrou, dans le workflow qui publie. `src/` est déjà 
 
 - Un lien interne porte la base du site, `/musiqueapproximative/`. Changer de domaine demandera un
   remplacement dans toutes les pages.
-- Deux dépendances indirectes d'Astro ont des failles publiées, de gravité haute au plus. Elles ne
-  servent qu'à la construction, sur nos propres fichiers.
+- `overrides` impose des versions corrigées à deux dépendances indirectes d'Astro. À retirer quand
+  `svgo` les demandera de lui-même.

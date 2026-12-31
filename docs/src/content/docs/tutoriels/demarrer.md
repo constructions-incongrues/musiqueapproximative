@@ -40,15 +40,15 @@ Le script `start-dev.sh` va :
 
 Une fois l'application démarrée, vous pouvez y accéder via :
 
-- **Direct** : http://localhost:8001
-- **Via Nginx** : http://localhost:8080
+- **Direct** : <http://localhost:8001>
+- **Via Nginx** : <http://localhost:8080>
 
 ### Interfaces disponibles
 
-- Frontend (prod) : http://localhost:8080
-- Frontend (dev) : http://localhost:8080/frontend_dev.php
-- Admin (prod) : http://localhost:8080/admin_prod.php
-- Admin (dev) : http://localhost:8080/admin_dev.php
+- Frontend (prod) : <http://localhost:8080>
+- Frontend (dev) : <http://localhost:8080/frontend_dev.php>
+- Admin (prod) : <http://localhost:8080/admin_prod.php>
+- Admin (dev) : <http://localhost:8080/admin_dev.php>
   - Identifiants : `root` / `root`
 
 ## Prochaines étapes
