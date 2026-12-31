@@ -22,6 +22,16 @@ l'autorisant avant que le fichier soit versé — `anime.js` sous MIT, GSAP et S
 utilisables sans frais depuis la 3.13, GreenSock documentant le téléchargement et le
 chargement depuis son propre site comme méthode d'installation supportée.
 
+## Polices, servies par le site
+
+| Police | Version | Emplacement                              |
+| ------ | ------- | ---------------------------------------- |
+| Arvo   | 23      | `web/frontend/assets/font/google-fonts/` |
+| Rambla | 14      | `web/frontend/assets/font/google-fonts/` |
+
+Elles venaient de Google Fonts. Leur licence, SIL Open Font License 1.1, autorise la
+redistribution.
+
 ## Domaines du collectif
 
 Ce ne sont pas des tiers au sens de cette décision.

@@ -9,8 +9,9 @@
 > — c'est là qu'on a mesuré — mais rien n'y est exclu au motif de « relever d'un autre
 > axe ». Voir le Change Log.
 
-> Plan de release produit par la compétence discovery. Le reprendre ou le réviser en la relançant.
-> Pour construire : lancer `/opsx:propose` en lui demandant d'utiliser la prochaine story non cochée.
+> Plan de release produit par la compétence discovery, retirée du dépôt le 2026-12-31 : le plan
+> est terminé, le reprendre ou le réviser se fait à la main.
+> Pour construire : lancer `/openspec-propose` en lui demandant d'utiliser la prochaine story non cochée.
 > Une story = un change OpenSpec (proposal ≈ 200 mots). Une seule à la fois.
 
 ## Sources
