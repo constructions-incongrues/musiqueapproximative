@@ -51,6 +51,14 @@ languages:
     name: PHP
 ```
 
+### Validation (ontrack-engineering/ADR-0005-validation)
+
+```yaml
+validation:
+  boundary: symfony-validators
+  data_files: json-schema
+```
+
 ### Commits (ontrack-engineering/ADR-0006-commits)
 
 ```yaml
@@ -194,7 +202,6 @@ tasks:
 
 ### Not yet decided
 
-- Validation (ontrack-engineering/ADR-0005-validation)
 - Delivery (ontrack-engineering/ADR-0012-delivery)
 - Frontend (ontrack-engineering/ADR-0013-frontend)
 - Work tracking (ontrack-engineering/ADR-0014-work-tracking)

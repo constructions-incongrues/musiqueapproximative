@@ -5,22 +5,22 @@ title: Validation
 summary: >-
   Validate every input at the boundary against a schema. Recommended:
   pydantic or zod at run time, and JSON Schema for data files.
-status: proposed
+status: accepted
 revision: 1
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 traits:
   validation:
-    boundary:
-    data_files:
+    boundary: symfony-validators
+    data_files: json-schema
 ---
 
 # Validation
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -71,57 +71,38 @@ the recommended mechanisms: a performance-critical path, a zero-dependency
 constraint. Such a repository names another and says why. It departs from
 the means, never from the requirement.
 
-**What ontrack-engineering recommends, and why.**
+**Ce que ce dépôt décide.**
 
-| Key | Recommended value | Reason |
+| Clé | Valeur | Constat |
 | --- | --- | --- |
-| `validation.boundary` | *depends on your language*: `pydantic` (Python), `zod` (TypeScript) | each validates at run time, derives the type from the schema so there is one source, and exports a JSON Schema |
-| `validation.data_files` | `json-schema` | the one format editors already consume, and YAML and TOML map onto it. One schema serves the file, the editor, the review and the agent |
+| `validation.boundary` | `symfony-validators` | en place dans l'admin (`src/lib/form/`) ; absent des adresses publiques, dont les actions lisent `getParameter()` directement |
+| `validation.data_files` | `json-schema` | trois schémas décrivent les désastres (`src/apps/frontend/config/desastres/schemas/`) ; seul l'éditeur les lit, rien ne les vérifie en CI |
 
-**The grid used to set other options aside**, so you can apply it to a
-language not listed here. In order, an option falls if it:
+**Écart avec la recommandation :** elle nomme pydantic et zod, qui ne visent pas PHP. Les
+classes `sfValidator*` sont livrées avec Symfony 1.5 : rien à installer. Elles n'exportent
+pas de schéma ; `src/web/openapi.yaml` décrit ce que le site répond.
 
-1. **describes without validating** at run time;
-2. validates **by hand**, field by field, so an added field is an uncovered
-   field;
-3. exposes **no exportable schema**;
-4. or, all else equal, has the narrowest ecosystem.
+**Règles.**
 
-For Go, `go-playground/validator` passes this grid.
-
-**The value's format:** the name the library is installed under (`pydantic`,
-`zod`), with no version. The version lives in your dependency file; copied
-here, it would go stale with nothing to say so.
-
-**`json-schema` does not contradict `pydantic` or `zod`.** Writing JSON
-Schemas *to type code* would give two sources that drift, which is why the
-boundary recommendation is a type-first library. A data file read by no type
-has no second source to drift from. Where both exist (a file read by a
-model), **the model is authoritative**. The schema is derived from it, or
-aligned by hand in the same pull request.
-
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
+1. Un paramètre nouveau, ou une action publique que l'on modifie, passe par un validateur.
+2. Un fichier de données nouveau, écrit à la main, vient avec son schéma.
 
 ## Consequences
 
 ### Positive
 
-- Every entry point validates with the same mechanism, and an added field is
-  validated by adding it to the model.
-- A data file's error shows in the editor of whoever makes it, before
-  review.
+- Un seul outil pour l'admin et le site public, déjà connu du dépôt.
 
 ### Negative
 
-- One more runtime dependency for `boundary`.
-- A schema attached to nothing guards nothing: each data file has to be
-  linked to its schema, which is a step people forget.
+- Les adresses publiques existantes restent à reprendre : `c`, `q`, `format`, `random`,
+  `current`, `md5sum`, `contributor`, `embed`, `url`.
+- Tant qu'aucun contrôle ne lit les schémas des désastres, une erreur y passe inaperçue.
 
 ### Neutral
 
-- Internal structures stay unvalidated on purpose; the language checks them.
+- Les requêtes Doctrine lient déjà leurs paramètres : la validation s'y ajoute, elle ne
+  les remplace pas.
 
 ## Alternatives Considered
 
