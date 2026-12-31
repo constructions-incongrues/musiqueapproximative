@@ -1,5 +1,12 @@
 <?php use_helper('Text') ?>
 
+<?php slot('browse') ?>
+<p>
+  Parcourir :
+  <a href="<?php echo url_for('@post_list') ?>">tous les morceaux</a>
+</p>
+<?php end_slot() ?>
+
 <?php slot('formats_head') ?>
 <?php foreach ($formats as $name => $format): ?>
   <link rel="alternate" type="<?php echo $format['contentType'] ?>" href="<?php echo url_for(sprintf('@post_list?c=%s&q=%s&format=%s', $sf_request->getParameter('c'), $sf_request->getParameter('q'), $name)) ?>" />
@@ -24,6 +31,22 @@
 
 <section class="all-tracks">
     <div class="grid-100">
+<?php if ($sf_request->getParameter('q')): ?>
+        <?php $q = htmlspecialchars((string) $sf_request->getParameter('q'), ENT_QUOTES, 'UTF-8', false) ?>
+        <h1>
+<?php if (!count($posts)): ?>
+          Rien trouvé pour « <?php echo $q ?> »
+<?php else: ?>
+          <?php echo count($posts) ?> <?php echo count($posts) > 1 ? 'morceaux' : 'morceau' ?> pour « <?php echo $q ?> »
+<?php endif ?>
+        </h1>
+<?php elseif (!count($posts)): ?>
+        <h1>Aucun morceau ici</h1>
+<?php endif ?>
+<?php if ($suggestion): ?>
+        <p class="suggestion"><a href="<?php echo url_for('@post_show?slug='.$suggestion->slug) ?>">Écouter un morceau au hasard</a></p>
+<?php endif ?>
+<?php if (count($posts)): ?>
         <p class="formats">
         Autre formats : 
 <?php foreach ($formats as $name => $format): ?>
@@ -64,5 +87,6 @@
 <?php endforeach; ?>
             </ul>
         </div>
+<?php endif ?>
     </div>
 </section>

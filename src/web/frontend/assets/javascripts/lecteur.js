@@ -22,9 +22,6 @@
     return;
   }
 
-  const RATE_MIN = 0.5;
-  const RATE_MAX = 1.5;
-
   const $ = (selector, parent = document) => parent.querySelector(selector);
   const $$ = (selector, parent = document) => [
     ...parent.querySelectorAll(selector),
@@ -173,15 +170,24 @@
     }
 
     const played = audio.duration ? audio.currentTime / audio.duration : 0;
-    const rate =
-      ((audio.playbackRate - RATE_MIN) / (RATE_MAX - RATE_MIN)) * 100;
 
     $(".jp-play", player).style.display = playing ? "none" : "";
     $(".jp-pause", player).style.display = playing ? "" : "none";
     $(".jp-seek-bar", player).style.width = "100%";
     $(".jp-play-bar", player).style.width = played * 100 + "%";
-    $(".jp-volume-bar-value", player).style.width = audio.volume * 100 + "%";
-    $(".jp-pitch-handle", player).style.left = rate + "%";
+
+    const volume = $(".jp-volume-bar", player);
+    const pitch = $(".jp-pitch-bar", player);
+
+    volume.value = audio.volume;
+    volume.style.setProperty("--rempli", audio.volume * 100 + "%");
+    volume.setAttribute(
+      "aria-valuetext",
+      Math.round(audio.volume * 100) + " %",
+    );
+    pitch.value = audio.playbackRate;
+    pitch.setAttribute("aria-valuetext", "x" + audio.playbackRate.toFixed(2));
+
     setText($(".jp-pitch-value", player), "x" + audio.playbackRate.toFixed(2));
     setText($(".jp-current-time", player), clock(audio.currentTime));
     setText($(".jp-duration", player), clock(audio.duration));
@@ -200,7 +206,7 @@
     const middle =
       bar.top + bar.height / 2 - wrapper.getBoundingClientRect().top;
 
-    $$(".nav-l:not(.mobile), .nav-r", wrapper).forEach((arrow) => {
+    $$(".nav-l, .nav-r", wrapper).forEach((arrow) => {
       arrow.style.position = "relative";
       arrow.style.top = middle + "px";
       arrow.style.transform = "translateY(-50%)";
@@ -279,6 +285,7 @@
 
     random = !random;
     button.classList.toggle("not", !random);
+    button.setAttribute("aria-pressed", String(random));
     refreshLinks();
   }
 
@@ -537,47 +544,42 @@
 
   $("button", banner).addEventListener("click", toggle);
 
-  /** Barres de progression, de volume et de vitesse : cliquer, ou glisser. */
-  const sliders = {
-    ".jp-progress": (ratio) => {
-      if (audio.duration) {
-        audio.currentTime = ratio * audio.duration;
-      }
-    },
-    ".jp-volume-bar": (ratio) => {
-      audio.volume = ratio;
-    },
-    ".jp-pitch-bar": (ratio) => {
-      audio.playbackRate = RATE_MIN + ratio * (RATE_MAX - RATE_MIN);
-    },
-  };
-
+  /** Barre de progression : cliquer, ou glisser. */
   document.addEventListener("pointerdown", (event) => {
-    for (const [selector, apply] of Object.entries(sliders)) {
-      const bar = event.target.closest(selector);
+    const bar = event.target.closest(".jp-progress");
 
-      if (!bar || event.button !== 0) {
-        continue;
-      }
-
-      const move = ({ clientX }) => {
-        const { left, width } = bar.getBoundingClientRect();
-
-        apply(Math.min(1, Math.max(0, (clientX - left) / width)));
-        render();
-      };
-      const stop = () => {
-        document.removeEventListener("pointermove", move);
-        document.removeEventListener("pointerup", stop);
-        document.removeEventListener("pointercancel", stop);
-      };
-
-      event.preventDefault();
-      document.addEventListener("pointermove", move);
-      document.addEventListener("pointerup", stop);
-      document.addEventListener("pointercancel", stop);
-      move(event);
+    if (!bar || event.button !== 0) {
       return;
+    }
+
+    const move = ({ clientX }) => {
+      const { left, width } = bar.getBoundingClientRect();
+
+      if (audio.duration) {
+        audio.currentTime =
+          Math.min(1, Math.max(0, (clientX - left) / width)) * audio.duration;
+      }
+      render();
+    };
+    const stop = () => {
+      document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerup", stop);
+      document.removeEventListener("pointercancel", stop);
+    };
+
+    event.preventDefault();
+    document.addEventListener("pointermove", move);
+    document.addEventListener("pointerup", stop);
+    document.addEventListener("pointercancel", stop);
+    move(event);
+  });
+
+  /** Volume et vitesse : le navigateur gère la souris, le doigt et le clavier. */
+  document.addEventListener("input", (event) => {
+    if (event.target.matches(".jp-volume-bar")) {
+      audio.volume = event.target.valueAsNumber;
+    } else if (event.target.matches(".jp-pitch-bar")) {
+      audio.playbackRate = event.target.valueAsNumber;
     }
   });
 
@@ -607,8 +609,9 @@
 
   document.addEventListener("keydown", (event) => {
     const shortcut = shortcuts[event.key.toLowerCase()];
+    // Après un réglage de volume ou de vitesse, les raccourcis doivent encore répondre.
     const typing = event.target.closest(
-      "input, textarea, select, button, [contenteditable]",
+      'input:not([type="range"]), textarea, select, button, [contenteditable]',
     );
 
     if (

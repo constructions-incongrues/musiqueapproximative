@@ -13,7 +13,7 @@
 include dirname(__FILE__).'/../../bootstrap/functional.php';
 require_once dirname(__FILE__).'/../../bootstrap/database.php';
 
-$browser = new sfTestFunctional(new sfBrowser(), new lime_test(14));
+$browser = new sfTestFunctional(new sfBrowser(), new lime_test(23));
 $t = $browser->test();
 
 subsonic_load_fixtures();
@@ -38,10 +38,25 @@ $t->like($morceau, '#<p id="ecoute-en-cours" hidden>#', 'le bandeau est cache au
 $t->unlike($morceau, '#jquery|jplayer\.min#i', 'ni jQuery ni jPlayer');
 $t->ok(strpos($morceau, 'shared/desastres.js') < strpos($morceau, 'javascripts/lecteur.js'), 'les desastres sont charges avant le lecteur');
 
+$t->like($morceau, '#<input type="range" class="jp-volume-bar" aria-label="Volume"#', 'le volume est un curseur, nomme sans libelle visible');
+$t->like($morceau, '#<input type="range" class="jp-pitch-bar" aria-label="Vitesse"#', 'la vitesse aussi');
+$t->like($morceau, '#aria-pressed="false" id="random"#', 'le mode aleatoire annonce son etat');
+$t->like($morceau, '#lecteur\.js\?v=[^"]*-\d+"#', 'l adresse du lecteur change avec le fichier');
+
 $t->diag('Liste');
 $liste = $corps('/posts');
 $t->like($liste, '#<div id="page".*<audio id="lecteur-audio"#s', 'la liste porte les memes accroches');
 $t->unlike($liste, '#data-track-url#', 'et n annonce aucune piste');
+
+$accueil = '#<p class="site"><a href="/[^"]*">#';
+$t->like($morceau, $accueil, 'le nom du site ramene a l accueil depuis un morceau');
+$t->like($liste, $accueil, 'et depuis la liste');
+
+$t->diag('Recherche sans resultat');
+$vide = $corps('/posts?q='.rawurlencode('zzqqxx<b>'));
+$t->like($vide, '#Rien trouvé pour « zzqqxx&lt;b&gt; »#', 'la page le dit, terme echappe une seule fois');
+$t->like($vide, '#class="suggestion"><a href="[^"]*/post/[^"]+"#', 'et propose un morceau');
+$t->unlike($liste, '#class="suggestion"#', 'une liste garnie ne propose rien');
 
 $t->diag('Les parametres de l adresse ne deviennent pas du script');
 $hostile = $corps('/post/sigur-ros-rock-roll?random=1;alert(1)&play=1;alert(2)&c=%22%3E%3Cb%3E');

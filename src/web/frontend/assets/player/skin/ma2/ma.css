@@ -71,7 +71,6 @@
 
 .jp-interface {
   position: relative;
-  height: 75px;
   width: 100%;
 }
 
@@ -143,10 +142,19 @@
   color: #000;
 }
 
+/* Le mode aléatoire garde sa couleur sous la souris : c'est elle qui dit s'il est actif. */
+.jp-controls a#random:not(.not):hover {
+  background-color: #000;
+  color: #fff;
+}
+
+.jp-controls a#random:hover {
+  text-decoration: underline;
+}
+
 .jp-play,
 .jp-pause {
   z-index: 1;
-  outline: none;
   background-repeat: no-repeat;
 }
 
@@ -196,82 +204,46 @@
   top: -16px;
 }
 
-/* VOLUME BAR
+/* VOLUME, VITESSE
 ----------------------------------------------- */
-#jp_container_1 .jp-volume-bar {
-  display: block;
-  position: relative;
-  width: 100px;
-  height: 8px;
-  background-color: #aaa;
-  cursor: pointer;
-  z-index: 1000;
-}
-
-#jp_container_1 .jp-volume-bar-value {
-  display: block !important;
-  background-color: #000 !important;
-  height: 8px !important;
-  width: 0;
-}
-
-/* PITCH BAR
------------------------------------------------ */
-#jp_container_1 .jp-pitch-bar {
-  display: block;
-  position: relative;
-  width: 100px;
-  height: 8px;
-  background-color: #aaa;
-  cursor: pointer;
-  z-index: 1000;
-
-  &:before {
-    content: "";
-    display: block;
-    position: absolute;
-    top: -3px;
-    left: 0;
-    width: 1px;
-    height: 15px;
-    background-color: #000;
-  }
-
-  &:after {
-    content: "";
-    display: block;
-    position: absolute;
-    top: -3px;
-    right: 0;
-    width: 1px;
-    height: 15px;
-    background-color: #000;
-  }
-}
-
-#jp_container_1 .jp-pitch-handle {
-  display: block;
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  top: 4px;
-  background-color: #000;
-  /* border-radius: 50%; */
-  cursor: pointer;
-  z-index: 1001;
-  transform: translate(-50%, -50%);
-  transition: left 0.1s ease;
-}
-
-#jp_container_1 .jp-pitch-value {
-  display: block !important;
+.jp-reglage {
+  color: #000;
   font-family: "Rambla", sans-serif;
-  font-size: 12px;
   font-size: 0.8rem;
-  color: #000 !important;
-  text-align: center !important;
-  margin-top: 15px !important;
-  line-height: 1 !important;
+  line-height: 1;
+  text-align: center;
+}
+
+/* Le curseur fait toute la hauteur touchable ; la barre visible n'en occupe que 12px. */
+.jp-reglage input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 140px;
+  height: 32px;
+  background: linear-gradient(#aaa, #aaa) center / 100% 12px no-repeat;
+  cursor: pointer;
+}
+
+.jp-reglage .jp-volume-bar {
+  background:
+    linear-gradient(#000, #000) left center / var(--rempli, 80%) 12px no-repeat,
+    linear-gradient(#aaa, #aaa) center / 100% 12px no-repeat;
+}
+
+.jp-reglage input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 24px;
+  background: #000;
+}
+
+.jp-reglage input::-moz-range-thumb {
+  width: 14px;
+  height: 24px;
+  border: none;
+  border-radius: 0;
+  background: #000;
 }
 
 /* TIME HOLDER
@@ -363,17 +335,23 @@
 
 .jp-controls-wrapper {
   display: flex;
-  flex-direction: row;
   justify-content: center;
-  align-items: center;
   width: 100%;
-  height: 100%;
-  gap: 10px;
+  padding-top: 15px;
+  gap: 20px;
 }
 
-.jp-pitch-bar {
-  width: 100px;
-  height: 8px;
-  background-color: #aaa;
-  cursor: pointer;
+@media screen and (max-width: 768px) {
+  .jp-controls-wrapper {
+    justify-content: flex-start;
+  }
+
+  .jp-reglage {
+    flex: 1;
+  }
+
+  .jp-reglage input {
+    width: 100%;
+    height: 44px;
+  }
 }

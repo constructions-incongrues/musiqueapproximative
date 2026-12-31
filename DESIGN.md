@@ -35,11 +35,11 @@ le mécanisme décrit plus bas.
 L'inversion noir/blanc est la seule figure de style du système, et elle opère à
 trois échelles :
 
-| échelle     | ce qui s'inverse                                                                                                                                                                            |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Structure   | Bandeau noir → dalle blanche de contenu → pied noir. La page morceau est une carte blanche posée sur du noir ; la page liste, elle, reste blanche sur noir, donc en négatif de la première. |
-| Interaction | Tout survol de lien inverse le fond et le texte (`#fff`/`#000`). C'est le seul retour visuel du système.                                                                                    |
-| Sélection   | `::selection` s'inverse par zone : blanc sur noir dans l'en-tête et les listes, noir sur blanc dans le corps de texte.                                                                      |
+| échelle     | ce qui s'inverse                                                                                                                                                                                            |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Structure   | Bandeau noir → dalle blanche de contenu → pied noir. La page morceau est une carte blanche posée sur du noir ; la page liste, elle, reste blanche sur noir, donc en négatif de la première.                 |
+| Interaction | Tout survol de lien inverse le fond et le texte (`#fff`/`#000`). Au clavier, la même inversion, cernée de trois filets blanc, noir, blanc. Exception : « random » garde sa couleur, qui dit s'il est actif. |
+| Sélection   | `::selection` s'inverse par zone : blanc sur noir dans l'en-tête et les listes, noir sur blanc dans le corps de texte.                                                                                      |
 
 ## Typographie
 
@@ -187,11 +187,15 @@ du site d'un coup. Ce n'est pas un nettoyage, c'est une décision.
 
 ### 2. Les liens de format échappent au système
 
+**Corrigé le 2026-12-31** : ils suivent désormais les liens de liste. Constat d'origine :
+
 `Autre formats : json xspf` s'affiche en `rgb(0, 0, 238)` — le bleu par défaut des
 navigateurs — en **Times**, souligné. Dans un système monochrome en Arvo et Rambla,
 c'est le seul endroit du site qui ne porte aucun style.
 
 ### 3. Le texte « À propos » est composé sans interligne
+
+**Corrigé le 2026-12-31** : aligné à gauche, interligne de 1,4. Constat d'origine :
 
 `.about p` calcule `font-size: 16px` pour `line-height: 16px`, soit un interligne de
 1,0. Combiné à `text-align: justify`, sur un viewport de 375px, cela produit un pavé
@@ -227,3 +231,4 @@ lignes servies à un navigateur que plus personne n'utilise.
 | 2026-08-18 | Document créé par déduction de l'existant, non par proposition                     | Le site a un design depuis quinze ans mais aucune source de vérité : le CSS vit dans `main.css`, dans 206 lignes en ligne de `showSuccess.php`, et dans un fichier de thème vide. On ne redessine pas ce qu'on n'a pas décrit. |
 | 2026-08-18 | La couche désastre est traitée comme une partie du système, pas comme une anomalie | Une revue visuelle qui la signalerait comme incohérence se tromperait : l'arbitraire est le propos déclaré du site.                                                                                                            |
 | 2026-08-18 | Les écarts sont constatés, pas corrigés                                            | Le premier d'entre eux change la taille de tous les textes du site. C'est une décision de produit, pas une tâche de ménage.                                                                                                    |
+| 2026-12-31 | Dix corrections issues d'une critique du design, à la demande de Tristan           | Recherche sans issue, focus clavier invisible, volume et vitesse sans nom, enchaînement difficile au pouce. Le monochrome, l'inversion et les désastres sont inchangés.                                                        |
