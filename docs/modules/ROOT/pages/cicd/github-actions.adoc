@@ -6,7 +6,6 @@
 Le projet utilise GitHub Actions pour automatiser :
 
 * La validation du code (CI)
-* La construction des images Docker
 * La gestion des releases
 * La génération de la documentation
 
@@ -24,7 +23,6 @@ Le projet utilise GitHub Actions pour automatiser :
 **Jobs** :
 
 1. **validate** : Validation de la syntaxe PHP, de `composer.json` et de la navigation de la documentation
-2. **docker-build** : Construction de l'image Docker de développement, sans publication
 
 === Tests
 
@@ -100,18 +98,6 @@ Les workflows utilisent les permissions suivantes :
 Les workflows génèrent des artifacts :
 
 * **Documentation** : Déployé sur GitHub Pages
-
-== Cache
-
-Le workflow Docker utilise le cache GitHub Actions pour accélérer les builds :
-
-[source,yaml]
-----
-- uses: docker/build-push-action@v5
-  with:
-    cache-from: type=gha
-    cache-to: type=gha,mode=max
-----
 
 == Monitoring
 

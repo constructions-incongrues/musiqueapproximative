@@ -159,27 +159,3 @@ jobs:
         run: |
           find src -name "*.php" -not -path "*/vendor/*" -not -path "*/skeleton/*" \
             -print0 | xargs -0 -n1 php -l > /dev/null
-
-  docker-build:
-    name: Build Docker
-    # L'image n'est plus publiée sur ghcr.io : elle n'embarque aucune dépendance, ne
-    # démarre pas le site toute seule, et la production est servie par Plesk. Aucun tag
-    # n'y a jamais déclenché ce workflow, release-please les posant avec GITHUB_TOKEN.
-    # On la construit pour que `make build` reste vrai sur un poste de développement.
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
-
-      - name: Construire l'image Docker
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          push: false
-          cache-from: type=gha
-          cache-to: type=gha,mode=max

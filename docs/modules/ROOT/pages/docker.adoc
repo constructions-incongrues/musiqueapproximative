@@ -12,8 +12,8 @@ xref:developpement/environnement.adoc[Environnement de développement].
 
 == En intégration continue
 
-Le job `docker-build` de `.github/workflows/ci.yml` construit l'image à chaque pull
-request, pour signaler un `Dockerfile` cassé. Il ne publie rien.
+La CI ne construit pas l'image et ne la publie pas. Un `Dockerfile` cassé ne se voit donc
+qu'en local, avec `make build`.
 
 Les images restées sur
 https://github.com/constructions-incongrues/musiqueapproximative/pkgs/container/musiqueapproximative[GitHub Container Registry]
