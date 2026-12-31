@@ -3,6 +3,7 @@
 /src/.env
 /src/apps/frontend/config/app.yml
 /src/cache
+/src/config/csrf_secret*
 /src/config/databases.yml
 /src/data/sql
 /src/log
