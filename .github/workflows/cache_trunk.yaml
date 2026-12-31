@@ -11,6 +11,7 @@ jobs:
   cache_trunk:
     name: Cache Trunk
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       actions: write
 

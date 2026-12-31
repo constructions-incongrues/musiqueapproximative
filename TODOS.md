@@ -85,18 +85,6 @@ Cas réel : le post `hyacinthe-retour-d-emeute-piege`. C'est la même famille d'
 
 ## Infrastructure
 
-### L'image ghcr publiée n'a pas de dépendances
-
-**What:** Ajouter `RUN composer install --no-dev` au `Dockerfile`.
-
-**Why:** L'image publiée à chaque tag ne peut pas faire tourner l'application : elle n'embarque aucun vendor. L'image n'est donc pas un chemin de déploiement viable, ce que rien n'indique.
-
-**Context:** Le `Dockerfile` copie `./src` puis s'arrête ; `composer install` n'est lancé que par la commande de démarrage de `docker-compose`, jamais à la construction. `/src/vendor` est gitignoré, donc le `COPY` n'emporte rien. Le déploiement réel passe par `make deploy` (rsync), ce qui masque le problème. Antérieur à la branche Subsonic et sans rapport avec elle. Attention à l'ordre : `composer install` doit venir après le `COPY` des sources et avant le passage à l'utilisateur non privilégié.
-
-**Effort:** S
-**Priority:** P2
-**Depends on:** None
-
 ### `getRandomPost` trie la table entière
 
 **What:** Remplacer `orderBy('rand()')` par un tirage borné.
