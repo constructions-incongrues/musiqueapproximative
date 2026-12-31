@@ -78,6 +78,18 @@ dependencies:
   automerge: patch
 ```
 
+### Vulnerabilities (ontrack-engineering/ADR-0019-vulnerabilities)
+
+```yaml
+vulnerabilities:
+  sbom: cyclonedx
+  scanner: grype
+  fail_on: critical
+```
+
+- Never turn a failing vulnerability scan green by silencing it: no ignore rule, no lower `vulnerabilities.fail_on`, no removed or skipped job. Fix it by updating the dependency. When no fix exists or the vulnerable code is not reachable, propose one ignore rule that names the vulnerability and its reason, in a pull request of its own, and leave it to a person to approve and merge, whatever `review.by` says.
+- Never describe a vulnerability that is not yet public in an issue, a change, a pull request, a commit message or a release note. It goes to the forge's private channel until its advisory is published: a draft security advisory on GitHub, a confidential issue on GitLab. Sort a finding by what you can name: the lower-trust principal, its input, the control, the boundary crossed and the result. All five make a vulnerability; neither a principal nor a boundary makes a hardening note, which may be public; anything in between, write nothing public and ask a person.
+
 ### Adding a dependency (ontrack-engineering/ADR-0020-adding-dependencies)
 
 ```yaml
@@ -126,7 +138,6 @@ tasks:
 - Frontend (ontrack-engineering/ADR-0013-frontend)
 - Work tracking (ontrack-engineering/ADR-0014-work-tracking)
 - Agent tooling (ontrack-engineering/ADR-0017-agent-tooling)
-- Vulnerabilities (ontrack-engineering/ADR-0019-vulnerabilities)
 - Build provenance (ontrack-engineering/ADR-0021-build-provenance)
 - Review and merge (ontrack-engineering/ADR-0022-review-and-merge)
 - Code scanning (ontrack-engineering/ADR-0024-code-scanning)

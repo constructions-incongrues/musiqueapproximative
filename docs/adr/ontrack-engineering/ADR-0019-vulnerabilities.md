@@ -6,10 +6,10 @@ summary: >-
   Scan dependencies for known vulnerabilities, and publish an SBOM with
   each release. Recommended: Grype on CycloneDX, blocking on a critical
   finding with a fix.
-status: proposed
+status: accepted
 revision: 5
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0019
 instructions:
@@ -17,16 +17,16 @@ instructions:
   - "Never describe a vulnerability that is not yet public in an issue, a change, a pull request, a commit message or a release note. It goes to the forge's private channel until its advisory is published: a draft security advisory on GitHub, a confidential issue on GitLab. Sort a finding by what you can name: the lower-trust principal, its input, the control, the boundary crossed and the result. All five make a vulnerability; neither a principal nor a boundary makes a hardening note, which may be public; anything in between, write nothing public and ask a person."
 traits:
   vulnerabilities:
-    sbom:
-    scanner:
-    fail_on:
+    sbom: cyclonedx
+    scanner: grype
+    fail_on: critical
 ---
 
 # Vulnerabilities
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -116,111 +116,55 @@ an SBOM lists licences too.
 
 What is yours to decide is the format, the tool, and the threshold.
 
-**What ontrack-engineering recommends, and why.**
+**Ce que ce dépôt décide.**
 
-| Key | Recommended value | Reason |
+| Clé | Valeur | Constat |
 | --- | --- | --- |
-| `vulnerabilities.sbom` | `cyclonedx` | designed for security use (vulnerabilities, VEX); Grype reads it as well as SPDX |
-| `vulnerabilities.scanner` | `grype` | a single binary with no account, it scans an SBOM, a directory or an image, and its threshold and ignore rules are plain configuration |
-| `vulnerabilities.fail_on` | `critical` | a critical vulnerability with a fix available justifies stopping a merge. Below that, a person or an agent turns a blocking check off sooner or later, and then it blocks nothing at all |
+| `vulnerabilities.sbom` | `cyclonedx` | arrive avec cette décision, joint à chaque release par `release-please.yml` |
+| `vulnerabilities.scanner` | `grype` | arrive avec cette décision : `.github/workflows/failles.yml` |
+| `vulnerabilities.fail_on` | `critical` | le contrôle « Failles connues » ne bloquera une fusion qu'une fois exigé par le ruleset `main` |
 
-Grype's SBOM companion is [Syft](https://github.com/anchore/syft), from the
-same publisher; ruling `sbom: cyclonedx` with `scanner: grype` means Syft
-writes the SBOM, unless you name another tool in your reason.
+La recommandation est adoptée, avec un ajout.
 
-**What `grype` looks like in practice.** In the pipeline, on pull requests
-and on a weekly `schedule:`, with `anchore/sbom-action` and
-`anchore/scan-action` pinned by SHA. Syft writes the SBOM with the
-development dependencies (rule 2), and Grype scans it:
+**`composer audit` tourne à côté de grype.** Le 2026-12-31, Composer signalait neuf
+failles dans `src/composer.lock`, dont six dans getID3 ; grype n'en voyait aucune. Ces
+avis sont publiés sur les dépôts des projets, que la base de grype ne reprend pas.
+Composer est déjà un outil du projet : rien n'est ajouté.
 
-```yaml
-- uses: anchore/sbom-action@<sha> # vX.Y.Z
-  env:
-    SYFT_JAVASCRIPT_INCLUDE_DEV_DEPENDENCIES: 'true'
-  with:
-    path: .
-    format: cyclonedx-json
-    output-file: sbom.cdx.json
-    upload-artifact: false
-- uses: anchore/scan-action@<sha> # vX.Y.Z
-  with:
-    sbom: sbom.cdx.json
-    severity-cutoff: critical   # vulnerabilities.fail_on
-    only-fixed: true            # rule 3
-    fail-build: true
-    output-format: sarif
-```
+**Règles.**
 
-The SARIF output can be uploaded to code scanning, so findings below the
-threshold remain visible. Locally, or on a release's SBOM (which leaves
-the development dependencies out: it describes what is shipped):
-
-```bash
-SYFT_JAVASCRIPT_INCLUDE_DEV_DEPENDENCIES=true syft . -o cyclonedx-json=sbom.cdx.json
-grype sbom:./sbom.cdx.json --fail-on critical --only-fixed
-```
-
-In the release job, `anchore/sbom-action` with `format: cyclonedx-json`
-uploads the SBOM as a release asset when it runs during a GitHub release.
-For an image, `actions/attest` with `sbom-path` binds the SBOM to the image
-digest; it needs `id-token: write`, `attestations: write` and
-`artifact-metadata: write`.
-
-An ignore rule, proposed by an agent, approved or merged by a person:
-
-```yaml
-# .grype.yaml
-ignore:
-  - vulnerability: CVE-2026-12345
-    reason: "parser only reached through admin CLI; no fix released yet"
-```
-
-Grype refuses to scan with a database older than five days by default
-(`db.max-allowed-built-age`). Leave it: a stale database is a green check
-that knows nothing.
-
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root. With `scanner: grype`, it reads the
-workflows. It fails unless one runs Grype (`anchore/scan-action`, or `grype`
-in a `run:`) on `pull_request`, and one on `schedule`. Each that runs Grype
-must set `SYFT_JAVASCRIPT_INCLUDE_DEV_DEPENDENCIES` to `true` (rule 2). A
-tracked `.syft.yaml` that sets `javascript.include-dev-dependencies: true`
-does too. It reads the text, not the steps: it does not follow which
-SBOM Grype scans. With another scanner, or with ADR-0011's
-`forge.vendor: gitlab`, it says so and passes.
+1. Le contrôle tourne sur chaque pull request et chaque lundi sur `main`, dépendances de
+   développement comprises.
+2. grype ne bloque que sur une faille critique déjà corrigée. Composer ne dit pas si un
+   correctif existe : il bloque sur toute faille critique.
+3. Un agent ne fait jamais taire une alerte pour rendre un contrôle vert : ni exception,
+   ni seuil abaissé, ni étape sautée. Il met à jour, ou propose une exception dans une
+   pull request à part, qu'une personne fusionne.
+4. Une exception nomme une seule faille et dit pourquoi : dans `.grype.yaml`, ou sous
+   `config.audit.ignore` de `src/composer.json`.
+5. La liste des composants est produite avec la release, à partir de `src/`.
+6. Une faille non publique reste dans le canal privé de GitHub jusqu'à son annonce :
+   ni ticket, ni pull request, ni message de commit. `SECURITY.md` dit comment signaler.
 
 ## Consequences
 
 ### Positive
 
-- An agent facing a red scan knows its move: update the dependency, or
-  propose an ignore rule for a person to approve or merge. Never silence it.
-- Every release says what it contains, in a file a scanner reads, so a CVE
-  published later can be checked against releases already shipped.
-- The weekly scan finds vulnerabilities in code nobody touched.
+- Une faille publiée après la fusion est vue dans la semaine.
+- Qui trouve une faille sait où l'écrire sans la rendre publique.
 
 ### Negative
 
-- The scheduled scan can turn the default branch red without any change;
-  someone has to read it.
-- `critical` lets high vulnerabilities merge with only a report; the SARIF
-  upload is where they are seen, if anyone looks.
-- `--only-fixed` hides from the gate a critical vulnerability with no fix,
-  however exploitable; reading the report is the only defence.
-- Ignore rules accumulate, and Grype gives them no expiry date: they are
-  reviewed by reading `.grype.yaml`, or not at all.
-- A fix under rule 8 skips the public change and its review until the
-  advisory is published; it is written up then.
+- Deux outils et deux bases à lire.
+- Les failles hautes ne bloquent rien : elles se lisent dans le journal du contrôle.
+- Les fichiers JavaScript versés dans `src/web/` et les plugins de `src/plugins/` n'ont
+  pas de manifeste : aucun des deux outils ne les voit.
+- Certains correctifs exigent un PHP plus récent que la production, en 7.4.
 
 ### Neutral
 
-- Dependabot alerts and GitHub's own SBOM export (SPDX, from the
-  dependency graph) may run alongside; neither is the gate this ADR asks
-  for.
+- Le signalement privé s'active dans les réglages du dépôt : il ne l'était pas le
+  2026-12-31.
 
 ## Alternatives Considered
 
