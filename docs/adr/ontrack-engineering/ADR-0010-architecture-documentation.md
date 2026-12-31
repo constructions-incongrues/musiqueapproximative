@@ -5,24 +5,24 @@ title: Architecture documentation
 summary: >-
   Rule how the architecture is documented. Recommended: arc42 in one file
   per section, a LikeC4 model, and Mermaid for the other diagrams.
-status: proposed
+status: accepted
 revision: 2
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0010
 traits:
   architecture:
-    document:
-    model:
-    diagrams:
+    document: arc42
+    model: likec4
+    diagrams: mermaid
 ---
 
 # Architecture documentation
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -42,118 +42,39 @@ one without the other.
 
 ## Decision
 
-**What ontrack-engineering recommends, and why.**
+**Ce que ce dépôt décide.**
 
-| Key | Recommended value | Reason |
+| Clé | Valeur | Constat |
 | --- | --- | --- |
-| `architecture.document` | `arc42` | its twelve sections give every architecture fact one fixed place. An agent and a reader know where to look and where to write. A missing section is visible as a missing file |
-| `architecture.diagrams` | `mermaid` | GitHub renders it from a fenced code block, and the recommended site (ADR-0008) renders it in the browser. A diagram is text in the page, with no build step and no image file |
-| `architecture.model` | `likec4` | the diagrams become code: one model in text files, several views generated from it, reviewed in a diff like the rest of the repository. An agent can read and change it, which it cannot do with an image |
+| `architecture.document` | `arc42` | pas encore en place : l'architecture tient dans `docs/modules/ROOT/pages/architecture.adoc` |
+| `architecture.model` | `likec4` | pas encore en place : aucun modèle dans le dépôt |
+| `architecture.diagrams` | `mermaid` | en place : les schémas existants sont déjà en Mermaid |
 
-**The document is a directory, `docs/architecture/arc42/`, with one file
-per section.** One file per section keeps each change small. A pull request
-touches only the section it changes, and an agent gets a precise file to
-open. The path is fixed: it does not move with `docs.root`.
-
-**This package ships no template for now.** Create the twelve files below.
-Fill only those you have something to say in. A section with nothing to say
-yet keeps its file, with one line saying so, rather than disappearing:
-
-| File | arc42 section |
-| --- | --- |
-| `01-introduction-and-goals.md` | Introduction and Goals |
-| `02-constraints.md` | Constraints |
-| `03-context-and-scope.md` | Context and Scope |
-| `04-solution-strategy.md` | Solution Strategy |
-| `05-building-block-view.md` | Building Block View |
-| `06-runtime-view.md` | Runtime View |
-| `07-deployment-view.md` | Deployment View |
-| `08-cross-cutting-concepts.md` | Cross-cutting Concepts |
-| `09-architecture-decisions.md` | Architecture Decisions |
-| `10-quality-requirements.md` | Quality Requirements |
-| `11-risks-and-technical-debt.md` | Risks and Technical Debt |
-| `12-glossary.md` | Glossary, a link to [ADR-0028](ADR-0028-writing.md)'s glossary when you rule it |
-
-**Section 9 does not repeat the ADRs.** It links to `docs/adr/`, where the
-decisions live; copying them would give two places to keep in step.
-
-**The model lives in `docs/architecture/model/`**, as LikeC4 `.c4` files:
-one model of the system's elements and relationships, from which the views
-are generated. The sections that show structure use views of that model
-rather than hand-drawn diagrams. They are Context and Scope (3), Building
-Block View (5) and Deployment View (7). A diagram drawn by hand next to the model would
-be a second source, and it would drift.
-
-**What the model does not show is drawn in `mermaid`.** Sequences, state
-machines and flows are not structure, so they do not belong in the model.
-They live mostly in the Runtime View (section 6) and in Cross-cutting
-Concepts (section 8). They are written as Mermaid code blocks in the section file
-itself. Never redraw in Mermaid an element the model already holds: that is
-the second source the model exists to avoid.
-
-**This document is not the user documentation of
-[ADR-0008](ADR-0008-documentation.md).** It is written for whoever changes
-the product, often an agent, and borrows nothing from ADR-0008 but,
-possibly, the site that serves both. Diátaxis does not classify its
-sections, and `docs.audience` does not apply to it.
-
-**Its audience, and that of the ADRs, is the repository's visibility**:
-whoever can read the repository reads them. It is observed, not asked, so
-it has no key. A private repository whose user documentation is `public`
-keeps its architecture private only if its site does not publish
-`docs/architecture/`; ADR-0008 shows how to exclude it.
-
-**This recommendation does not bind your repository.** If your architecture
-already lives in a mature document elsewhere, say `elsewhere` and name the
-path in this ADR's body. If you keep no architecture document, say `none`:
-that is an honest value for a small repository. For `architecture.model`,
-another architecture-as-code tool is a valid value when named, and `none`
-means the diagrams, if any, are drawn by hand. For
-`architecture.diagrams`, `plantuml` is the other text format, and `none`
-means the section files hold no diagram outside the model's views.
-
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root. It reads the keys you ruled and checks
-only that the files they imply are committed, not what those files say:
-
-- `architecture.document`: with `arc42`, all twelve files `01-*` to
-  `12-*`, each `.md` or `.mdx`, under `docs/architecture/arc42/`, whatever
-  ADR-0008's `docs.root` says; the check names each missing section;
-- `architecture.model`: with `likec4`, at least one `.c4` or `.likec4` file.
-
-Any other value has nothing to check, and passes.
+La recommandation est adoptée telle quelle. Le document vit dans
+`docs/architecture/arc42/`, un fichier par section, de `01` à `12`. Une section
+sans contenu garde son fichier, avec une ligne qui le dit. Le modèle vit dans
+`docs/architecture/model/` et fournit les vues des sections 3, 5 et 7. La section
+9 renvoie à `docs/adr/` sans recopier les décisions.
 
 ## Consequences
 
 ### Positive
 
-- An agent finds the system's context, building blocks and deployment in
-  one known file instead of rebuilding them from the code.
-- Fixed section files make a gap visible: an empty Deployment View is a
-  question someone has to answer.
-- With LikeC4, a change to the architecture and to its diagrams lands in the
-  same diff, and the views cannot disagree with each other.
-- Every diagram is text, so an agent can read and change all of them.
+- Chaque fait d'architecture a une place fixe, et une section vide se voit.
+- Les vues de structure viennent d'un seul modèle : elles ne peuvent pas se
+  contredire.
 
 ### Negative
 
-- The document has to be kept up to date by hand; nothing flags it when the
-  code moves away from it.
-- Without a shipped template, each repository creates the twelve files by
-  hand from the table above.
-- LikeC4 is one more tool and one more language to learn, and its views need
-  a build step to be seen as images.
-- Two diagram languages, LikeC4 for structure and Mermaid for behaviour, and
-  a rule to keep them from overlapping that only review enforces.
+- Le dépôt ne suit pas encore cette décision, et `ontrack check` échoue sur cette
+  ADR tant que les douze fichiers et le modèle n'existent pas.
+- Rien ne signale que le document s'éloigne du code.
+- LikeC4 est un outil et un langage de plus à apprendre.
 
 ### Neutral
 
-- The pattern itself is asked by ADR-0003; this ADR only says where it is
-  described.
+- Le dépôt étant public, ce document l'est aussi.
+- La structure elle-même relève de [ADR-0003, architecture](ADR-0003-architecture.md).
 
 ## Alternatives Considered
 

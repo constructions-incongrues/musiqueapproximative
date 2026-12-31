@@ -42,6 +42,15 @@ docs:
   channels: [main]
 ```
 
+### Architecture documentation (ontrack-engineering/ADR-0010-architecture-documentation)
+
+```yaml
+architecture:
+  document: arc42
+  model: likec4
+  diagrams: mermaid
+```
+
 ### Secrets (ontrack-engineering/ADR-0015-secrets)
 
 ```yaml
@@ -59,7 +68,6 @@ secrets:
 - Validation (ontrack-engineering/ADR-0005-validation)
 - Commits (ontrack-engineering/ADR-0006-commits)
 - Branching (ontrack-engineering/ADR-0009-branching)
-- Architecture documentation (ontrack-engineering/ADR-0010-architecture-documentation)
 - Forge and continuous integration (ontrack-engineering/ADR-0011-forge-and-ci)
 - Delivery (ontrack-engineering/ADR-0012-delivery)
 - Frontend (ontrack-engineering/ADR-0013-frontend)
