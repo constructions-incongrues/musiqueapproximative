@@ -124,6 +124,18 @@ admission:
 - Add a version at least three days old, unless its provenance attestation names a repository listed in `admission.first_party`, and declare each addition in the pull request that brings it: name, version, source, why it is needed, and why the standard library or a few lines do not cover it.
 - When `admission.approver` is `person`, ask before running any install command, not after; when `admission.install_scripts` is `ignored`, never enable a package's install scripts without naming the exception for approval.
 
+### Review and merge (ontrack-engineering/ADR-0022-review-and-merge)
+
+```yaml
+review:
+  by: maintainer
+  approvals: 0
+```
+
+- Open a pull request ready for review, not as a draft, say when its checks are green, and never approve a pull request, yours or another's, under any account.
+- When `review.by` is `maintainer`, merge nothing, even when asked to, not with `gh pr merge`, not with `--auto`, not through the API, not by pushing to the default branch, and give the maintainer the merge command instead.
+- When `review.by` is `peer`, merge only once GitHub accepts the merge, never by working around the ruleset; when it is `agent`, merge once the checks are green.
+
 ### License (ontrack-engineering/ADR-0023-license)
 
 ```yaml
@@ -168,7 +180,6 @@ tasks:
 - Work tracking (ontrack-engineering/ADR-0014-work-tracking)
 - Agent tooling (ontrack-engineering/ADR-0017-agent-tooling)
 - Build provenance (ontrack-engineering/ADR-0021-build-provenance)
-- Review and merge (ontrack-engineering/ADR-0022-review-and-merge)
 - Agent identity (ontrack-engineering/ADR-0026-agent-identity)
 - Infrastructure (ontrack-engineering/ADR-0027-infrastructure)
 - Writing (ontrack-engineering/ADR-0028-writing)
