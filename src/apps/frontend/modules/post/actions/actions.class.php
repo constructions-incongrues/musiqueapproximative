@@ -672,7 +672,9 @@ class postActions extends sfActions
     } else if ($format == 'xml') {
       $xml = new SimpleXMLElement('<oembed/>');
       foreach ($data as $key => $value) {
-        $xml->addChild($key, htmlentities($value));
+        // L'affectation échappe la valeur pour XML ; les entités HTML (&eacute;)
+        // n'existent pas en XML et rendaient le document illisible.
+        $xml->$key = $value;
       }
       $dataEncoded = $xml->asXml();
       $this->getResponse()->setContentType('text/xml+oembed');
