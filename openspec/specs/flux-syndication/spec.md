@@ -43,6 +43,22 @@ restreint à un contributeur ou à un nombre d'items choisi.
 
 - **QUAND** le paramètre `contributor` accompagne la demande
 - **ALORS** le flux ne contient que les morceaux de ce contributeur
+- **ET** son titre et sa description nomment le contributeur
+- **ET** son lien renvoie à la liste des morceaux de ce contributeur
+
+### Requirement: Annonce du flux d'un contributeur
+
+Les pages filtrées sur un contributeur SHALL annoncer son flux.
+
+#### Scénario : Découverte par un lecteur de flux
+
+- **QUAND** un visiteur ouvre une page accompagnée du paramètre `c`, hors recherche
+- **ALORS** l'en-tête de la page déclare le flux de ce contributeur
+
+#### Scénario : Lien visible
+
+- **QUAND** un visiteur ouvre la liste des morceaux d'un contributeur
+- **ALORS** un lien « rss » vers son flux figure parmi les autres formats
 
 ### Requirement: Contenu d'un item
 

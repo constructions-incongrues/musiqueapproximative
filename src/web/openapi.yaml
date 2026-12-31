@@ -212,7 +212,9 @@ paths:
         - name: contributor
           in: query
           required: false
-          description: Restreint le flux aux morceaux d'un contributeur.
+          description: >-
+            Restreint le flux aux morceaux d'un contributeur, désigné par son nom
+            d'utilisateur. Le titre, la description et le lien du flux sont alors les siens.
           schema: { type: string }
         - name: count
           in: query
