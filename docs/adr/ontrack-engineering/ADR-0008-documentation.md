@@ -57,13 +57,12 @@ yours is the **tooling**, the **location** and the **audience**.
 
 | Clé | Valeur | Constat |
 | --- | --- | --- |
-| `docs.tool` | `starlight` | pas encore en place : le site est construit par Antora (`antora-playbook.yml`), à partir de 24 fichiers AsciiDoc |
-| `docs.root` | `docs/` | en place : `start_path: docs` dans `antora-playbook.yml` |
+| `docs.tool` | `starlight` | en place depuis le 2026-12-31 : `docs/astro.config.mjs` |
+| `docs.root` | `docs/` | en place : les pages sont dans `docs/src/content/docs/` |
 | `docs.audience` | `public` | en place : le dépôt est public et le site est servi par GitHub Pages |
 | `docs.channels` | `[main]` | en place : `.github/workflows/documentation.yml` publie à chaque poussée sur `main`, qui est aussi la mise en production du site |
 
-La recommandation est adoptée telle quelle. Antora reste en service jusqu'à la
-conversion.
+La recommandation est adoptée telle quelle. Starlight a remplacé Antora le 2026-12-31.
 
 ## Consequences
 
@@ -75,10 +74,7 @@ conversion.
 
 ### Negative
 
-- Le dépôt ne suit pas encore cette décision, et `ontrack check` échoue sur cette
-  ADR jusqu'à la conversion. Il faut convertir les pages AsciiDoc, l'interface et
-  la publication.
-- Les adresses des pages publiées changeront, sauf redirections.
+- Les adresses des pages publiées ont changé ; les anciennes redirigent.
 - Starlight ajoute un site Node.js à tenir à jour dans un dépôt PHP.
 - `public` interdit d'écrire un détail d'infrastructure ou une adresse interne
   dans une page.

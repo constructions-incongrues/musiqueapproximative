@@ -15,7 +15,7 @@ all:
       # À NE POSER QU'APRÈS la conversion des tables en utf8mb4 : avant, la
       # connexion enverrait de l'utf8mb4 vers des colonnes latin1, c'est-à-dire
       # le mécanisme qui détruisait, en pire. Voir
-      # docs/modules/ROOT/pages/migration-utf8mb4.adoc.
+      # docs/src/content/docs/guides/exploiter/migrer-en-utf8mb4.md.
       encoding: utf8mb4
 
 test:

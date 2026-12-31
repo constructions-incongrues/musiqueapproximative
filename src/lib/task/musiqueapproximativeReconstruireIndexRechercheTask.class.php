@@ -23,7 +23,7 @@
  * tache se lance donc a la main, APRES la livraison du code, jamais avant : un index
  * reconstruit avant que le champ soit declare indexable ne le contiendrait pas.
  *
- * Voir docs/modules/ROOT/pages/reconstruction-index-recherche.adoc.
+ * Voir docs/src/content/docs/guides/exploiter/reconstruire-l-index-de-recherche.md.
  */
 class musiqueapproximativeReconstruireIndexRechercheTask extends sfBaseTask
 {

@@ -14,7 +14,7 @@ Sept recettes de désastre sur dix-neuf appelaient `cdn.jsdelivr.net` et
 que le visiteur ne choisit pas. C'est la même raison qui avait fait verser Redoc le
 2026-08-18 : le visiteur n'a pas à être annoncé à un tiers.
 
-Voir `docs/modules/ROOT/pages/dependances-tierces.adoc`.
+Voir `docs/src/content/docs/explications/exploitation/dependances-tierces.md`.
 
 ## Ce qui autorise ce versement
 

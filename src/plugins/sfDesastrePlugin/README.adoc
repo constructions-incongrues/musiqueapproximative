@@ -8,7 +8,7 @@ Plugin Symfony 1.5 pour gérer un système de "désastres" basé sur des règles
 |===
 | Document | Ce qu'il dit
 
-| `docs/modules/ROOT/pages/desastres.adoc`
+| `docs/src/content/docs/guides/desastres/creer-un-desastre.md`
 | *Fait foi.* Comment la configuration fonctionne, comment écrire un désastre, ce que
   l'exercice coûte et pourquoi il n'y a pas de générateur.
 
@@ -95,7 +95,7 @@ La structure de la configuration — règles, recettes, syntaxe des requêtes, s
 n'est plus décrite ici, parce qu'elle l'était en double et que les deux descriptions
 avaient divergé.
 
-Elle est décrite dans `docs/modules/ROOT/pages/desastres.adoc`, qui fait foi.
+Elle est décrite dans `docs/src/content/docs/guides/desastres/creer-un-desastre.md`, qui fait foi.
 
 [IMPORTANT]
 ====

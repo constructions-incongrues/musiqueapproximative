@@ -45,7 +45,7 @@ jobs:
     #        c'est le risque de fond de cette montee.
     #   8.3  la plus recente que l'hebergement propose.
     #
-    # Cette matrice est ce qui empeche le verdict de docs/.../compatibilite-php-8.adoc de
+    # Cette matrice est ce qui empeche le verdict de docs/.../php-8/verdict.md de
     # vieillir en silence. Elle a trouve deux defauts que la mesure locale n'avait pas vus,
     # des ses deux premieres executions : la contrainte php de composer.json, et
     # `doctrine:insert-sql` sous PHP 8.

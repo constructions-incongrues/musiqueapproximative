@@ -54,7 +54,8 @@ updates:
       actions-mineures:
         update-types: [minor, patch]
 
-  # `package.json` ne porte que l'outillage du dépôt : le site n'a pas de build JavaScript.
+  # `package.json` ne porte que l'outillage du dépôt et la documentation : le site n'a pas
+  # de build JavaScript.
   - package-ecosystem: npm
     directory: /
     schedule:

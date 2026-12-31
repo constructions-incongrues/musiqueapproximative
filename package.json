@@ -1,11 +1,18 @@
 {
   "private": true,
   "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "docs:dev": "astro dev --root docs",
+    "docs:build": "astro build --root docs"
+  },
   "devDependencies": {
+    "@astrojs/starlight": "0.43.4",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@fission-ai/openspec": "2.5.0",
     "@trivoallan/ontrack": "^0.13.0",
-    "ontrack-engineering": "npm:@trivoallan/ontrack-engineering@^0.15.0"
+    "astro": "7.5.3",
+    "ontrack-engineering": "npm:@trivoallan/ontrack-engineering@^0.15.0",
+    "starlight-links-validator": "0.27.2"
   }
 }

@@ -86,7 +86,7 @@ function subsonic_load_fixtures()
  * INCREMENTAL — sa requete ne selectionne que les morceaux absents de l'index.
  * Sur un index deja peuple, elle ne fait rien. En production, apres un changement
  * de collation, il faut donc vider d'abord : voir
- * docs/modules/ROOT/pages/migration-utf8mb4.adoc.
+ * docs/src/content/docs/guides/exploiter/migrer-en-utf8mb4.md.
  */
 function subsonic_build_search_index()
 {

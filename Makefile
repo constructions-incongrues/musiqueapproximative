@@ -44,7 +44,7 @@ deploy: require-prod-password ## Configure et déploie l'application
 	@echo "  de production AVANT cette synchronisation, faute de quoi tout le site"
 	@echo "  lève « Unknown column 'p.track_duration' » — pages, flux et écritures"
 	@echo "  de l'administration comprises."
-	@echo "  Voir docs/modules/ROOT/pages/deploiement.adoc"
+	@echo "  Voir docs/src/content/docs/guides/exploiter/mettre-en-ligne.md"
 	@echo ""
 	PROFILE=$(PROFILE) docker-compose run --rm -e PROD_DATABASE_PASSWORD --entrypoint fixuid php make configure
 	# src/vendor est gitignoré mais part bien par rsync, les fichiers

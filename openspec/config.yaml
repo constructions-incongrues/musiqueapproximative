@@ -46,7 +46,7 @@ context: |
 
   Conventions du dépôt :
   - Commits : Conventional Commits (release-please gère version et CHANGELOG).
-  - Documentation de référence : AsciiDoc / Antora sous `docs/`. OpenSpec ne la
+  - Documentation de référence : Markdown / Starlight sous `docs/src/content/docs/`. OpenSpec ne la
     remplace pas — les artefacts décrivent un changement, `docs/` décrit l'état stable.
   - Langue : tout est rédigé en français (artefacts, specs, tâches, commits).
   - Le code legacy ne se refactore pas à l'occasion : un change ne touche que ce

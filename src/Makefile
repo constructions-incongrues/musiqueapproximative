@@ -42,7 +42,7 @@ configure: ## Configure l'application en fonction de l'environnement
 		echo "    make configure PROFILE=musiqueapproximative.localhost" >&2; \
 		echo "" >&2; \
 		echo "  Elle ne se lance PAS sur le serveur : voir" >&2; \
-		echo "  docs/modules/ROOT/pages/fichiers-de-configuration.adoc" >&2; \
+		echo "  docs/src/content/docs/explications/exploitation/gabarits-de-configuration.md" >&2; \
 		exit 1; \
 	fi; \
 	for DIST in `find . -iname '*-dist'`; do \

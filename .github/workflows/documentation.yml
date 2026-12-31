@@ -6,7 +6,8 @@ on:
       - main
     paths:
       - docs/**
-      - antora-playbook.yml
+      - package.json
+      - package-lock.json
       - .github/workflows/documentation.yml
   workflow_dispatch:
 
@@ -32,19 +33,18 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 20
+          node-version: 22
 
-      - name: Install Antora and extensions
-        # Antora part avec le passage à Starlight (ADR-0008), qui aura un verrou.
-        run: npm install -g @antora/cli@latest @antora/site-generator@latest asciidoctor-kroki # zizmor: ignore[adhoc-packages]
+      - name: Installer les dépendances
+        run: npm ci
 
-      - name: Generate documentation site
-        run: antora antora-playbook.yml
+      - name: Construire le site
+        run: npm run docs:build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: ./build/site
+          path: ./docs/dist
 
   deploy:
     environment:
