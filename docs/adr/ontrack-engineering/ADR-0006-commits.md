@@ -6,23 +6,23 @@ summary: >-
   Commit messages follow Conventional Commits, with its eleven types.
   Recommended: commitlint checks them, when versions come from commit
   messages.
-status: proposed
+status: accepted
 revision: 2
-date:
-authors: []
+date: 2026-12-31
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0006
 traits:
   commits:
-    scopes:
-    tool:
+    scopes: [adr, admin, api, catalogue, ci, dependabot, deps, deps-dev, desastres, dev, docs, exploitation, flux, formats, main, migration, openspec, php8, pm, release, securite, site, unicode]
+    tool: commitlint
 ---
 
 # Commits
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -49,60 +49,42 @@ Commits format, its **eleven types** (`feat`, `fix`, `docs`, `style`,
 breaking-change syntax. It is the one thing that makes histories comparable
 from one repository to the next.
 
-**What ontrack-engineering recommends for the tool, and why.**
+**Ce que ce dépôt décide.**
 
-| Key | Recommended value | Reason |
+| Clé | Valeur | Constat |
 | --- | --- | --- |
-| `commits.tool` | `commitlint` | **if this repository generates its versions from commit messages**: an off-format message then produces a wrong version, and review does not catch it reliably |
+| `commits.scopes` | les 23 portées listées en tête de ce fichier | celles qui servent plus d'une fois depuis juin 2026, plus `adr`, `flux`, `securite` et `deps-dev` |
+| `commits.tool` | `commitlint` | arrive avec cette décision : `commitlint.config.mjs` et `.github/workflows/commits.yml` |
 
-**Check that premise first.** If you set versions by hand, the
-recommendation falls, and `none` is just as good a value. The reason rests
-on that premise and only holds for repositories it describes.
+La recommandation est adoptée : release-please tire les versions des messages de commit.
 
-**For `commits.scopes`, ontrack-engineering has no value to recommend**, and that is
-information: scopes name **your** areas, and ontrack-engineering does not know them.
-A default list would be a guess dressed as a recommendation. Write one word
-per area you want to be able to filter on, and not one more. **`[]` is a
-full value**: a single-area repository has nothing to name, and a list
-invented on adoption ages worse than no list.
+**Règles.**
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root, and it reads the keys you ruled:
-
-- with `commitlint`, it runs your repository's commitlint on the commits
-  between `origin/HEAD` and `HEAD`, with the Conventional Commits rules and
-  your scopes (`[]` refuses any scope). Install `@commitlint/cli` and
-  `@commitlint/config-conventional` as dev dependencies; without them, the
-  check fails and names the missing one. In a new repository with no
-  `origin` remote yet, it reads every commit. If your CI checkout has no
-  `origin/HEAD`, append the base you compare to, as in
-  `check: npx --no-install ontrack-engineering-check ADR-0006 --from origin/main`;
-- with `hook` or `none`, it prints that there is nothing to check, and
-  passes.
+1. Les messages suivent Conventional Commits, avec les onze types de la norme : `feat`,
+   `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+2. La portée est facultative. `main` sert à release-please, `deps` et `deps-dev` à Dependabot.
+3. Une nouvelle portée s'ajoute dans ce fichier et nulle part ailleurs.
+4. Le titre de la pull request suit la même règle : c'est lui qui devient le message sur
+   `main` quand la branche a plusieurs commits.
+5. Les messages sont en français.
 
 ## Consequences
 
 ### Positive
 
-- An agent picks a scope from a closed list instead of inventing one, so
-  the history can be filtered by area.
-- With `commitlint` in CI, an off-format message is refused before it can
-  produce a wrong version.
+- Un message qui fausserait la version ou le journal des changements se voit avant la
+  fusion.
 
 ### Negative
 
-- `commitlint` is one more dependency and one more CI job to keep working.
-- A closed scope list has to be updated when the repository grows a new
-  area; until then, the new area has no scope.
+- Un commit intermédiaire mal formé fait échouer le contrôle, même s'il disparaît à la
+  fusion.
+- Deux paquets npm de plus, `@commitlint/cli` et `@commitlint/config-conventional`.
 
 ### Neutral
 
-- The eleven types and the breaking-change syntax apply whatever you rule
-  here.
+- `ontrack check` applique en plus la limite de 100 caractères par ligne, que
+  `commitlint.config.mjs` lève pour Dependabot.
 
 ## Alternatives Considered
 

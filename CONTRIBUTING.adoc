@@ -25,7 +25,14 @@ Ce projet utilise https://www.conventionalcommits.org/[Conventional Commits] pou
 * *refactor*: Refactoring du code
 * *perf*: Amélioration de performance
 * *test*: Ajout ou modification de tests
+* *build*: Dépendances et construction
+* *ci*: Intégration continue
 * *chore*: Maintenance et tâches diverses
+* *revert*: Annulation d'un commit
+
+La portée, facultative, se choisit dans la liste de
+`docs/adr/ontrack-engineering/ADR-0006-commits.md`. commitlint vérifie les commits et le
+titre de chaque pull request.
 
 === Exemples
 

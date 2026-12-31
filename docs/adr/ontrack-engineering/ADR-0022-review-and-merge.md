@@ -47,8 +47,10 @@ the review.
 
 **Écart avec la recommandation :** elle interdit à un agent de fusionner, même sur
 demande. Ici, un agent fusionne la pull request que le mainteneur lui désigne. C'est
-l'usage actuel, et le mainteneur garde la décision de chaque mise en ligne. Les
-instructions en tête de ce fichier sont réécrites en ce sens.
+l'usage actuel, et le mainteneur garde la décision de chaque mise en ligne. ontrack
+recopie les instructions en tête de ce fichier telles que la track les livre : la
+décision en vigueur est donc portée par
+[ADR-0001 locale](../local/ADR-0001-fusion-sur-demande.md), qui remplace celle-ci.
 
 **Règles.**
 
