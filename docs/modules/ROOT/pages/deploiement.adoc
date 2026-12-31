@@ -43,12 +43,6 @@ Détail complet et étapes suivantes : xref:api-subsonic.adoc[].
 `.github/workflows/mise-en-ligne.yml` déplace la branche `production` sur ce tag, purge
 Cloudflare et vérifie que le site répond.
 
-[IMPORTANT]
-====
-Ceci vaut une fois Plesk réglé sur la branche `production`, dans son extension Git. Tant
-qu'il suit encore `main`, chaque fusion met en ligne. Retirer cet encadré après la bascule.
-====
-
 Pour revenir à une version antérieure : onglet « Actions », workflow « Mise en ligne »,
 « Run workflow », et choisir le tag voulu dans la liste des branches et des tags. Le code
 recule, pas la base de données. Seules les versions postérieures à la 1.13.0 le permettent.

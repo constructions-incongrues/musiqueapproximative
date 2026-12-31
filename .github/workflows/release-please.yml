@@ -25,7 +25,9 @@ jobs:
         with:
           manifest-file: .release-please-manifest.json
 
-  # ADR-0019 : la liste des composants de chaque version est jointe à sa release.
+  # ADR-0019 : la liste des composants de chaque version est jointe à sa release. Une
+  # release publiée ne se modifie plus (réglage du dépôt) : release-please la crée en
+  # brouillon (`draft`), et ce job la publie une fois le fichier joint.
   composants:
     name: Liste des composants
     needs: release-please
@@ -55,6 +57,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.release-please.outputs.tag }}
         run: gh release upload "$TAG" sbom.cdx.json --clobber
+
+      - name: Publier la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.release-please.outputs.tag }}
+        run: gh release edit "$TAG" --draft=false
 
   # ADR-0012 : une version publiée part en ligne.
   mise-en-ligne:
