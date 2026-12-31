@@ -22,6 +22,35 @@ class restActions extends sfActions
   /** Plafond impose a tout parametre de taille. */
   const MAX_SIZE = 500;
 
+  /**
+   * Paramètres lus par ce module, et leur validateur. Les bornes des tailles restent
+   * dans boundedSize() et offset(), qui ramènent une valeur trop grande au plafond.
+   */
+  protected function getParameterValidators()
+  {
+    return array(
+      'method'       => maRequestParameters::text(),
+      'f'            => maRequestParameters::text(),
+      // SubsonicResponse::render() remplace un nom de fonction invalide par « callback ».
+      'callback'     => maRequestParameters::text(),
+      'u'            => maRequestParameters::text(),
+      'id'           => maRequestParameters::text(),
+      'type'         => maRequestParameters::text(),
+      'query'        => maRequestParameters::text(),
+      'size'         => maRequestParameters::integer(),
+      'offset'       => maRequestParameters::integer(),
+      'artistCount'  => maRequestParameters::integer(),
+      'artistOffset' => maRequestParameters::integer(),
+      'songCount'    => maRequestParameters::integer(),
+      'songOffset'   => maRequestParameters::integer(),
+    );
+  }
+
+  public function preExecute()
+  {
+    maRequestParameters::clean($this->getContext(), $this->getParameterValidators());
+  }
+
   public function executeIndex(sfWebRequest $request)
   {
     // Le toolbar de debug corrompt les reponses non-HTML en dev.
