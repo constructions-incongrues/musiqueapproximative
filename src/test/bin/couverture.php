@@ -3,21 +3,21 @@
 /**
  * Mesure la couverture des tests unitaires, en lignes, sur le code écrit à la main.
  *
- *   phpdbg -qrr test/bin/couverture.php [--minimum=90] [--details] [--resume=fichier.md]
+ *   php test/bin/couverture.php [--minimum=90] [--details] [--resume=fichier.md]
  *
  * ADR-0007 fixe la cible et ses bornes : tests unitaires seulement, ni tests, ni
  * fichiers générés, ni gabarits. `measured_files()` traduit ces bornes en chemins.
  *
- * phpdbg est livré avec PHP, y compris dans l'image Docker du projet. Il sait relever
- * les lignes exécutées, ce qui évite d'ajouter Xdebug ou PCOV.
+ * L'extension PCOV relève les lignes exécutées. Elle est dans l'image Docker du projet et
+ * dans la CI, jamais en production.
  *
  * Chaque script de test tourne dans son propre processus, comme avec `test:unit` : les
  * tests déclarent des fonctions globales et partagent la base de test.
  */
 
-if ('phpdbg' !== PHP_SAPI)
+if (!extension_loaded('pcov'))
 {
-  fwrite(STDERR, "À lancer avec phpdbg : phpdbg -qrr test/bin/couverture.php\n");
+  fwrite(STDERR, "L'extension PCOV manque. L'image Docker du projet la porte : mise run couverture.\n");
   exit(2);
 }
 
@@ -205,7 +205,13 @@ function test_scripts($root)
 function run_child($mode, $argument, &$status = null)
 {
   $result = tempnam(sys_get_temp_dir(), 'couverture');
-  $command = array(PHP_BINARY, '-qrr', __FILE__, $mode, $argument, $result);
+  $command = array(
+    PHP_BINARY,
+    '-d', 'pcov.enabled=1',
+    '-d', 'pcov.directory='.dirname(dirname(__DIR__)),
+    '-d', 'pcov.exclude=#/src/(vendor|cache)/#',
+    __FILE__, $mode, $argument, $result,
+  );
 
   exec(implode(' ', array_map('escapeshellarg', $command)).' 2>&1', $output, $status);
 
@@ -224,14 +230,15 @@ function run_child($mode, $argument, &$status = null)
 function collect_executed_lines($root, $script, $result)
 {
   register_shutdown_function(function () use ($root, $result) {
+    pcov\stop();
     $lines = array();
 
-    foreach (phpdbg_end_oplog() as $file => $numbers)
+    foreach (pcov\collect(pcov\all) as $file => $numbers)
     {
-      if (0 === strpos($file, $root.'/') && 0 !== strpos($file, $root.'/vendor/'))
-      {
-        $lines[$file] = array_keys($numbers);
-      }
+      // PCOV rend toutes les lignes exécutables ; -1 marque celles qui n'ont pas servi.
+      $lines[$file] = array_keys(array_filter($numbers, function ($count) {
+        return $count > 0;
+      }));
     }
 
     file_put_contents($result, json_encode($lines));
@@ -246,7 +253,7 @@ function collect_executed_lines($root, $script, $result)
     }
   });
 
-  phpdbg_start_oplog();
+  pcov\start();
 
   // Portée globale : les scripts de test y déclarent $t et leurs variables.
   (function () use ($script) {
@@ -271,9 +278,11 @@ function collect_executable_lines($file, $result)
     }
   });
 
+  pcov\start();
   include $file;
+  pcov\stop();
 
-  $lines = phpdbg_get_executable(array('files' => array($file)));
+  $lines = pcov\collect(pcov\inclusive, array($file));
   file_put_contents($result, json_encode(isset($lines[$file]) ? array_keys($lines[$file]) : array()));
 }
 

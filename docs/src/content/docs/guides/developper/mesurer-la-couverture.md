@@ -27,8 +27,12 @@ le taux paraît en annotation sur la pull request. Le détail est dans le résum
 
 ## Comment c'est mesuré
 
-`src/test/bin/couverture.php` lance chaque test unitaire sous `phpdbg`, livré avec PHP. Il
-n'y a donc ni Xdebug ni PCOV à installer. La mesure se fait sous PHP 7.4 : sous PHP 8,
-`phpdbg` s'arrête parfois en erreur de segmentation.
+`src/test/bin/couverture.php` lance chaque test unitaire avec l'extension PCOV, qui relève
+les lignes exécutées. Elle est installée dans l'image Docker de développement et dans la CI,
+jamais en production. Après une mise à jour du dépôt, `mise run build` l'ajoute à une image
+déjà construite.
+
+`phpdbg`, livré avec PHP, a servi un temps sous PHP 7.4. Sous PHP 8.3, il plante à chaque
+mesure.
 
 Voir aussi [Écrire un test](/musiqueapproximative/guides/developper/ecrire-un-test/).

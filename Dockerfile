@@ -25,6 +25,10 @@ RUN addgroup --gid 1000 musiqueapproximative && \
 # Install additional packages and PHP extensions
 RUN apt-get update && apt-get install -y bash curl gettext git make zip && docker-php-ext-install -j$(nproc) opcache pdo_mysql
 
+# PCOV mesure la couverture des tests (mise run couverture). Éteint le reste du temps.
+RUN pecl install pcov-1.0.12 && docker-php-ext-enable pcov && \
+    echo "pcov.enabled = 0" >> /usr/local/etc/php/conf.d/docker-php-ext-pcov.ini
+
 # Copy application sources to container
 COPY --chown=musiqueapproximative:musiqueapproximative ./src /usr/local/src
 
