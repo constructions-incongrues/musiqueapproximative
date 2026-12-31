@@ -123,6 +123,9 @@ C'est un constat, pas un reproche : le site n'a pas de bibliothèque de composan
   recherche prenne sa propre ligne.
 - **Contributeurs** : deux colonnes flex à 48%, `min-width: 300px`, qui s'empilent
   sous 768px en inversant l'ordre (« À propos » remonte en premier).
+- **« À propos »** : trois groupes, « Écouter et suivre », « Participer », « Technique et
+  crédits ». Le dernier est un `<details>`, ouvert par défaut et replié sous 768px.
+  `?sans-desastre` reste hors du repli : une sortie introuvable n'en est pas une.
 - **Point d'arrêt principal** : 768px. Les autres (1200, 1050, 800, 720, 630, 530,
   480, 430, 370) ne servent que l'échelle du titre et deux ajustements.
 - **Rayon de bordure** : aucun, nulle part.

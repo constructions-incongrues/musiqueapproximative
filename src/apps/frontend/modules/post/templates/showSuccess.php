@@ -16,7 +16,6 @@
 <?php end_slot() ?>
 
 <?php slot('formats_footer') ?>
-<h2>Servez-vous !</h2>
 <p>Ce post est aussi disponible aux formats suivants :
   <?php foreach ($formats as $name => $format): ?>
     <?php if ($format['display']): ?>
@@ -24,8 +23,6 @@
     <?php endif ?>
   <?php endforeach; ?>
 </p>
-<br />
-<br />
 <?php end_slot() ?>
 
 <?php if (sfConfig::get('app_theme', 'musiqueapproximative') == 'musiqueapproximative' && $is_glitch_active): ?>

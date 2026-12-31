@@ -14,7 +14,6 @@
 <?php end_slot() ?>
 
 <?php slot('formats_footer') ?>
-<h2>Servez-vous !</h2>
 <p>Cette playlist est aussi disponible aux formats suivants :
 <?php foreach ($formats as $name => $format): ?>
   <?php if ($format['display']): ?>
@@ -25,8 +24,6 @@
   <a href="<?php echo url_for('@post_feed?contributor='.urlencode($sf_request->getParameter('c'))) ?>" title="S'abonner aux morceaux de ce contributeur (application/rss+xml)">rss</a>
   <?php endif ?>
 </p>
-<br />
-<br />
 <?php end_slot() ?>
 
 <section class="all-tracks">
