@@ -58,6 +58,11 @@ run = "npx --no-install openspec update --force"
 description = "Construit l'image Docker de développement ; la production n'a rien à construire"
 run = "make build PROFILE=musiqueapproximative.localhost"
 
+# La cible se lit dans ADR-0007, seul endroit où elle est écrite.
+[tasks.couverture]
+description = "Mesure la couverture des tests unitaires (base de test requise : mise run test-init)"
+run = "docker-compose exec -T php phpdbg -qrr test/bin/couverture.php --details --minimum=\"$(sed -n 's/^ *coverage_target: *//p' docs/adr/ontrack-engineering/ADR-0007-tests.md)\""
+
 [tasks.check]
 description = "À lancer avant de pousser : lint, test, puis ontrack check"
 depends = ["lint", "test"]

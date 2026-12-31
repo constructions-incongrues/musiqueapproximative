@@ -46,6 +46,9 @@ docker-compose exec php php symfony test:functional
 docker-compose exec php php symfony test:unit filter/JsonApiFilterTest   # single unit test
 ```
 
+`mise run couverture` measures unit test line coverage with phpdbg (target: ADR-0007) and lists
+the lines no unit test runs. CI fails below the target.
+
 Unit tests live in `src/test/unit/`, functional tests in `src/test/functional/{admin,frontend}/`.
 
 ### Lint / syntax

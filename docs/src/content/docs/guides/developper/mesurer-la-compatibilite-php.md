@@ -2,7 +2,7 @@
 title: Mesurer la compatibilité PHP
 description: Rejouer la suite sous une autre version de PHP
 sidebar:
-  order: 6
+  order: 7
 ---
 
 ## Reproduire la mesure

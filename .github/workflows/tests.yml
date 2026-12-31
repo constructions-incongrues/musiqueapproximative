@@ -266,6 +266,15 @@ jobs:
           cd src
           php symfony test:functional admin
 
+      - name: Couverture des tests unitaires
+        # Une seule version suffit : le code mesuré est le même. 7.4, parce que c'est
+        # celle de l'image Docker du projet, et que phpdbg y est stable.
+        if: matrix.php == '7.4'
+        run: |
+          minimum=$(sed -n 's/^ *coverage_target: *//p' docs/adr/ontrack-engineering/ADR-0007-tests.md)
+          cd src
+          phpdbg -qrr test/bin/couverture.php --minimum="$minimum" --resume="$GITHUB_STEP_SUMMARY"
+
   # Un seul nom à exiger dans le ruleset, qui ne change pas quand la matrice change.
   # Exiger « Suite de tests (PHP 8.1) » bloquerait toute fusion le jour où 8.1 sort de
   # la matrice.

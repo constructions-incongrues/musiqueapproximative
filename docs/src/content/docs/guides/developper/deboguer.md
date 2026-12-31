@@ -2,7 +2,7 @@
 title: Déboguer
 description: Outils et dépannage de l'environnement local
 sidebar:
-  order: 5
+  order: 6
 ---
 
 ## Outils de développement

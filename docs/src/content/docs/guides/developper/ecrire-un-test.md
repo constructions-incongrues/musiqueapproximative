@@ -45,21 +45,12 @@ Deux conséquences pour qui écrit un test :
 
 `src/test/functional/frontend/desastreCacheTest.php` montre le motif.
 
-## Couverture de code
+## Tester une action ou une tâche
 
-:::note
-La couverture de code n'est pas encore configurée pour ce projet.
-:::
+Deux amorces évitent de passer par HTTP ou par la ligne de commande :
 
-Pour l'ajouter, installer PHPUnit avec Xdebug :
-
-```bash
-# Dans le Dockerfile
-RUN pecl install xdebug && docker-php-ext-enable xdebug
-
-# Générer le rapport
-phpunit --coverage-html coverage/
-```
+- `test/bootstrap/action.php` appelle une action directement, avec `run_action()` ;
+- `test/bootstrap/task.php` lance une tâche sur la base de test, avec `run_task()`.
 
 ## Bonnes pratiques
 
