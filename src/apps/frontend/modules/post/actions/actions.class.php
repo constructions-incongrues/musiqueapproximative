@@ -383,6 +383,8 @@ class postActions extends sfActions
     $this->formats = $formats;
     $this->posts = $posts;
     $this->list_title = $list_title;
+    // Une liste vide propose une sortie plutôt qu'une page nue.
+    $this->suggestion = count($posts) ? null : Doctrine_Core::getTable('Post')->getRandomPost();
   }
 
   public function executeFeed(sfWebRequest $request)

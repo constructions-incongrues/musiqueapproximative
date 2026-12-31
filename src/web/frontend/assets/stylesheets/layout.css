@@ -52,13 +52,13 @@
 
 /* Navigation mobile */
 @media screen and (max-width: 768px) {
-  .nav-l:not(.mobile) > p,
-  .nav-r:not(.mobile) > p {
+  .nav-l > p,
+  .nav-r > p {
     display: none;
   }
 
   .mobile {
-    display: block;
+    display: flex;
   }
 }
 

@@ -8,6 +8,14 @@
 
   <?php
   $chk = sfConfig::get('app_version', 'dev');
+  // Les habillages et le lecteur marchent avec le gabarit : une copie gardée par le
+  // navigateur ou le service worker ne doit pas survivre à leur modification, même entre
+  // deux versions. Même procédé que les désastres (sfDesastreManager).
+  $actif = function ($chemin) use ($chk, $sf_request) {
+    $date = @filemtime(sfConfig::get('sf_web_dir').$chemin);
+
+    return $sf_request->getRelativeUrlRoot().$chemin.'?v='.$chk.($date ? '-'.$date : '');
+  };
   ?>
   <!-- favicon and other icons -->
   <meta name="msapplication-TileColor" content="#ffffff">
@@ -24,13 +32,13 @@
   <!--[if lt IE 9]>
     <script src="<?php echo $sf_request->getRelativeUrlRoot() ?>/frontend/assets/javascripts/html5.js?v=<?php echo $chk ?>"></script>
     <![endif]-->
-  <link rel="stylesheet" href="<?php echo $sf_request->getRelativeUrlRoot() ?>/frontend/assets/stylesheets/main.css?v=<?php echo $chk ?>" type="text/css">
+  <link rel="stylesheet" href="<?php echo $actif('/frontend/assets/stylesheets/main.css') ?>" type="text/css">
   <link rel="stylesheet" href="<?php echo $sf_request->getRelativeUrlRoot() ?>/frontend/assets/stylesheets/reset.css?v=<?php echo $chk ?>" type="text/css"><!--[if (gt IE 8) | (IEMobile)]><!-->
-  <link rel="stylesheet" href="<?php echo $sf_request->getRelativeUrlRoot() ?>/frontend/assets/stylesheets/layout.css?v=<?php echo $chk ?>" type="text/css"><!--<![endif]-->
+  <link rel="stylesheet" href="<?php echo $actif('/frontend/assets/stylesheets/layout.css') ?>" type="text/css"><!--<![endif]-->
   <!--[if (lt IE 9) & (!IEMobile)]>
     <link rel="stylesheet" href="<?php echo $sf_request->getRelativeUrlRoot() ?>/frontend/assets/stylesheets/ie.css?v=<?php echo $chk ?>" />
     <![endif]-->
-  <link type="text/css" href="<?php echo $sf_request->getRelativeUrlRoot() ?>/frontend/assets/player/skin/ma2/ma.css?v=<?php echo $chk ?>" rel="stylesheet">
+  <link type="text/css" href="<?php echo $actif('/frontend/assets/player/skin/ma2/ma.css') ?>" rel="stylesheet">
 
   <link type="text/css" href="<?php echo sprintf('%s/theme/%s/main.css?v=%s', $sf_request->getRelativeUrlRoot(), sfConfig::get('app_theme', 'musiqueapproximative'), $chk) ?>" rel="stylesheet">
 
@@ -86,10 +94,11 @@
     data-random="<?php echo (int) $sf_request->getParameter('random', 0) ?>"
     data-contributor="<?php echo $attribut($sf_request->getParameter('c')) ?>">
     <header>
+      <p class="site"><a href="<?php echo url_for('@homepage') ?>"><?php echo sfConfig::get('app_title') ?></a></p>
       <?php include_slot('browse') ?>
       <div class="search-container">
         <form id="search" method="get" action="<?php echo url_for('post_list') ?>">
-          <input type="text" class="search" name="q" value="<?php echo $sf_request->getParameter('q') ?>"> <input type="submit" class="submit" value="Search !">
+          <input type="text" class="search" name="q" aria-label="Chercher un artiste ou un titre" placeholder="un artiste, un titre" value="<?php echo $sf_request->getParameter('q') ?>"> <input type="submit" class="submit" value="Chercher !">
         </form>
       </div>
       <!-- posts list -->
@@ -205,7 +214,7 @@
   <!-- Hors de #page, et jamais remplacé : c'est ce qui permet à la musique de continuer -->
   <audio id="lecteur-audio" preload="metadata"></audio>
   <script src="<?php echo $sf_request->getRelativeUrlRoot() ?>/desastres/shared/desastres.js?v=<?php echo $chk ?>"></script>
-  <script src="<?php echo $sf_request->getRelativeUrlRoot() ?>/frontend/assets/javascripts/lecteur.js?v=<?php echo $chk ?>"></script>
+  <script src="<?php echo $actif('/frontend/assets/javascripts/lecteur.js') ?>"></script>
   <!-- Désastres -->
   <?php include_javascripts(); ?>
   <script type="text/javascript">

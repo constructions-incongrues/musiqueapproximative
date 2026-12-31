@@ -83,7 +83,10 @@ header p:nth-child(3) {
 
 .contributors p {
   padding: 0 0 0 0;
-  text-align: justify;
+}
+
+.about p {
+  line-height: 1.4;
 }
 
 div.descriptif p {
@@ -213,6 +216,33 @@ a:hover.all-tracks-l span span span {
   font-weight: bold;
 }
 
+/* Au clavier : l'inversion du survol, plus trois filets blanc, noir, blanc. À trois, il en
+   reste toujours un de visible, sur la dalle, sur le fond et sous un désastre. */
+:focus-visible {
+  outline: 2px solid #fff;
+  box-shadow:
+    0 0 0 4px #000,
+    0 0 0 6px #fff;
+}
+
+/* Reçoit le focus après chaque navigation, sans être un contrôle */
+#page:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+header a:focus-visible,
+.all-tracks a:focus-visible,
+.contributors a:focus-visible {
+  background-color: #fff;
+  color: #000;
+}
+
+article p.author a:focus-visible {
+  background-color: #000;
+  color: #fff;
+}
+
 /* ====== Layout / Structure ====== */
 header {
   display: flex !important;
@@ -281,10 +311,71 @@ article {
 }
 
 /* Glisser une barre du lecteur au doigt ne doit pas faire défiler la page */
-.jp-progress,
-.jp-volume-bar,
-.jp-pitch-bar {
+.jp-progress {
   touch-action: none;
+}
+
+/* Bandeau : le nom du site ramène à l'accueil */
+header .site {
+  margin-right: 20px;
+}
+
+header .search-container {
+  margin-left: auto;
+}
+
+/* Liste : décompte, ou absence de résultat */
+.all-tracks h1 {
+  padding: 20px 0;
+  font-family: "Arvo", sans-serif;
+  font-size: 1.3rem;
+  overflow-wrap: anywhere;
+}
+
+.formats,
+.suggestion {
+  color: #bbb;
+  font-family: "Rambla", sans-serif;
+}
+
+.suggestion {
+  padding-bottom: 40px;
+}
+
+.formats a,
+.suggestion a {
+  color: #bbb;
+}
+
+.formats a:hover,
+.suggestion a:hover {
+  background-color: #fff;
+  color: #000;
+}
+
+/* Précédent et suivant, sous « play » : l'affichage est décidé par `.mobile` */
+.enchainer {
+  gap: 10px;
+}
+
+article .jp-interface .enchainer {
+  padding: 13px 0 0 0;
+}
+
+article .enchainer a {
+  flex: 1;
+  height: 44px;
+  background-color: #000;
+  color: #fff;
+  font-size: 1.3rem;
+  line-height: 44px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+article .enchainer a:hover {
+  background-color: #aaa;
+  color: #000;
 }
 
 /* Title */
@@ -347,7 +438,7 @@ input.search {
 
 /* Author */
 .author {
-  margin-top: 70px;
+  margin-top: 20px;
   padding: 0;
   text-align: center;
 }
@@ -532,8 +623,13 @@ img {
 
 /* Contributors list */
 @media screen and (max-width: 480px) {
+  .contributors_ul {
+    column-gap: 10px;
+  }
+
   .contributors_ul ul {
-    width: 100%;
+    width: calc(50% - 10px);
+    overflow-wrap: anywhere;
   }
 }
 

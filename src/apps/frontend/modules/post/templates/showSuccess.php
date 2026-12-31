@@ -265,17 +265,6 @@
           <a data-nav="prev" title="<?php echo sprintf('%s - %s', $post_previous->track_author, $post_previous->track_title) ?>" href="<?php echo url_for(sprintf('@post_show?slug=%s&%s', $post_previous->slug, $sf_data->getRaw('common_query_string'))) ?>"><img src="<?php echo $sf_request->getRelativeUrlRoot() ?>/theme/<?php echo sfConfig::get('app_theme', 'musiqueapproximative') ?>/images/left4.svg"></a>
         <?php endif; ?>
       </p>
-
-      <div class="nav-l mobile">
-        <p>
-          <?php if ($post_previous): ?>
-            <a data-nav="prev" title="<?php echo sprintf('%s - %s', $post_previous->track_author, $post_previous->track_title) ?>" href="<?php echo url_for(sprintf('@post_show?slug=%s&%s', $post_previous->slug, $sf_data->getRaw('common_query_string'))) ?>">Précédent</a> /
-          <?php endif; ?>
-          <?php if ($post_next): ?>
-            <a data-nav="next" title="<?php echo sprintf('%s - %s', $post_next->track_author, $post_next->track_title) ?>" href="<?php echo url_for(sprintf('@post_show?slug=%s&%s', $post_next->slug, $sf_data->getRaw('common_query_string'))) ?>">Suivant</a>
-          <?php endif; ?>
-        </p>
-      </div>
     </div>
 
 
@@ -311,20 +300,27 @@
               </li>
               <li>
                 <?php if ($sf_request->getParameter('random') == '1'): ?>
-                  <a href="#" role="button" id="random">random</a>
+                  <a href="#" role="button" aria-pressed="true" id="random">random</a>
                 <?php else: ?>
-                  <a href="#" role="button" id="random" class="not">random</a>
+                  <a href="#" role="button" aria-pressed="false" id="random" class="not">random</a>
                 <?php endif; ?>
               </li>
             </ul>
+            <p class="enchainer mobile">
+              <?php if ($post_previous): ?>
+                <a data-nav="prev" title="<?php echo sprintf('%s - %s', $post_previous->track_author, $post_previous->track_title) ?>" href="<?php echo url_for(sprintf('@post_show?slug=%s&%s', $post_previous->slug, $sf_data->getRaw('common_query_string'))) ?>">Précédent</a>
+              <?php endif; ?>
+              <?php if ($post_next): ?>
+                <a data-nav="next" title="<?php echo sprintf('%s - %s', $post_next->track_author, $post_next->track_title) ?>" href="<?php echo url_for(sprintf('@post_show?slug=%s&%s', $post_next->slug, $sf_data->getRaw('common_query_string'))) ?>">Suivant</a>
+              <?php endif; ?>
+            </p>
             <div class="jp-controls-wrapper">
-              <div class="jp-volume-bar">
-                <div class="jp-volume-bar-value"></div>
-              </div>
-              <div class="jp-pitch-bar">
-                <div class="jp-pitch-handle"></div>
-                <div class="jp-pitch-value">x1.0</div>
-              </div>
+              <label class="jp-reglage">Volume
+                <input type="range" class="jp-volume-bar" min="0" max="1" step="0.01" value="0.8">
+              </label>
+              <label class="jp-reglage">Vitesse <span class="jp-pitch-value">x1.00</span>
+                <input type="range" class="jp-pitch-bar" min="0.5" max="1.5" step="0.01" value="1">
+              </label>
               <div class="jp-time-holder">
                 <div class="jp-duration"></div>
                 <div class="jp-current-time"></div>
