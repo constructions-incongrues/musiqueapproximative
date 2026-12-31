@@ -382,17 +382,13 @@ Le système utilise des schémas JSON pour valider la configuration.
 . Ajouter la directive `# yaml-language-server` en haut des fichiers
 . Profiter de l'autocomplétion ! 🎉
 
-**Validation en ligne de commande** :
+**Validation en CI** :
+
+La suite de tests confronte chaque fichier à son schéma. Un fichier non conforme fait échouer la CI.
 
 [source,bash]
 ----
-npm install -g ajv-cli
-
-# Valider un fichier de règles
-ajv validate -s schemas/regles.schema.json -d regles/colors.yml
-
-# Valider un fichier de recettes
-ajv validate -s schemas/recettes.schema.json -d recettes/tts.yml
+docker-compose exec php php symfony test:unit plugins/DesastreSchemas
 ----
 
 == Développement
