@@ -213,16 +213,34 @@ a:hover.all-tracks-l span span span {
   background: none;
 }
 
+/* Sans flèche. Sur grand écran, un simple titre ; replié sur petit écran, il se
+   souligne comme un lien, seul signe qu'il s'ouvre. */
 .about summary {
-  cursor: pointer;
+  list-style: none;
+}
+
+.about summary::-webkit-details-marker {
+  display: none;
+}
+
+@media screen and (min-width: 769px) {
+  .about summary {
+    pointer-events: none;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .about summary {
+    cursor: pointer;
+  }
+
+  .about details:not([open]) summary h2 {
+    text-decoration: underline;
+  }
 }
 
 .about summary h2 {
   display: inline-block;
-}
-
-.about summary::marker {
-  color: #fff;
 }
 
 .about a:hover {

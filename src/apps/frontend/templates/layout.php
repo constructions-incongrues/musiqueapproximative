@@ -205,6 +205,9 @@
           <script>
             if (window.matchMedia('(max-width: 768px)').matches) {
               document.getElementById('technique').open = false;
+            } else {
+              // Un simple titre sur grand écran : la tabulation ne s'y arrête pas
+              document.querySelector('#technique summary').tabIndex = -1;
             }
           </script>
         </div>
