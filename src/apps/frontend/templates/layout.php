@@ -138,15 +138,6 @@
           <p>
             <a href="http://feeds.feedburner.com/musique-approximative">S'abonner au flux RSS</a>
           </p>
-          <p>
-            <a href="http://radio.musiqueapproximative.net">Radio Approximative</a> est un projet musical et informatique où chaque émission est générée aléatoirement à partir du corpus de morceaux disponibles et de génériques et jingles créés par les contributeurs du site.
-          </p>
-          <p>
-            Le site s'abîme parfois tout seul : les pages se déforment, le son
-            fatigue. C'est voulu. Ajoutez
-            <code>?sans-desastre</code>
-            à l'adresse pour les couper, son compris.
-          </p>
           <div class="clavier">
             <p>Au clavier :</p>
             <ul class="shortcuts" id="shortcuts">
@@ -211,6 +202,19 @@
               document.querySelector('#bidouiller summary').tabIndex = -1;
             }
           </script>
+
+          <h2>
+            Appendices
+          </h2>
+          <p>
+            <a href="http://radio.musiqueapproximative.net">Radio Approximative</a> est un projet musical et informatique où chaque émission est générée aléatoirement à partir du corpus de morceaux disponibles et de génériques et jingles créés par les contributeurs du site.
+          </p>
+          <p>
+            Désastres : le site s'abîme parfois tout seul, les pages se déforment, le son
+            fatigue. C'est voulu. Ajoutez
+            <code>?sans-desastre</code>
+            à l'adresse pour les couper, son compris.
+          </p>
         </div>
         <div class="contributors_ul">
           <?php include_component('post', 'contributors') ?>
