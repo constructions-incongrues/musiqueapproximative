@@ -207,19 +207,17 @@
             Appendices
           </h2>
           <p>
-            <a href="http://radio.musiqueapproximative.net">Radio Approximative</a> est un projet musical et informatique où chaque émission est générée aléatoirement à partir du corpus de morceaux disponibles et de génériques et jingles créés par les contributeurs du site.
+            <a href="https://constructions-incongrues.github.io/musiqueapproximative/explications/desastres/fonctionnement/">Désastres</a> et autres facéties.
+            Pour les couper, son compris, ajoutez <code>?sans-desastre</code> à l'adresse.
           </p>
           <p>
             <a href="https://monpoteledj.musiqueapproximative.net/">Mon pote le DJ</a>, pour les tourne-tablistes.
           </p>
           <p>
-            <a href="https://sos.musiqueapproximative.net/">SOS</a>, pour les urgences téléphoniques.
+            <a href="http://radio.musiqueapproximative.net">Radio Approximative</a>, l'autoradiophone.
           </p>
           <p>
-            <a href="https://constructions-incongrues.github.io/musiqueapproximative/explications/desastres/fonctionnement/">Désastres</a> : le site s'abîme parfois tout seul, les pages se déforment, le son
-            fatigue. C'est voulu. Ajoutez
-            <code>?sans-desastre</code>
-            à l'adresse pour les couper, son compris.
+            <a href="https://sos.musiqueapproximative.net/">SOS</a>, pour les urgences téléphoniques.
           </p>
         </div>
         <div class="contributors_ul">
