@@ -213,6 +213,9 @@
             <a href="https://monpoteledj.musiqueapproximative.net/">Mon pote le DJ</a>, pour les tourne-tablistes.
           </p>
           <p>
+            <a href="https://sos.musiqueapproximative.net/">SOS</a>, pour les urgences.
+          </p>
+          <p>
             <a href="https://constructions-incongrues.github.io/musiqueapproximative/explications/desastres/fonctionnement/">Désastres</a> : le site s'abîme parfois tout seul, les pages se déforment, le son
             fatigue. C'est voulu. Ajoutez
             <code>?sans-desastre</code>
