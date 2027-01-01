@@ -210,7 +210,7 @@
             <a href="http://radio.musiqueapproximative.net">Radio Approximative</a> est un projet musical et informatique où chaque émission est générée aléatoirement à partir du corpus de morceaux disponibles et de génériques et jingles créés par les contributeurs du site.
           </p>
           <p>
-            <a href="https://monpoteledj.musiqueapproximative.net/">Mon pote le DJ</a> est une table de mixage à deux platines pour s'amuser avec les morceaux du site.
+            <a href="https://monpoteledj.musiqueapproximative.net/">Mon pote le DJ</a>, pour les tourne-tablistes.
           </p>
           <p>
             <a href="https://constructions-incongrues.github.io/musiqueapproximative/explications/desastres/fonctionnement/">Désastres</a> : le site s'abîme parfois tout seul, les pages se déforment, le son
