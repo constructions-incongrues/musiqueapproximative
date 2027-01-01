@@ -14,7 +14,7 @@
 <?php end_slot() ?>
 
 <?php slot('formats_footer') ?>
-<p>Cette playlist est aussi disponible aux formats suivants :
+<p>Formats de cette playlist :
 <?php foreach ($formats as $name => $format): ?>
   <?php if ($format['display']): ?>
   <a href="<?php echo url_for(sprintf('@post_list?c=%s&q=%s&format=%s', $sf_request->getParameter('c'), $sf_request->getParameter('q'), $name)) ?>" title="<?php echo $format['contentType'] ?> <?php if ($format['about']): ?> (<?php echo $format['about'] ?>) <?php endif ?>"><?php echo $name ?></a> 

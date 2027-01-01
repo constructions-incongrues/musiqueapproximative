@@ -168,30 +168,28 @@
             <summary>
               <h2>Bidouiller</h2>
             </summary>
+            <p>
+              <a href="<?php echo $sf_request->getRelativeUrlRoot() ?>/api.html">API</a>, pour les machines curieuses.
+            </p>
+            <p>
+              <a href="https://github.com/constructions-incongrues/musiqueapproximative">Code source</a>, à démonter soi-même (<a href="http://www.gnu.org/licenses/agpl-3.0.html">GNU AGPLv3</a>).
+            </p>
+            <p>
+              <a href="https://constructions-incongrues.github.io/musiqueapproximative/">Documentation</a>, pour remonter ensuite.
+            </p>
             <div id="formats">
               <?php include_slot('formats_footer') ?>
             </div>
-            <p>
-              Les morceaux sont aussi servis en JSON, XSPF, RSS et Max/MSP. Le
-              <a href="<?php echo $sf_request->getRelativeUrlRoot() ?>/api.html">contrat OpenAPI</a>
-              décrit chaque route et chaque format.
-            </p>
-            <p>
-              Le <a href="https://github.com/constructions-incongrues/musiqueapproximative">code source</a> du projet est distribué sous licence <a href="http://www.gnu.org/licenses/agpl-3.0.html">GNU AGPLv3</a>.
-            </p>
             <p class="version">
               <?php $v = sfConfig::get('app_version', 'dev') ?>
               <?php if ($v === 'dev'): ?>
-                Version de développement —
-                <a href="https://github.com/constructions-incongrues/musiqueapproximative/releases">notes de version</a>
+                Version de développement, et <a href="https://github.com/constructions-incongrues/musiqueapproximative/releases">ce qui a changé</a>.
               <?php else: ?>
-                Version <?php echo $v ?> —
-                <a href="https://github.com/constructions-incongrues/musiqueapproximative/releases/tag/v<?php echo $v ?>">notes de version</a>
+                Version <?php echo $v ?>, et <a href="https://github.com/constructions-incongrues/musiqueapproximative/releases/tag/v<?php echo $v ?>">ce qui a changé</a>.
               <?php endif ?>
             </p>
             <p>
-              Musique Approximative est développé par <a href="http://www.constructions-incongrues.net">Constructions Incongrues</a> et hébergé par <a href="http://www.pastis-hosting.net">Pastis Hosting</a>.
-              Le <a href="<?php echo $sf_request->getRelativeUrlRoot() ?>/images/logo.png">logo</a> a été créé par <a href="http://iris.ledrome.com/">Iris Veverka</a>.
+              Un site de <a href="http://www.constructions-incongrues.net">Constructions Incongrues</a>, hébergé par <a href="http://www.pastis-hosting.net">Pastis Hosting</a>, avec un <a href="<?php echo $sf_request->getRelativeUrlRoot() ?>/images/logo.png">logo</a> d'<a href="http://iris.ledrome.com/">Iris Veverka</a>.
             </p>
           </details>
           <script>
