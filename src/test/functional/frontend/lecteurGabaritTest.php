@@ -55,7 +55,7 @@ $t->diag('Pied de page');
 $pied = substr($morceau, strpos($morceau, '<section class="contributors"'));
 $repli = substr($pied, strpos($pied, '<details'));
 $t->like($pied, '#<p class="title">\s*<a href="[^"]*/">Musique Approximative</a>#', 'le grand titre ramene a l accueil');
-$t->like($repli, '#^<details id="technique" open>.*<div id="formats">\s*<p>#s', 'la technique est ouverte sans JavaScript et porte les formats');
+$t->like($repli, '#^<details id="bidouiller" open>.*<div id="formats">\s*<p>#s', '« Bidouiller » est ouvert sans JavaScript et porte les formats');
 $t->ok(strpos($pied, '?sans-desastre') < strpos($pied, '<details'), 'la sortie des desastres reste hors du repli');
 $t->unlike($pied, '#gliche\.#', 'le logo ne depend plus d un service tiers');
 

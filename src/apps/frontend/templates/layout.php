@@ -133,7 +133,7 @@
           </p>
 
           <h2>
-            Écouter et suivre
+            Écouter
           </h2>
           <p>
             <a href="http://feeds.feedburner.com/musique-approximative">S'abonner au flux RSS</a>
@@ -173,9 +173,9 @@
           </p>
 
           <!-- Ouvert dans le HTML, replié sur petit écran par le script : sans JavaScript, rien n'est caché -->
-          <details id="technique" open>
+          <details id="bidouiller" open>
             <summary>
-              <h2>Technique et crédits</h2>
+              <h2>Bidouiller</h2>
             </summary>
             <div id="formats">
               <?php include_slot('formats_footer') ?>
@@ -186,10 +186,7 @@
               décrit chaque route et chaque format.
             </p>
             <p>
-              Musique Approximative est développé par <a href="http://www.constructions-incongrues.net">Constructions Incongrues</a> et est hébergé par <a href="http://www.pastis-hosting.net">Pastis Hosting</a>. Le code source du projet est <a href="https://github.com/constructions-incongrues/musiqueapproximative">distribué</a> sous licence <a href="http://www.gnu.org/licenses/agpl-3.0.html">GNU AGPLv3</a>.
-            </p>
-            <p>
-              Le <a href="<?php echo $sf_request->getRelativeUrlRoot() ?>/images/logo.png">logo</a> a été créé par <a href="http://iris.ledrome.com/">Iris Veverka</a>.
+              Le <a href="https://github.com/constructions-incongrues/musiqueapproximative">code source</a> du projet est distribué sous licence <a href="http://www.gnu.org/licenses/agpl-3.0.html">GNU AGPLv3</a>.
             </p>
             <p class="version">
               <?php $v = sfConfig::get('app_version', 'dev') ?>
@@ -201,13 +198,17 @@
                 <a href="https://github.com/constructions-incongrues/musiqueapproximative/releases/tag/v<?php echo $v ?>">notes de version</a>
               <?php endif ?>
             </p>
+            <p>
+              Musique Approximative est développé par <a href="http://www.constructions-incongrues.net">Constructions Incongrues</a> et hébergé par <a href="http://www.pastis-hosting.net">Pastis Hosting</a>.
+              Le <a href="<?php echo $sf_request->getRelativeUrlRoot() ?>/images/logo.png">logo</a> a été créé par <a href="http://iris.ledrome.com/">Iris Veverka</a>.
+            </p>
           </details>
           <script>
             if (window.matchMedia('(max-width: 768px)').matches) {
-              document.getElementById('technique').open = false;
+              document.getElementById('bidouiller').open = false;
             } else {
               // Un simple titre sur grand écran : la tabulation ne s'y arrête pas
-              document.querySelector('#technique summary').tabIndex = -1;
+              document.querySelector('#bidouiller summary').tabIndex = -1;
             }
           </script>
         </div>
