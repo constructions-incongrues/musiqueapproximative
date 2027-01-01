@@ -169,7 +169,7 @@
               <h2>Bidouiller</h2>
             </summary>
             <p>
-              <a href="<?php echo $sf_request->getRelativeUrlRoot() ?>/api.html">API</a>, pour les machines curieuses.
+              <a href="<?php echo $sf_request->getRelativeUrlRoot() ?>/api.html">API</a>, pour les machines curieuses et pleines de grâce.
             </p>
             <p>
               <a href="https://github.com/constructions-incongrues/musiqueapproximative">Code source</a>, à démonter soi-même (<a href="http://www.gnu.org/licenses/agpl-3.0.html">GNU AGPLv3</a>).
