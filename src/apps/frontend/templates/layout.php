@@ -120,7 +120,8 @@
     
     <section class="contributors">
     <p class="title">
-    Musique Approximative </p>
+      <a href="<?php echo url_for('@homepage') ?>">Musique Approximative</a>
+    </p>
       <div class="wrapper">
 
         <div class="about">
@@ -130,79 +131,91 @@
           <p>
             C'est l'exutoire anarchique d'une bande de mélomanes fêlé⋅e⋅s. C’est une playlist infernale alimentée chaque jour par les obsessions et les découvertes de chacun⋅e. L’arbitraire y est roi et on s’y amuse bien : c’est Musique Approximative.
           </p>
+
           <h2>
-            Contact
+            Écouter
           </h2>
           <p>
-            <a href="mailto:bertier@musiqueapproximative.net">bertier@musiqueapproximative.net</a>
+            <a href="http://feeds.feedburner.com/musique-approximative">S'abonner au flux RSS</a>
           </p>
-          <h2>
-            Abonnement
-          </h2>
-          <p>
-            <a href="http://feeds.feedburner.com/musique-approximative">RSS</a>
-          </p>
-          <h2>
-            API
-          </h2>
-          <p>
-            Les morceaux sont aussi servis en JSON, XSPF, RSS et Max/MSP. Le
-            <a href="<?php echo $sf_request->getRelativeUrlRoot() ?>/api.html">contrat OpenAPI</a>
-            décrit chaque route et chaque format.
-          </p>
-          <h2>
-            Raccourcis
-          </h2>
-          <ul class="shortcuts" id="shortcuts">
-            <li>espace : play / pause</li>
-            <li>j : morceau précédent</li>
-            <li>k : morceau suivant</li>
-            <li>r : aléatoire</li>
-            <li>s : recherche</li>
-          </ul>
-          <h2>
-            Désastres
-          </h2>
-          <p>
-            Le site s'abîme parfois tout seul : les pages se déforment, le son
-            fatigue. C'est voulu. Ajoutez
-            <code>?sans-desastre</code>
-            à l'adresse pour les couper, son compris.
-          </p>
-          <h2>
-            Radio Approximative
-          </h2>
-          <p>
-            <a href="http://radio.musiqueapproximative.net">Radio Approximative</a> est un projet musical et informatique où chaque émission est générée aléatoirement à partir du corpus de morceaux disponibles et de génériques et jingles créés par les contributeurs du site.
-          </p>
-          <h2>
-            Crédits
-          </h2>
-          <p>
-            Musique Approximative est développé par <a href="http://www.constructions-incongrues.net">Constructions Incongrues</a> et est hébergé par <a href="http://www.pastis-hosting.net">Pastis Hosting</a>. Le code source du projet est <a href="https://github.com/constructions-incongrues/musiqueapproximative">distribué</a> sous licence <a href="http://www.gnu.org/licenses/agpl-3.0.html">GNU AGPLv3</a>.
-          </p>
-          <p class="version">
-            <?php $v = sfConfig::get('app_version', 'dev') ?>
-            <?php if ($v === 'dev'): ?>
-              Version de développement —
-              <a href="https://github.com/constructions-incongrues/musiqueapproximative/releases">notes de version</a>
-            <?php else: ?>
-              Version <?php echo $v ?> —
-              <a href="https://github.com/constructions-incongrues/musiqueapproximative/releases/tag/v<?php echo $v ?>">notes de version</a>
-            <?php endif ?>
-          </p>
-          <p>
-            <br />Le <a href="https://gliche.constructions-incongrues.net/glitch?amount=75&url=<?php echo $sf_request->getUriPrefix() . $sf_request->getRelativeUrlRoot() . '/images/logo.png?seed=' . rand(1, 10000000) . '&amount=75' ?>">logo</a> a été créé par <a href="http://iris.ledrome.com/">Iris Veverka</a>.
-          </p>
-          <h2>
-            Aidez-nous !
-          </h2>
-          <p>Le fonctionnement de ce site demande du temps et de l'argent. Vous pouvez nous aider en nous faisant un <a href="https://www.helloasso.com/associations/constructions-incongrues">don</a>!</p>
-          <h2>Contribution</h2>
-          <p><a href="https://www.musiqueapproximative.net/login">Se connecter</a></p>
-          <div id="formats">
-            <?php include_slot('formats_footer') ?>
+          <div class="clavier">
+            <p>Au clavier :</p>
+            <ul class="shortcuts" id="shortcuts">
+              <li>espace : play / pause</li>
+              <li>j : morceau précédent</li>
+              <li>k : morceau suivant</li>
+              <li>r : aléatoire</li>
+              <li>s : recherche</li>
+            </ul>
           </div>
+
+          <h2>
+            Participer
+          </h2>
+          <p>
+            Le fonctionnement de ce site demande du temps et de l'argent. Vous pouvez nous aider :
+            <a href="https://www.helloasso.com/associations/constructions-incongrues">faire un don</a>.
+          </p>
+          <p>
+            Nous écrire : <a href="mailto:bertier@musiqueapproximative.net">bertier@musiqueapproximative.net</a>
+          </p>
+          <p>
+            Contributeurs : <a href="https://www.musiqueapproximative.net/login">se connecter</a>
+          </p>
+
+          <!-- Ouvert dans le HTML, replié sur petit écran par le script : sans JavaScript, rien n'est caché -->
+          <details id="bidouiller" open>
+            <summary>
+              <h2>Bidouiller</h2>
+            </summary>
+            <p>
+              <a href="<?php echo $sf_request->getRelativeUrlRoot() ?>/api.html">API</a>, pour les machines curieuses et pleines de grâce.
+            </p>
+            <p>
+              <a href="https://github.com/constructions-incongrues/musiqueapproximative">Code source</a>, à démonter soi-même (<a href="http://www.gnu.org/licenses/agpl-3.0.html">GNU AGPLv3</a>).
+            </p>
+            <p>
+              <a href="https://constructions-incongrues.github.io/musiqueapproximative/">Documentation</a>, pour remonter ensuite.
+            </p>
+            <div id="formats">
+              <?php include_slot('formats_footer') ?>
+            </div>
+            <p class="version">
+              <?php $v = sfConfig::get('app_version', 'dev') ?>
+              <?php if ($v === 'dev'): ?>
+                Version de développement, et <a href="https://github.com/constructions-incongrues/musiqueapproximative/releases">ce qui a changé</a>.
+              <?php else: ?>
+                Version <?php echo $v ?>, et <a href="https://github.com/constructions-incongrues/musiqueapproximative/releases/tag/v<?php echo $v ?>">ce qui a changé</a>.
+              <?php endif ?>
+            </p>
+            <p>
+              Un site de <a href="http://www.constructions-incongrues.net">Constructions Incongrues</a>, hébergé par <a href="http://www.pastis-hosting.net">Pastis Hosting</a>, avec un <a href="<?php echo $sf_request->getRelativeUrlRoot() ?>/images/logo.png">logo</a> d'<a href="http://iris.ledrome.com/">Iris Veverka</a>.
+            </p>
+          </details>
+          <script>
+            if (window.matchMedia('(max-width: 768px)').matches) {
+              document.getElementById('bidouiller').open = false;
+            } else {
+              // Un simple titre sur grand écran : la tabulation ne s'y arrête pas
+              document.querySelector('#bidouiller summary').tabIndex = -1;
+            }
+          </script>
+
+          <h2>
+            Appendices
+          </h2>
+          <p>
+            <a href="https://constructions-incongrues.github.io/musiqueapproximative/explications/desastres/fonctionnement/">Désastres</a> et autres facéties.
+          </p>
+          <p>
+            <a href="https://monpoteledj.musiqueapproximative.net/">Mon pote le DJ</a>, pour les tourne-tablistes.
+          </p>
+          <p>
+            <a href="http://radio.musiqueapproximative.net">Radio Approximative</a>, l'autoradiophone.
+          </p>
+          <p>
+            <a href="https://sos.musiqueapproximative.net/">SOS</a>, pour les urgences téléphoniques.
+          </p>
         </div>
         <div class="contributors_ul">
           <?php include_component('post', 'contributors') ?>

@@ -12,7 +12,8 @@ class postComponents extends sfComponents
     	->where('u.is_active = 1')
     	// Sans morceau visible, le lien vers la playlist mènerait à une page 404.
     	->andWhere('u.id IN (SELECT p.contributor_id FROM Post p WHERE '.PostTable::WHERE_ONLINE.')')
-    	->orderBy('up.display_name')
+    	// Le nom affiché, et non `display_name` : vide, il laisse place à l'identifiant.
+    	->orderBy("IF(up.display_name <> '', up.display_name, u.username)")
     	->execute();
 
     // Pass data to view

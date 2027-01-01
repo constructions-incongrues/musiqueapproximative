@@ -83,6 +83,7 @@ header p:nth-child(3) {
 
 .about p {
   line-height: 1.4;
+  padding-bottom: 10px;
 }
 
 div.descriptif p {
@@ -122,7 +123,8 @@ header h1 {
   font-size: 10px;
   font-size: 1rem;
   color: #fff;
-  padding: 10px 0 10px 0;
+  /* plus près de son texte que de la rubrique précédente */
+  padding: 18px 0 6px 0;
 }
 
 .title {
@@ -195,6 +197,46 @@ a:hover.all-tracks-l span span span {
 .about a {
   text-decoration: underline;
   background-color: #000;
+}
+
+/* Même aspect que le titre nu ; l'inversion au survol dit que c'est un lien */
+.contributors .title a:not(:hover, :focus-visible) {
+  color: #fff;
+}
+
+/* Sur deux lignes, le fond de la seconde rognait les jambages de la première */
+.contributors_ul a:not(:hover, :focus-visible) {
+  background: none;
+}
+
+/* Sans flèche. Sur grand écran, un simple titre ; replié sur petit écran, il se
+   souligne comme un lien, seul signe qu'il s'ouvre. */
+.about summary {
+  list-style: none;
+}
+
+.about summary::-webkit-details-marker {
+  display: none;
+}
+
+@media screen and (min-width: 769px) {
+  .about summary {
+    pointer-events: none;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .about summary {
+    cursor: pointer;
+  }
+
+  .about details:not([open]) summary h2 {
+    text-decoration: underline;
+  }
+}
+
+.about summary h2 {
+  display: inline-block;
 }
 
 .about a:hover {
@@ -486,6 +528,8 @@ input.submit {
   width: calc(100% / 4);
   min-width: 100px;
   flex-grow: 2;
+  /* un nom d'un seul tenant déborderait sur « À propos » */
+  overflow-wrap: anywhere;
 }
 
 .contributors ul,
@@ -501,6 +545,13 @@ input.submit {
 .shortcuts {
   position: relative;
   left: 8px;
+}
+
+/* Pas de clavier, pas de raccourcis */
+@media (hover: none) and (pointer: coarse) {
+  .clavier {
+    display: none;
+  }
 }
 
 .all-tracks ul {
@@ -611,7 +662,6 @@ img {
 
   .contributors_ul ul {
     width: calc(50% - 10px);
-    overflow-wrap: anywhere;
   }
 }
 

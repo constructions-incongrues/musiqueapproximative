@@ -13,7 +13,7 @@
 include dirname(__FILE__).'/../../bootstrap/functional.php';
 require_once dirname(__FILE__).'/../../bootstrap/database.php';
 
-$browser = new sfTestFunctional(new sfBrowser(), new lime_test(23));
+$browser = new sfTestFunctional(new sfBrowser(), new lime_test(28));
 $t = $browser->test();
 
 subsonic_load_fixtures();
@@ -50,6 +50,26 @@ $t->like($liste, '#<div id="page".*<audio id="lecteur-audio"#s', 'la liste porte
 $t->unlike($liste, '#data-track-url#', 'et n annonce aucune piste');
 
 $t->like($liste, '#<header>\s*<p>\s*Parcourir :#', 'le bandeau de la liste commence par « Parcourir », sans le nom du site');
+
+$t->diag('Pied de page');
+$pied = substr($morceau, strpos($morceau, '<section class="contributors"'));
+$repli = substr($pied, strpos($pied, '<details'));
+$t->like($pied, '#<p class="title">\s*<a href="[^"]*/">Musique Approximative</a>#', 'le grand titre ramene a l accueil');
+$t->like($repli, '#^<details id="bidouiller" open>.*<div id="formats">\s*<p>#s', '« Bidouiller » est ouvert sans JavaScript et porte les formats');
+$t->like(substr($pied, strpos($pied, '</details>')), '#<h2>\s*Appendices\s*</h2>.*desastres/fonctionnement/"#s', 'les appendices, dont les desastres, restent hors du repli');
+$t->unlike($pied, '#gliche\.#', 'le logo ne depend plus d un service tiers');
+
+// Tri sur `display_name` seul : le nom vide passerait devant.
+$pdo = Doctrine_Manager::connection()->getDbh();
+$pdo->exec("UPDATE user_profile SET display_name = CASE user_id WHEN 1 THEN '' ELSE 'Aaron' END");
+Doctrine_Manager::connection()->clear();
+// Le composant est en cache pour toutes les pages.
+sfToolkit::clearDirectory(sfConfig::get('sf_template_cache_dir'));
+preg_match_all('#Écouter la playlist de ([^"]+)"#', $corps('/posts?q=ordre'), $noms);
+$t->is($noms[1], array('Aaron', 'alice'), 'les melomanes sont tries sur le nom affiche, identifiant compris');
+subsonic_load_fixtures();
+Doctrine_Manager::connection()->clear();
+sfToolkit::clearDirectory(sfConfig::get('sf_template_cache_dir'));
 
 $t->diag('Recherche sans resultat');
 $vide = $corps('/posts?q='.rawurlencode('zzqqxx<b>'));

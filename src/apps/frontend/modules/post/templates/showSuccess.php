@@ -16,16 +16,13 @@
 <?php end_slot() ?>
 
 <?php slot('formats_footer') ?>
-<h2>Servez-vous !</h2>
-<p>Ce post est aussi disponible aux formats suivants :
+<p>Formats de ce morceau :
   <?php foreach ($formats as $name => $format): ?>
     <?php if ($format['display']): ?>
       <a href="<?php echo url_for(sprintf('@post_show?slug=%s&format=%s', $post->slug, $name)) ?>" title="<?php echo $format['contentType'] ?> <?php if ($format['about']): ?> (<?php echo $format['about'] ?>) <?php endif ?>"><?php echo $name ?></a>
     <?php endif ?>
   <?php endforeach; ?>
 </p>
-<br />
-<br />
 <?php end_slot() ?>
 
 <?php if (sfConfig::get('app_theme', 'musiqueapproximative') == 'musiqueapproximative' && $is_glitch_active): ?>

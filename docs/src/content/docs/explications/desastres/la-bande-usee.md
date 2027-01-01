@@ -24,9 +24,8 @@ remarquer. Aucune propriété de mise en page n'est transitionnée : les clics r
 **Deux sorties.** `prefers-reduced-motion: reduce` retire les deux contrepoints en laissant le
 son ; `?sans-desastre` retire tout, **et suspend le comptage des écoutes décrit plus bas**. La
 seconde existe parce qu'aucun réglage standard ne permet de refuser une altération sonore —
-sans elle, ce serait le seul désastre auquel on ne peut pas échapper. Elle est annoncée dans
-le pied de page du site : une sortie que seul un mainteneur peut trouver n'en est pas une
-pour le visiteur.
+sans elle, ce serait le seul désastre auquel on ne peut pas échapper. Le pied
+de page du site l'annonçait ; il ne le fait plus depuis le 2027-01-01, par choix de Tristan.
 
 Suite : [L'usure de la bande](/musiqueapproximative/explications/desastres/l-usure-de-la-bande/).
 
