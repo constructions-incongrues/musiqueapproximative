@@ -208,7 +208,6 @@
           </h2>
           <p>
             <a href="https://constructions-incongrues.github.io/musiqueapproximative/explications/desastres/fonctionnement/">Désastres</a> et autres facéties.
-            Pour les couper, son compris, ajoutez <code>?sans-desastre</code> à l'adresse.
           </p>
           <p>
             <a href="https://monpoteledj.musiqueapproximative.net/">Mon pote le DJ</a>, pour les tourne-tablistes.

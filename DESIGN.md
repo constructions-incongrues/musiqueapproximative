@@ -125,8 +125,7 @@ C'est un constat, pas un reproche : le site n'a pas de bibliothèque de composan
   sous 768px en inversant l'ordre (« À propos » remonte en premier).
 - **« À propos »** : quatre groupes, « Écouter », « Participer », « Bidouiller »,
   « Appendices ». « Bidouiller » est un `<details>`, ouvert par défaut et replié sous
-  768px, sans flèche. `?sans-desastre` reste hors du repli : une sortie introuvable n'en
-  est pas une.
+  768px, sans flèche.
 - **Point d'arrêt principal** : 768px. Les autres (1200, 1050, 800, 720, 630, 530,
   480, 430, 370) ne servent que l'échelle du titre et deux ajustements.
 - **Rayon de bordure** : aucun, nulle part.

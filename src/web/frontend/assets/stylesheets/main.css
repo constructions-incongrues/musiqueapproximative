@@ -204,10 +204,6 @@ a:hover.all-tracks-l span span span {
   color: #fff;
 }
 
-.about code {
-  white-space: nowrap;
-}
-
 /* Sur deux lignes, le fond de la seconde rognait les jambages de la première */
 .contributors_ul a:not(:hover, :focus-visible) {
   background: none;
