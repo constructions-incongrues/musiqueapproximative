@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.14.4](https://github.com/constructions-incongrues/musiqueapproximative/compare/v1.14.3...v1.14.4) (2027-01-01)
+
+
+### Corrections de bugs
+
+* **site:** regrouper et réparer le pied de page ([#308](https://github.com/constructions-incongrues/musiqueapproximative/issues/308)) ([a32b601](https://github.com/constructions-incongrues/musiqueapproximative/commit/a32b601eb41cfa7bd4bb6e60b7ff97fd841f53ef))
+
 ## [1.14.3](https://github.com/constructions-incongrues/musiqueapproximative/compare/v1.14.2...v1.14.3) (2026-12-31)
 
 
